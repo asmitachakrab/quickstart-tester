@@ -1,1 +1,12 @@
-library,category,pool_rank,reason_skipped,needs_credentials,checked_at
+library,category,category_rank,reason_skipped,needs_credentials,checked_at
+openai,ai_llm,1,README example needs OPENAI_API_KEY,yes,2026-12-29
+mcp,ai_llm,2,quickstart needs Claude for Desktop app/account from step 5,yes,2026-12-29
+huggingface-hub,ai_llm,3,quick-start needs account and token from Authentication,yes,2026-12-29
+anthropic,ai_llm,6,needs ANTHROPIC_API_KEY,yes,2026-12-29
+google-genai,ai_llm,7,needs GEMINI/GOOGLE key or Vertex project,yes,2026-12-29
+langchain-core,ai_llm,9,same project family as langchain; no standalone quickstart,no,2026-12-29
+langchain,ai_llm,10,Step 3 needs a model provider API key,yes,2026-12-29
+scipy,sci_ml,2,no quickstart page found by survey agent (NOT confirmed by us),no,2026-12-29
+fonttools,sci_ml,3,no quickstart page found by survey agent (NOT confirmed by us),no,2026-12-29
+joblib,sci_ml,5,no quickstart page found by survey agent (NOT confirmed by us),no,2026-12-29
+jinja2,web_http,4,"introduction page has install only, no example (agent did not open API page; NOT confirmed)",no,2026-12-29

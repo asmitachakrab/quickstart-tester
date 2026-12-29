@@ -1,8 +1,14 @@
 # Status
 
 Date: 2026-12-29
-Current milestone: **M0, risk test (no product code)**
-State: M0 tooling built and committed locally; waiting for the builder to push it so GitHub Actions can run the 20 guides (2 fresh Linux runs each). No real result exists yet.
+Current milestone: **M0, risk test**. Ran. **Gate G0 is NOT passed** (strict 2 of 20, threshold about 3). Stopped for the builder's decision.
+
+## Result in one paragraph
+20 guides run twice on fresh Linux runners (baseline B0). Strict genuine faults: tokenizers (dead dataset URL) and httpx (documented sequence raises). 6 more are borderline/minor. 12 are clean. Details and caveats: `docs/m0/findings.md`; labels `evals/datasets/real_v0.csv`; per-guide verdicts `evals/datasets/m0_guide_verdicts.csv`; raw results `evals/results/m0/`.
+Labels were made by the assistant from logs and page checks, not by a person following each guide; needs a human spot-check.
+
+## Decision needed from the builder
+A (recommended): narrow M0 to smaller/newer/fast-moving libraries and AI SDK guides up to the credentials step, rerun with the same rules written first. B: change the value claim to cases where B0 fails and an agent adds value. C: fall back to another idea.
 
 ## Done
 - Rules, frozen candidate order, pool snapshot (PyPI top downloads 2026-12-01).

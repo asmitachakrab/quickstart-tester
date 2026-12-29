@@ -1,0 +1,245 @@
+{
+ "guide": "pytest",
+ "attempt": 1,
+ "started_at": "2026-12-29T17:52:47.263902+00:00",
+ "python": "3.12.16",
+ "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+ "spec": {
+  "id": "pytest",
+  "package": "pytest",
+  "category": "dev_cli",
+  "split": "held-out",
+  "pages": [
+   {
+    "url": "https://docs.pytest.org/en/stable/getting-started.html",
+    "format": "html"
+   }
+  ],
+  "install_pages": [],
+  "hints": {},
+  "notes": ""
+ },
+ "pages": [
+  {
+   "url": "https://docs.pytest.org/en/stable/getting-started.html",
+   "sha256": "78186eac1ea16c6cbd4a679bb2f8842fc8b39e0a1701d88a87b83f03f2a522a5",
+   "bytes": 49976,
+   "file": "guide0.html"
+  }
+ ],
+ "steps": [
+  {
+   "id": "g0#0",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pip install -U pytest",
+   "want": "",
+   "exit_code": 0,
+   "output": "Collecting pytest\n  Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)\nCollecting iniconfig>=2 (from pytest)\n  Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)\nCollecting packaging>=24 (from pytest)\n  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)\nCollecting pluggy<2,>=1.6 (from pytest)\n  Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)\nCollecting pygments>=2.15 (from pytest)\n  Downloading pygments-2.21.1-py3-none-any.whl.metadata (2.5 kB)\nDownloading pytest-9.2.0-py3-none-any.whl (411 kB)\nDownloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)\nDownloading packaging-26.4-py3-none-any.whl (140 kB)\nDownloading pluggy-1.7.0-py3-none-any.whl (27 kB)\nDownloading pygments-2.21.1-py3-none-any.whl (1.3 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 1.3/1.3 MB 64.3 MB/s eta 0:00:00\nInstalling collected packages: pygments, pluggy, packaging, iniconfig, pytest\nSuccessfully installed iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pygments-2.21.1 pytest-9.2.0\n",
+   "note": null,
+   "duration": 1.7162461280822754,
+   "signature": null
+  },
+  {
+   "id": "g0#1",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pip install -U pytest",
+   "want": "",
+   "exit_code": 0,
+   "output": "Requirement already satisfied: pytest in /tmp/qst-pytest-eubx5k6o/venv/lib/python3.12/site-packages (9.2.0)\nRequirement already satisfied: iniconfig>=2 in /tmp/qst-pytest-eubx5k6o/venv/lib/python3.12/site-packages (from pytest) (2.3.1)\nRequirement already satisfied: packaging>=24 in /tmp/qst-pytest-eubx5k6o/venv/lib/python3.12/site-packages (from pytest) (26.4)\nRequirement already satisfied: pluggy<2,>=1.6 in /tmp/qst-pytest-eubx5k6o/venv/lib/python3.12/site-packages (from pytest) (1.7.0)\nRequirement already satisfied: pygments>=2.15 in /tmp/qst-pytest-eubx5k6o/venv/lib/python3.12/site-packages (from pytest) (2.21.1)\n",
+   "note": null,
+   "duration": 0.46434807777404785,
+   "signature": null
+  },
+  {
+   "id": "g0#2",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pytest --version",
+   "want": "pytest 9.2.0",
+   "exit_code": 0,
+   "output": "pytest 9.2.0\n",
+   "note": null,
+   "duration": 0.10279464721679688,
+   "signature": null
+  },
+  {
+   "id": "g0#3",
+   "kind": "file",
+   "status": "pass",
+   "src": "# content of test_sample.py\ndef func(x):\n    return x + 1\n\n\ndef test_answer():\n    assert func(3) == 5\n",
+   "want": "",
+   "note": "wrote test_sample.py",
+   "via_hint": false
+  },
+  {
+   "id": "g0#4",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pytest",
+   "want": "=========================== test session starts ============================\nplatform linux -- Python 3.x.y, pytest-9.x.y, pluggy-1.x.y\nrootdir: /home/sweet/project\ncollected 1 item\n\ntest_sample.py F                                                     [100%]\n\n================================= FAILURES =================================\n_______________________________ test_answer ________________________________\n\n    def test_answer():\n>       assert func(3) == 5\nE       assert 4 == 5\nE        +  where 4 = func(3)\n\ntest_sample.py:6: AssertionError\n========================= short test summary info ==========================\nFAILED test_sample.py::test_answer - assert 4 == 5\n============================ 1 failed in 0.12s =============================",
+   "exit_code": 1,
+   "output": "============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0\nrootdir: /tmp/qst-pytest-eubx5k6o/guide\ncollected 1 item\n\ntest_sample.py F                                                         [100%]\n\n=================================== FAILURES ===================================\n_________________________________ test_answer __________________________________\n\n    def test_answer():\n>       assert func(3) == 5\nE       assert 4 == 5\nE        +  where 4 = func(3)\n\ntest_sample.py:7: AssertionError\n=========================== short test summary info ============================\nFAILED test_sample.py::test_answer - assert 4 == 5\n +  where 4 = func(3)\n============================== 1 failed in 0.02s ===============================\n",
+   "note": "expected_failure_shown_in_guide",
+   "duration": 0.27846813201904297,
+   "signature": null
+  },
+  {
+   "id": "g0#5",
+   "kind": "file",
+   "status": "pass",
+   "src": "# content of test_sysexit.py\nimport pytest\n\n\ndef f():\n    raise SystemExit(1)\n\n\ndef test_mytest():\n    with pytest.raises(SystemExit):\n        f()\n",
+   "want": "",
+   "note": "wrote test_sysexit.py",
+   "via_hint": false
+  },
+  {
+   "id": "g0#6",
+   "kind": "shell",
+   "status": "output_mismatch",
+   "src": "pytest -q test_sysexit.py",
+   "want": ".                                                                    [100%]\n1 passed in 0.12s",
+   "exit_code": 0,
+   "output": ".                                                                        [100%]\n1 passed in 0.00s\n",
+   "note": null,
+   "duration": 0.1984696388244629,
+   "signature": null
+  },
+  {
+   "id": "g0#7",
+   "kind": "file",
+   "status": "pass",
+   "src": "# content of test_class.py\nclass TestClass:\n    def test_one(self):\n        x = \"this\"\n        assert \"h\" in x\n\n    def test_two(self):\n        x = \"hello\"\n        assert hasattr(x, \"check\")\n",
+   "want": "",
+   "note": "wrote test_class.py",
+   "via_hint": false
+  },
+  {
+   "id": "g0#8",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pytest -q test_class.py",
+   "want": ".F                                                                   [100%]\n================================= FAILURES =================================\n____________________________ TestClass.test_two ____________________________\n\nself = <test_class.TestClass object at 0xdeadbeef0001>\n\n    def test_two(self):\n        x = \"hello\"\n>       assert hasattr(x, \"check\")\nE       AssertionError: assert False\nE        +  where False = hasattr('hello', 'check')\n\ntest_class.py:8: AssertionError\n========================= short test summary info ==========================\nFAILED test_class.py::TestClass::test_two - AssertionError: assert False\n1 failed, 1 passed in 0.12s",
+   "exit_code": 1,
+   "output": ".F                                                                       [100%]\n=================================== FAILURES ===================================\n______________________________ TestClass.test_two ______________________________\n\nself = <test_class.TestClass object at 0x7f2470aa74a0>\n\n    def test_two(self):\n        x = \"hello\"\n>       assert hasattr(x, \"check\")\nE       AssertionError: assert False\nE        +  where False = hasattr('hello', 'check')\n\ntest_class.py:9: AssertionError\n=========================== short test summary info ============================\nFAILED test_class.py::TestClass::test_two - AssertionError: assert False\n +  where False = hasattr('hello', 'check')\n1 failed, 1 passed in 0.02s\n",
+   "note": "expected_failure_shown_in_guide",
+   "duration": 0.20983433723449707,
+   "signature": null
+  },
+  {
+   "id": "g0#9",
+   "kind": "file",
+   "status": "pass",
+   "src": "# content of test_class_demo.py\nclass TestClassDemoInstance:\n    value = 0\n\n    def test_one(self):\n        self.value = 1\n        assert self.value == 1\n\n    def test_two(self):\n        assert self.value == 1\n",
+   "want": "",
+   "note": "wrote test_class_demo.py",
+   "via_hint": false
+  },
+  {
+   "id": "g0#10",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pytest -k TestClassDemoInstance -q",
+   "want": ".F                                                                   [100%]\n================================= FAILURES =================================\n______________________ TestClassDemoInstance.test_two ______________________\n\nself = <test_class_demo.TestClassDemoInstance object at 0xdeadbeef0002>\n\n    def test_two(self):\n>       assert self.value == 1\nE       assert 0 == 1\nE        +  where 0 = <test_class_demo.TestClassDemoInstance object at 0xdeadbeef0002>.value\n\ntest_class_demo.py:9: AssertionError\n========================= short test summary info ==========================\nFAILED test_class_demo.py::TestClassDemoInstance::test_two - assert 0 == 1\n1 failed, 1 passed in 0.12s",
+   "exit_code": 1,
+   "output": ".F                                                                       [100%]\n=================================== FAILURES ===================================\n________________________ TestClassDemoInstance.test_two ________________________\n\nself = <test_class_demo.TestClassDemoInstance object at 0x7fcd82663e60>\n\n    def test_two(self):\n>       assert self.value == 1\nE       assert 0 == 1\nE        +  where 0 = <test_class_demo.TestClassDemoInstance object at 0x7fcd82663e60>.value\n\ntest_class_demo.py:10: AssertionError\n=========================== short test summary info ============================\nFAILED test_class_demo.py::TestClassDemoInstance::test_two - assert 0 == 1\n +  where 0 = <test_class_demo.TestClassDemoInstance object at 0x7fcd82663e60>.value\n1 failed, 1 passed, 4 deselected in 0.02s\n",
+   "note": "expected_failure_shown_in_guide",
+   "duration": 0.21460247039794922,
+   "signature": null
+  },
+  {
+   "id": "g0#11",
+   "kind": "file",
+   "status": "pass",
+   "src": "# content of test_approx.py\nimport pytest\n\n\ndef test_sum():\n    assert (0.1 + 0.2) == pytest.approx(0.3)\n",
+   "want": "",
+   "note": "wrote test_approx.py",
+   "via_hint": false
+  },
+  {
+   "id": "g0#12",
+   "kind": "file",
+   "status": "pass",
+   "src": "# content of test_tmp_path.py\ndef test_needsfiles(tmp_path):\n    print(tmp_path)\n    assert 0\n",
+   "want": "",
+   "note": "wrote test_tmp_path.py",
+   "via_hint": false
+  },
+  {
+   "id": "g0#13",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pytest -q test_tmp_path.py",
+   "want": "F                                                                    [100%]\n================================= FAILURES =================================\n_____________________________ test_needsfiles ______________________________\n\ntmp_path = PosixPath('PYTEST_TMPDIR/test_needsfiles0')\n\n    def test_needsfiles(tmp_path):\n        print(tmp_path)\n>       assert 0\nE       assert 0\n\ntest_tmp_path.py:3: AssertionError\n--------------------------- Captured stdout call ---------------------------\nPYTEST_TMPDIR/test_needsfiles0\n========================= short test summary info ==========================\nFAILED test_tmp_path.py::test_needsfiles - assert 0\n1 failed in 0.12s",
+   "exit_code": 1,
+   "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_______________________________ test_needsfiles ________________________________\n\ntmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_needsfiles0')\n\n    def test_needsfiles(tmp_path):\n        print(tmp_path)\n>       assert 0\nE       assert 0\n\ntest_tmp_path.py:4: AssertionError\n----------------------------- Captured stdout call -----------------------------\n/tmp/pytest-of-runner/pytest-0/test_needsfiles0\n=========================== short test summary info ============================\nFAILED test_tmp_path.py::test_needsfiles - assert 0\n1 failed in 0.02s\n",
+   "note": "expected_failure_shown_in_guide",
+   "duration": 0.21189379692077637,
+   "signature": null
+  },
+  {
+   "id": "g0#14",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pytest --fixtures   # shows builtin and custom fixtures",
+   "want": "",
+   "exit_code": 0,
+   "output": "============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0\nrootdir: /tmp/qst-pytest-eubx5k6o/guide\ncollected 8 items\ncache -- .../_pytest/cacheprovider.py:577\n    Return a cache object that can persist state between testing sessions.\n\ncapsys -- .../_pytest/capture.py:1012\n    Enable text capturing of writes to ``sys.stdout`` and ``sys.stderr``.\n\ncapteesys -- .../_pytest/capture.py:1040\n    Enable simultaneous text capturing and pass-through of writes\n    to ``sys.stdout`` and ``sys.stderr`` as defined by ``--capture=``.\n\ncapsysbinary -- .../_pytest/capture.py:1075\n    Enable bytes capturing of writes to ``sys.stdout`` and ``sys.stderr``.\n\ncapfd -- .../_pytest/capture.py:1103\n    Enable text capturing of writes to file descriptors ``1`` and ``2``.\n\ncapfdbinary -- .../_pytest/capture.py:1131\n    Enable bytes capturing of writes to file descriptors ``1`` and ``2``.\n\ndoctest_namespace [session scope] -- .../_pytest/doctest.py:737\n    Fixture that returns a :py:class:`dict` that will be injected into the\n    namespace of doctests.\n\npytestconfig [session scope] -- .../_pytest/fixtures.py:1644\n    Session-scoped fixture that returns the session's :class:`pytest.Config`\n    object.\n\nrecord_property -- .../_pytest/junitxml.py:321\n    Add extra properties to the calling test.\n\nrecord_xml_attribute -- .../_pytest/junitxml.py:344\n    Add extra xml attributes to the tag for the calling test.\n\nrecord_testsuite_property [session scope] -- .../_pytest/junitxml.py:382\n    Record a new ``<property>`` tag as child of the root ``<testsuite>``.\n\ntmpdir_factory [session scope] -- .../_pytest/legacypath.py:297\n    Return a :class:`pytest.TempdirFactory` instance for the test session.\n\ntmpdir -- .../_pytest/legacypath.py:304\n    Return a temporary directory (as `legacy_path`_ object)\n    which is unique to each test function invocation.\n    The temporary directory is created as a subdirectory\n    of the base temporary directory, with configurable retention,\n    as discussed in :ref:`temporary directory location and retention`.\n\ncaplog -- .../_pytest/logging.py:621\n    Access and control log capturing.\n\nmonkeypatch -- .../_pytest/monkeypatch.py:35\n    A convenient fixture for monkey-patching.\n\nrecwarn -- .../_pytest/recwarn.py:36\n    Return a :class:`WarningsRecorder` instance that records all warnings emitted by test functions.\n\nsubtests -- .../_pytest/subtests.py:136\n    Provides subtests functionality.\n\ntmp_path_factory [session scope] -- .../_pytest/tmpdir.py:313\n    Return a :class:`pytest.TempPathFactory` instance for the test session.\n\ntmp_path -- .../_pytest/tmpdir.py:328\n    Return a temporary directory (as :class:`pathlib.Path` object)\n    which is unique to each test function invocation.\n    The temporary directory is created as a subdirectory\n    of the base temporary directory, with configurable retention,\n    as discussed in :ref:`temporary directory location and retention`.\n\n\n============================ no tests ran in 0.01s =============================\n",
+   "note": null,
+   "duration": 0.2051219940185547,
+   "signature": null
+  }
+ ],
+ "skipped": [
+  {
+   "page": "g0",
+   "block": 0,
+   "cmd": "python3 -m venv .venv",
+   "reason": "runner supplies a fresh venv (allowed newcomer prerequisite)"
+  },
+  {
+   "page": "g0",
+   "block": 0,
+   "cmd": "source .venv/bin/activate   # on Windows: .venv\\Scripts\\activate",
+   "reason": "runner supplies a fresh venv (allowed newcomer prerequisite)"
+  },
+  {
+   "page": "g0",
+   "block": 1,
+   "cmd": "uv add --dev pytest",
+   "reason": "alternative installer or OS package manager (not the pip path)"
+  },
+  {
+   "page": "g0",
+   "block": 2,
+   "cmd": "virtualenv .venv",
+   "reason": "runner supplies a fresh venv (allowed newcomer prerequisite)"
+  },
+  {
+   "page": "g0",
+   "block": 2,
+   "cmd": "source .venv/bin/activate   # on Windows: .venv\\Scripts\\activate",
+   "reason": "runner supplies a fresh venv (allowed newcomer prerequisite)"
+  }
+ ],
+ "install": {
+  "source": "guide",
+  "cmd": "pip install -U pytest",
+  "step": "g0#0",
+  "order_issue": false
+ },
+ "status": "ok",
+ "notes": [],
+ "block_counts": {
+  "g0": 16
+ },
+ "pip_freeze": [
+  "iniconfig==2.3.1",
+  "packaging==26.4",
+  "pluggy==1.7.0",
+  "Pygments==2.21.1",
+  "pytest==9.2.0"
+ ],
+ "ended_at": "2026-12-29T17:52:54.334138+00:00"
+}

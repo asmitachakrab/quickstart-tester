@@ -1,0 +1,263 @@
+{
+ "guide": "pyarrow",
+ "attempt": 1,
+ "started_at": "2026-12-29T17:53:05.380019+00:00",
+ "python": "3.12.16",
+ "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+ "spec": {
+  "id": "pyarrow",
+  "package": "pyarrow",
+  "category": "data",
+  "split": "held-out",
+  "pages": [
+   {
+    "url": "https://arrow.apache.org/docs/python/getstarted.html",
+    "format": "html"
+   }
+  ],
+  "install_pages": [
+   "https://arrow.apache.org/docs/python/install.html"
+  ],
+  "hints": {},
+  "notes": ""
+ },
+ "pages": [
+  {
+   "url": "https://arrow.apache.org/docs/python/getstarted.html",
+   "sha256": "58f5e4b911d477b8e91bcb80e775c3faf1d74185cf14f6e0f351050afff72252",
+   "bytes": 178538,
+   "file": "guide0.html"
+  },
+  {
+   "url": "https://arrow.apache.org/docs/python/install.html",
+   "sha256": "87eec966024d6cf94061ba90ac41cc55ed476935c79c42cc145f7537a0ef48d5",
+   "bytes": 179525,
+   "file": "install0.html"
+  }
+ ],
+ "steps": [
+  {
+   "id": "install",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pip install pyarrow",
+   "want": "",
+   "exit_code": 0,
+   "output": "Collecting pyarrow\n  Downloading pyarrow-27.0.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (3.0 kB)\nDownloading pyarrow-27.0.0-cp312-cp312-manylinux_2_28_x86_64.whl (62.7 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 62.7/62.7 MB 366.6 MB/s eta 0:00:00\nInstalling collected packages: pyarrow\nSuccessfully installed pyarrow-27.0.0\n",
+   "duration": 2.1320760250091553,
+   "signature": null
+  },
+  {
+   "id": "g0#0",
+   "kind": "repl",
+   "status": "pass",
+   "src": "import pyarrow as pa\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#1",
+   "kind": "repl",
+   "status": "pass",
+   "src": "days = pa.array([1, 12, 17, 23, 28], type=pa.int8())\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#2",
+   "kind": "repl",
+   "status": "pass",
+   "src": "months = pa.array([1, 3, 5, 7, 1], type=pa.int8())\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#3",
+   "kind": "repl",
+   "status": "pass",
+   "src": "years = pa.array([1990, 2000, 1995, 2000, 1995], type=pa.int16())\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#4",
+   "kind": "repl",
+   "status": "pass",
+   "src": "birthdays_table = pa.table([days, months, years],\n                           names=[\"days\", \"months\", \"years\"])\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#5",
+   "kind": "repl",
+   "status": "pass",
+   "src": "birthdays_table\n",
+   "want": "pyarrow.Table\ndays: int8\nmonths: int8\nyears: int16\n----\ndays: [[1,12,17,23,28]]\nmonths: [[1,3,5,7,1]]\nyears: [[1990,2000,1995,2000,1995]]\n",
+   "output": "pyarrow.Table\ndays: int8\nmonths: int8\nyears: int16\n----\ndays: [[1,12,17,23,28]]\nmonths: [[1,3,5,7,1]]\nyears: [[1990,2000,1995,2000,1995]]\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#6",
+   "kind": "repl",
+   "status": "pass",
+   "src": "import pyarrow.parquet as pq\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#7",
+   "kind": "repl",
+   "status": "pass",
+   "src": "pq.write_table(birthdays_table, 'birthdays.parquet')\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#8",
+   "kind": "repl",
+   "status": "pass",
+   "src": "reloaded_birthdays = pq.read_table('birthdays.parquet')\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#9",
+   "kind": "repl",
+   "status": "pass",
+   "src": "reloaded_birthdays\n",
+   "want": "pyarrow.Table\ndays: int8\nmonths: int8\nyears: int16\n----\ndays: [[1,12,17,23,28]]\nmonths: [[1,3,5,7,1]]\nyears: [[1990,2000,1995,2000,1995]]\n",
+   "output": "pyarrow.Table\ndays: int8\nmonths: int8\nyears: int16\n----\ndays: [[1,12,17,23,28]]\nmonths: [[1,3,5,7,1]]\nyears: [[1990,2000,1995,2000,1995]]\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#10",
+   "kind": "repl",
+   "status": "pass",
+   "src": "import pyarrow.compute as pc\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#11",
+   "kind": "repl",
+   "status": "pass",
+   "src": "pc.value_counts(birthdays_table[\"years\"])\n",
+   "want": "<pyarrow.lib.StructArray object at ...>\n-- is_valid: all not null\n-- child 0 type: int16\n  [\n    1990,\n    2000,\n    1995\n  ]\n-- child 1 type: int64\n  [\n    1,\n    2,\n    2\n  ]\n",
+   "output": "<pyarrow.lib.StructArray object at 0x7f53bc19a1a0>\n-- is_valid: all not null\n-- child 0 type: int16\n  [\n    1990,\n    2000,\n    1995\n  ]\n-- child 1 type: int64\n  [\n    1,\n    2,\n    2\n  ]\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#12",
+   "kind": "repl",
+   "status": "pass",
+   "src": "import pyarrow.dataset as ds\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#13",
+   "kind": "repl",
+   "status": "pass",
+   "src": "ds.write_dataset(birthdays_table, \"savedir\", format=\"parquet\",\n                 partitioning=ds.partitioning(\n                    pa.schema([birthdays_table.schema.field(\"years\")])\n                ))\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#14",
+   "kind": "repl",
+   "status": "pass",
+   "src": "birthdays_dataset = ds.dataset(\"savedir\", format=\"parquet\", partitioning=[\"years\"])\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#15",
+   "kind": "repl",
+   "status": "pass",
+   "src": "birthdays_dataset.files\n",
+   "want": "['savedir/1990/part-0.parquet', 'savedir/1995/part-0.parquet', 'savedir/2000/part-0.parquet']\n",
+   "output": "['savedir/1990/part-0.parquet', 'savedir/1995/part-0.parquet', 'savedir/2000/part-0.parquet']\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#16",
+   "kind": "repl",
+   "status": "pass",
+   "src": "current_year = 2025\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#17",
+   "kind": "repl",
+   "status": "pass",
+   "src": "for table_chunk in birthdays_dataset.to_batches():\n    print(\"AGES\", pc.subtract(current_year, table_chunk[\"years\"]))\n",
+   "want": "AGES [\n  35\n]\nAGES [\n  30,\n  30\n]\nAGES [\n  25,\n  25\n]\n",
+   "output": "AGES [\n  35\n]\nAGES [\n  30,\n  30\n]\nAGES [\n  25,\n  25\n]\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  }
+ ],
+ "skipped": [],
+ "install": {
+  "source": "install_page",
+  "cmd": "pip install pyarrow"
+ },
+ "status": "ok",
+ "notes": [],
+ "block_counts": {
+  "g0": 8
+ },
+ "pip_freeze": [
+  "pyarrow==27.0.0"
+ ],
+ "ended_at": "2026-12-29T17:53:10.849241+00:00"
+}

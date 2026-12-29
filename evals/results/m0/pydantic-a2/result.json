@@ -1,0 +1,91 @@
+{
+ "guide": "pydantic",
+ "attempt": 2,
+ "started_at": "2026-12-29T17:52:55.284892+00:00",
+ "python": "3.12.16",
+ "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+ "spec": {
+  "id": "pydantic",
+  "package": "pydantic",
+  "category": "dev_cli",
+  "split": "dev",
+  "pages": [
+   {
+    "url": "https://pydantic.dev/docs/validation/latest/get-started/",
+    "format": "html"
+   }
+  ],
+  "install_pages": [
+   "https://pydantic.dev/docs/validation/latest/get-started/"
+  ],
+  "hints": {},
+  "notes": ""
+ },
+ "pages": [
+  {
+   "url": "https://pydantic.dev/docs/validation/latest/get-started/",
+   "sha256": "307fba2508bdd67a81c979a1223b7f2bf4d91a992673c5e3d8dd23df720bf74f",
+   "bytes": 101129,
+   "file": "guide0.html"
+  },
+  {
+   "url": "https://pydantic.dev/docs/validation/latest/get-started/",
+   "sha256": "307fba2508bdd67a81c979a1223b7f2bf4d91a992673c5e3d8dd23df720bf74f",
+   "bytes": 101129,
+   "file": "install0.html"
+  }
+ ],
+ "steps": [
+  {
+   "id": "install",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pip install pydantic",
+   "want": "",
+   "exit_code": 0,
+   "output": "Collecting pydantic\n  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)\nCollecting annotated-types>=0.6.0 (from pydantic)\n  Downloading annotated_types-0.9.0-py3-none-any.whl.metadata (15 kB)\nCollecting pydantic-core==2.50.5 (from pydantic)\n  Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)\nCollecting typing-extensions>=4.16.0 (from pydantic)\n  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)\nCollecting typing-inspection>=0.4.4 (from pydantic)\n  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)\nDownloading pydantic-2.14.4-py3-none-any.whl (494 kB)\nDownloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 2.3/2.3 MB 157.8 MB/s eta 0:00:00\nDownloading annotated_types-0.9.0-py3-none-any.whl (13 kB)\nDownloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)\nDownloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)\nInstalling collected packages: typing-extensions, annotated-types, typing-inspection, pydantic-core, pydantic\nSuccessfully installed annotated-types-0.9.0 pydantic-2.14.4 pydantic-core-2.50.5 typing-extensions-4.16.0 typing-inspection-0.4.5\n",
+   "duration": 1.6778225898742676,
+   "signature": null
+  },
+  {
+   "id": "g0#0",
+   "kind": "python",
+   "status": "pass",
+   "src": "from datetime import datetime\n\nfrom pydantic import BaseModel, PositiveInt\n\n\nclass User(BaseModel):\n    id: int  # (1)\n    name: str = 'John Doe'  # (2)\n    signup_ts: datetime | None  # (3)\n    tastes: dict[str, PositiveInt]  # (4)\n\n\nexternal_data = {\n    'id': 123,\n    'signup_ts': '2019-06-01 12:22',  # (5)\n    'tastes': {\n        'wine': 9,\n        b'cheese': 7,  # (6)\n        'cabbage': '1',  # (7)\n    },\n}\n\nuser = User(**external_data)  # (8)\n\nprint(user.id)  # (9)\n#> 123\nprint(user.model_dump())  # (10)\n\"\"\"\n{\n    'id': 123,\n    'name': 'John Doe',\n    'signup_ts': datetime.datetime(2019, 6, 1, 12, 22),\n    'tastes': {'wine': 9, 'cheese': 7, 'cabbage': 1},\n}\n\"\"\"\n",
+   "want": "",
+   "output": "123\n{'id': 123, 'name': 'John Doe', 'signup_ts': datetime.datetime(2019, 6, 1, 12, 22), 'tastes': {'wine': 9, 'cheese': 7, 'cabbage': 1}}\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#1",
+   "kind": "python",
+   "status": "pass",
+   "src": "# continuing the above example...\n\nfrom datetime import datetime\nfrom pydantic import BaseModel, PositiveInt, ValidationError\n\n\nclass User(BaseModel):\n    id: int\n    name: str = 'John Doe'\n    signup_ts: datetime | None\n    tastes: dict[str, PositiveInt]\n\n\nexternal_data = {'id': 'not an int', 'tastes': {}}  # (1)\n\ntry:\n    User(**external_data)  # (2)\nexcept ValidationError as e:\n    print(e.errors())\n    \"\"\"\n    [\n        {\n            'type': 'int_parsing',\n            'loc': ('id',),\n            'msg': 'Input should be a valid integer, unable to parse string as an integer',\n            'input': 'not an int',\n            'url': 'https://errors.pydantic.dev/2/v/int_parsing',\n        },\n        {\n            'type': 'missing',\n            'loc': ('signup_ts',),\n            'msg': 'Field required',\n            'input': {'id': 'not an int', 'tastes': {}},\n            'url': 'https://errors.pydantic.dev/2/v/missing',\n        },\n    ]\n    \"\"\"\n",
+   "want": "",
+   "output": "[{'type': 'int_parsing', 'loc': ('id',), 'msg': 'Input should be a valid integer, unable to parse string as an integer', 'input': 'not an int', 'url': 'https://errors.pydantic.dev/2.14/v/int_parsing'}, {'type': 'missing', 'loc': ('signup_ts',), 'msg': 'Field required', 'input': {'id': 'not an int', 'tastes': {}}, 'url': 'https://errors.pydantic.dev/2.14/v/missing'}]\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  }
+ ],
+ "skipped": [],
+ "install": {
+  "source": "install_page_text",
+  "cmd": "pip install pydantic"
+ },
+ "status": "ok",
+ "notes": [],
+ "block_counts": {
+  "g0": 2
+ },
+ "pip_freeze": [
+  "annotated-types==0.9.0",
+  "pydantic==2.14.4",
+  "pydantic_core==2.50.5",
+  "typing-inspection==0.4.5",
+  "typing_extensions==4.16.0"
+ ],
+ "ended_at": "2026-12-29T17:53:01.011395+00:00"
+}

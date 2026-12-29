@@ -1,0 +1,361 @@
+{
+ "guide": "tokenizers",
+ "attempt": 1,
+ "started_at": "2026-12-29T17:52:55.987904+00:00",
+ "python": "3.12.16",
+ "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+ "spec": {
+  "id": "tokenizers",
+  "package": "tokenizers",
+  "category": "ai_llm",
+  "split": "held-out",
+  "pages": [
+   {
+    "url": "https://huggingface.co/docs/tokenizers/main/en/quicktour.md",
+    "format": "md"
+   }
+  ],
+  "install_pages": [],
+  "hints": {},
+  "notes": ""
+ },
+ "pages": [
+  {
+   "url": "https://huggingface.co/docs/tokenizers/main/en/quicktour.md",
+   "sha256": "2ebad4fcbcb9cd0a7454b4f5a835cf37aac684fb5c8626eade6b3cecf062f08a",
+   "bytes": 15794,
+   "file": "guide0.md"
+  }
+ ],
+ "steps": [
+  {
+   "id": "install",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pip install tokenizers",
+   "want": "",
+   "exit_code": 0,
+   "output": "Collecting tokenizers\n  Downloading tokenizers-1.0.1-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.9 kB)\nCollecting huggingface-hub<3.0,>=0.16.4 (from tokenizers)\n  Downloading huggingface_hub-2.8.0-py3-none-any.whl.metadata (16 kB)\nCollecting click<9.0.0,>=8.4.2 (from huggingface-hub<3.0,>=0.16.4->tokenizers)\n  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)\nCollecting filelock>=3.10.0 (from huggingface-hub<3.0,>=0.16.4->tokenizers)\n  Downloading filelock-4.7.0-py3-none-any.whl.metadata (2.3 kB)\nCollecting fsspec>=2023.5.0 (from huggingface-hub<3.0,>=0.16.4->tokenizers)\n  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)\nCollecting hf-xet<2.0.0,>=1.8.0 (from huggingface-hub<3.0,>=0.16.4->tokenizers)\n  Downloading hf_xet-1.8.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)\nCollecting httpx2<3,>=2.0.0 (from huggingface-hub<3.0,>=0.16.4->tokenizers)\n  Downloading httpx2-2.18.4-py3-none-any.whl.metadata (11 kB)\nCollecting packaging>=20.9 (from huggingface-hub<3.0,>=0.16.4->tokenizers)\n  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)\nCollecting pyyaml>=5.1 (from huggingface-hub<3.0,>=0.16.4->tokenizers)\n  Downloading pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)\nCollecting tqdm>=4.42.1 (from huggingface-hub<3.0,>=0.16.4->tokenizers)\n  Downloading tqdm-4.70.2-py3-none-any.whl.metadata (57 kB)\nCollecting typing-extensions>=4.1.0 (from huggingface-hub<3.0,>=0.16.4->tokenizers)\n  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)\nCollecting anyio>=4.10 (from httpx2<3,>=2.0.0->huggingface-hub<3.0,>=0.16.4->tokenizers)\n  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)\nCollecting httpcore2==2.18.4 (from httpx2<3,>=2.0.0->huggingface-hub<3.0,>=0.16.4->tokenizers)\n  Downloading httpcore2-2.18.4-py3-none-any.whl.metadata (32 kB)\nCollecting idna>=3.18 (from httpx2<3,>=2.0.0->huggingface-hub<3.0,>=0.16.4->tokenizers)\n  Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)\nCollecting truststore>=0.10 (from httpx2<3,>=2.0.0->huggingface-hub<3.0,>=0.16.4->tokenizers)\n  Downloading truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)\nCollecting h11>=0.16 (from httpcore2==2.18.4->httpx2<3,>=2.0.0->huggingface-hub<3.0,>=0.16.4->tokenizers)\n  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)\nDownloading tokenizers-1.0.1-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.9 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 1.9/1.9 MB 11.4 MB/s eta 0:00:00\nDownloading huggingface_hub-2.8.0-py3-none-any.whl (874 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 874.9/874.9 kB 5.8 MB/s eta 0:00:00\nDownloading click-8.5.1-py3-none-any.whl (126 kB)\nDownloading filelock-4.7.0-py3-none-any.whl (250 kB)\nDownloading fsspec-2026.9.0-py3-none-any.whl (221 kB)\nDownloading hf_xet-1.8.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.4 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 4.4/4.4 MB 122.5 MB/s eta 0:00:00\nDownloading httpx2-2.18.4-py3-none-any.whl (100 kB)\nDownloading httpcore2-2.18.4-py3-none-any.whl (88 kB)\nDownloading packaging-26.4-py3-none-any.whl (140 kB)\nDownloading pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (848 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 848.8/848.8 kB 96.6 MB/s eta 0:00:00\nDownloading tqdm-4.70.2-py3-none-any.whl (80 kB)\nDownloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)\nDownloading anyio-4.16.0-py3-none-any.whl (134 kB)\nDownloading idna-3.22-py3-none-any.whl (70 kB)\nDownloading truststore-0.10.5-py3-none-any.whl (19 kB)\nDownloading h11-0.16.0-py3-none-any.whl (37 kB)\nInstalling collected packages: typing-extensions, truststore, tqdm, pyyaml, packaging, idna, hf-xet, h11, fsspec, filelock, click, httpcore2, anyio, httpx2, huggingface-hub, tokenizers\nSuccessfully installed anyio-4.16.0 click-8.5.1 filelock-4.7.0 fsspec-2026.9.0 h11-0.16.0 hf-xet-1.8.2 httpcore2-2.18.4 httpx2-2.18.4 huggingface-hub-2.8.0 idna-3.22 packaging-26.4 pyyaml-6.0.5 tokenizers-1.0.1 tqdm-4.70.2 truststore-0.10.5 typing-extensions-4.16.0\n",
+   "duration": 3.770277500152588,
+   "signature": null
+  },
+  {
+   "id": "g0#0",
+   "kind": "shell",
+   "status": "fail",
+   "src": "wget https://s3.amazonaws.com/research.metamind.io/wikitext/wikitext-103-raw-v1.zip",
+   "want": "",
+   "exit_code": 8,
+   "output": "--2026-12-29 17:53:03--  https://s3.amazonaws.com/research.metamind.io/wikitext/wikitext-103-raw-v1.zip\nResolving s3.amazonaws.com (s3.amazonaws.com)... 16.15.214.73, 16.182.106.72, 16.15.245.244, ...\nConnecting to s3.amazonaws.com (s3.amazonaws.com)|16.15.214.73|:443... connected.\nHTTP request sent, awaiting response... 301 Moved Permanently\nLocation: unspecified\nERROR: Redirection (301) without location.\n",
+   "note": "exit 8",
+   "duration": 0.07622694969177246,
+   "signature": "g0#0|fail|ERROR: Redirection (N) without location."
+  },
+  {
+   "id": "g0#1",
+   "kind": "shell",
+   "status": "fail",
+   "src": "unzip wikitext-103-raw-v1.zip",
+   "want": "",
+   "exit_code": 9,
+   "output": "unzip:  cannot find or open wikitext-103-raw-v1.zip, wikitext-103-raw-v1.zip.zip or wikitext-103-raw-v1.zip.ZIP.\n",
+   "note": "exit 9",
+   "duration": 0.01899123191833496,
+   "signature": "g0#1|fail|unzip:  cannot find or open wikitext-N-raw-vN.zip, wikitext-N-raw-vN.zip.zip or wikitext-N-raw-vN.zip.ZIP."
+  },
+  {
+   "id": "g0#2",
+   "kind": "python",
+   "status": "pass",
+   "src": "from tokenizers import Tokenizer\nfrom tokenizers.models import BPE\ntokenizer = Tokenizer(BPE(unk_token=\"[UNK]\"))\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#3",
+   "kind": "python",
+   "status": "fail",
+   "src": "from tokenizers.trainers import BpeTrainer\ntrainer = BpeTrainer(special_tokens=[\"[UNK]\", \"[CLS]\", \"[SEP]\", \"[PAD]\", \"[MASK]\"])\n",
+   "want": "",
+   "output": "",
+   "note": "ModuleNotFoundError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-tokenizers-0177v4rv/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nModuleNotFoundError: No module named 'tokenizers.trainers'\n",
+   "signature": "g0#3|ModuleNotFoundError|No module named 'tokenizers.trainers'"
+  },
+  {
+   "id": "g0#4",
+   "kind": "python",
+   "status": "pass",
+   "src": "from tokenizers.pre_tokenizers import Whitespace\ntokenizer.pre_tokenizer = Whitespace()\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#5",
+   "kind": "python",
+   "status": "fail",
+   "src": "files = [f\"data/wikitext-103-raw/wiki.{split}.raw\" for split in [\"test\", \"train\", \"valid\"]]\ntokenizer.train(files, trainer)\n",
+   "want": "",
+   "output": "",
+   "note": "AttributeError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-tokenizers-0177v4rv/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 2, in <module>\nAttributeError: 'tokenizers.Tokenizer' object has no attribute 'train'\n",
+   "signature": "g0#5|AttributeError|'tokenizers.Tokenizer' object has no attribute 'train'"
+  },
+  {
+   "id": "g0#6",
+   "kind": "python",
+   "status": "fail",
+   "src": "tokenizer.save(\"data/tokenizer-wiki.json\")\n",
+   "want": "",
+   "output": "",
+   "note": "FileNotFoundError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-tokenizers-0177v4rv/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nFileNotFoundError: cannot write data/tokenizer-wiki.json: No such file or directory (os error 2)\n",
+   "signature": "g0#6|FileNotFoundError|cannot write data<path>: No such file or directory (os error N)"
+  },
+  {
+   "id": "g0#7",
+   "kind": "python",
+   "status": "fail",
+   "src": "tokenizer = Tokenizer.from_file(\"data/tokenizer-wiki.json\")\n",
+   "want": "",
+   "output": "",
+   "note": "FileNotFoundError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-tokenizers-0177v4rv/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nFileNotFoundError: cannot read data/tokenizer-wiki.json: No such file or directory (os error 2)\n",
+   "signature": "g0#7|FileNotFoundError|cannot read data<path>: No such file or directory (os error N)"
+  },
+  {
+   "id": "g0#8",
+   "kind": "python",
+   "status": "fail",
+   "src": "output = tokenizer.encode(\"Hello, y'all! How are you \ud83d\ude01 ?\")\n",
+   "want": "",
+   "output": "",
+   "note": "AttributeError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-tokenizers-0177v4rv/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nAttributeError: 'tokenizers.Tokenizer' object has no attribute 'encode'\n",
+   "signature": "g0#8|AttributeError|'tokenizers.Tokenizer' object has no attribute 'encode'"
+  },
+  {
+   "id": "g0#9",
+   "kind": "python",
+   "status": "fail",
+   "src": "print(output.tokens)\n# [\"Hello\", \",\", \"y\", \"'\", \"all\", \"!\", \"How\", \"are\", \"you\", \"[UNK]\", \"?\"]\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-tokenizers-0177v4rv/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'output' is not defined\n",
+   "signature": "g0#9|NameError|name 'output' is not defined"
+  },
+  {
+   "id": "g0#10",
+   "kind": "python",
+   "status": "fail",
+   "src": "print(output.ids)\n# [27253, 16, 93, 11, 5097, 5, 7961, 5112, 6218, 0, 35]\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-tokenizers-0177v4rv/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'output' is not defined\n",
+   "signature": "g0#10|NameError|name 'output' is not defined"
+  },
+  {
+   "id": "g0#11",
+   "kind": "python",
+   "status": "fail",
+   "src": "print(output.offsets[9])\n# (26, 27)\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-tokenizers-0177v4rv/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'output' is not defined\n",
+   "signature": "g0#11|NameError|name 'output' is not defined"
+  },
+  {
+   "id": "g0#12",
+   "kind": "python",
+   "status": "pass",
+   "src": "sentence = \"Hello, y'all! How are you \ud83d\ude01 ?\"\nsentence[26:27]\n# \"\ud83d\ude01\"\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#13",
+   "kind": "python",
+   "status": "fail",
+   "src": "tokenizer.token_to_id(\"[SEP]\")\n# 2\n",
+   "want": "",
+   "output": "",
+   "note": "AttributeError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-tokenizers-0177v4rv/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nAttributeError: 'tokenizers.Tokenizer' object has no attribute 'token_to_id'\n",
+   "signature": "g0#13|AttributeError|'tokenizers.Tokenizer' object has no attribute 'token_to_id'"
+  },
+  {
+   "id": "g0#14",
+   "kind": "python",
+   "status": "fail",
+   "src": "from tokenizers.processors import TemplateProcessing\ntokenizer.post_processor = TemplateProcessing(\n    single=\"[CLS] $A [SEP]\",\n    pair=\"[CLS] $A [SEP] $B:1 [SEP]:1\",\n    special_tokens=[\n        (\"[CLS]\", tokenizer.token_to_id(\"[CLS]\")),\n        (\"[SEP]\", tokenizer.token_to_id(\"[SEP]\")),\n    ],\n)\n",
+   "want": "",
+   "output": "",
+   "note": "AttributeError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-tokenizers-0177v4rv/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 6, in <module>\nAttributeError: 'tokenizers.Tokenizer' object has no attribute 'token_to_id'\n",
+   "signature": "g0#14|AttributeError|'tokenizers.Tokenizer' object has no attribute 'token_to_id'"
+  },
+  {
+   "id": "g0#15",
+   "kind": "python",
+   "status": "fail",
+   "src": "output = tokenizer.encode(\"Hello, y'all! How are you \ud83d\ude01 ?\")\nprint(output.tokens)\n# [\"[CLS]\", \"Hello\", \",\", \"y\", \"'\", \"all\", \"!\", \"How\", \"are\", \"you\", \"[UNK]\", \"?\", \"[SEP]\"]\n",
+   "want": "",
+   "output": "",
+   "note": "AttributeError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-tokenizers-0177v4rv/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nAttributeError: 'tokenizers.Tokenizer' object has no attribute 'encode'\n",
+   "signature": "g0#15|AttributeError|'tokenizers.Tokenizer' object has no attribute 'encode'"
+  },
+  {
+   "id": "g0#16",
+   "kind": "python",
+   "status": "fail",
+   "src": "output = tokenizer.encode(\"Hello, y'all!\", \"How are you \ud83d\ude01 ?\")\nprint(output.tokens)\n# [\"[CLS]\", \"Hello\", \",\", \"y\", \"'\", \"all\", \"!\", \"[SEP]\", \"How\", \"are\", \"you\", \"[UNK]\", \"?\", \"[SEP]\"]\n",
+   "want": "",
+   "output": "",
+   "note": "AttributeError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-tokenizers-0177v4rv/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nAttributeError: 'tokenizers.Tokenizer' object has no attribute 'encode'\n",
+   "signature": "g0#16|AttributeError|'tokenizers.Tokenizer' object has no attribute 'encode'"
+  },
+  {
+   "id": "g0#17",
+   "kind": "python",
+   "status": "fail",
+   "src": "print(output.type_ids)\n# [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1]\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-tokenizers-0177v4rv/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'output' is not defined\n",
+   "signature": "g0#17|NameError|name 'output' is not defined"
+  },
+  {
+   "id": "g0#18",
+   "kind": "python",
+   "status": "fail",
+   "src": "output = tokenizer.encode_batch([\"Hello, y'all!\", \"How are you \ud83d\ude01 ?\"])\n",
+   "want": "",
+   "output": "",
+   "note": "AttributeError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-tokenizers-0177v4rv/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nAttributeError: 'tokenizers.Tokenizer' object has no attribute 'encode_batch'\n",
+   "signature": "g0#18|AttributeError|'tokenizers.Tokenizer' object has no attribute 'encode_batch'"
+  },
+  {
+   "id": "g0#19",
+   "kind": "python",
+   "status": "fail",
+   "src": "output = tokenizer.encode_batch(\n    [[\"Hello, y'all!\", \"How are you \ud83d\ude01 ?\"], [\"Hello to you too!\", \"I'm fine, thank you!\"]]\n)\n",
+   "want": "",
+   "output": "",
+   "note": "AttributeError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-tokenizers-0177v4rv/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nAttributeError: 'tokenizers.Tokenizer' object has no attribute 'encode_batch'\n",
+   "signature": "g0#19|AttributeError|'tokenizers.Tokenizer' object has no attribute 'encode_batch'"
+  },
+  {
+   "id": "g0#20",
+   "kind": "python",
+   "status": "fail",
+   "src": "tokenizer.enable_padding(pad_id=3, pad_token=\"[PAD]\")\n",
+   "want": "",
+   "output": "",
+   "note": "AttributeError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-tokenizers-0177v4rv/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nAttributeError: 'tokenizers.Tokenizer' object has no attribute 'enable_padding'\n",
+   "signature": "g0#20|AttributeError|'tokenizers.Tokenizer' object has no attribute 'enable_padding'"
+  },
+  {
+   "id": "g0#21",
+   "kind": "python",
+   "status": "fail",
+   "src": "output = tokenizer.encode_batch([\"Hello, y'all!\", \"How are you \ud83d\ude01 ?\"])\nprint(output[1].tokens)\n# [\"[CLS]\", \"How\", \"are\", \"you\", \"[UNK]\", \"?\", \"[SEP]\", \"[PAD]\"]\n",
+   "want": "",
+   "output": "",
+   "note": "AttributeError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-tokenizers-0177v4rv/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nAttributeError: 'tokenizers.Tokenizer' object has no attribute 'encode_batch'\n",
+   "signature": "g0#21|AttributeError|'tokenizers.Tokenizer' object has no attribute 'encode_batch'"
+  },
+  {
+   "id": "g0#22",
+   "kind": "python",
+   "status": "fail",
+   "src": "print(output[1].attention_mask)\n# [1, 1, 1, 1, 1, 1, 1, 0]\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-tokenizers-0177v4rv/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'output' is not defined\n",
+   "signature": "g0#22|NameError|name 'output' is not defined"
+  },
+  {
+   "id": "g0#23",
+   "kind": "python",
+   "status": "pass",
+   "src": "from tokenizers import Tokenizer\n\ntokenizer = Tokenizer.from_pretrained(\"bert-base-uncased\")\n",
+   "want": "",
+   "output": "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#24",
+   "kind": "python",
+   "status": "fail",
+   "src": "from tokenizers import Tokenizer\ntokenizer = Tokenizer.from_file(\"bert-base-uncased-vocab.txt\", lowercase=True)\n",
+   "want": "",
+   "output": "",
+   "note": "TypeError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-tokenizers-0177v4rv/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 2, in <module>\nTypeError: Tokenizer.from_file() got an unexpected keyword argument 'lowercase'\n",
+   "signature": "g0#24|TypeError|Tokenizer.from_file() got an unexpected keyword argument 'lowercase'"
+  },
+  {
+   "id": "g0#25",
+   "kind": "shell",
+   "status": "pass",
+   "src": "hf download hf://google-bert/bert-base-uncased/vocab.txt",
+   "want": "",
+   "exit_code": 0,
+   "output": "\u001b[32m\u2713 Downloaded\u001b[0m\n  path: /tmp/qst-tokenizers-0177v4rv/home/.cache/huggingface/hub/models--google-bert--bert-base-uncased/snapshots/86b5e0934494bd15c9632b12f734a8a67f723594/vocab.txt\n\u001b[90mHint: The `hf-cli` skill is not installed. Run `hf skills add -g` to teach your AI agents how to use the `hf` CLI.\u001b[0m\nWarning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n",
+   "note": null,
+   "duration": 0.5314762592315674,
+   "signature": null
+  }
+ ],
+ "skipped": [],
+ "install": {
+  "source": "DEVIATION_no_install_command_found",
+  "cmd": "pip install tokenizers"
+ },
+ "status": "ok",
+ "notes": [],
+ "block_counts": {
+  "g0": 25
+ },
+ "pip_freeze": [
+  "anyio==4.16.0",
+  "click==8.5.1",
+  "filelock==4.7.0",
+  "fsspec==2026.9.0",
+  "h11==0.16.0",
+  "hf-xet==1.8.2",
+  "httpcore2==2.18.4",
+  "httpx2==2.18.4",
+  "huggingface_hub==2.8.0",
+  "idna==3.22",
+  "packaging==26.4",
+  "PyYAML==6.0.5",
+  "tokenizers==1.0.1",
+  "tqdm==4.70.2",
+  "truststore==0.10.5",
+  "typing_extensions==4.16.0"
+ ],
+ "ended_at": "2026-12-29T17:53:05.128756+00:00"
+}
