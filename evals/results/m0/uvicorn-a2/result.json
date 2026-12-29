@@ -1,0 +1,176 @@
+{
+ "guide": "uvicorn",
+ "attempt": 2,
+ "started_at": "2026-12-29T17:52:37.088579+00:00",
+ "python": "3.12.16",
+ "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+ "spec": {
+  "id": "uvicorn",
+  "package": "uvicorn",
+  "category": "web_http",
+  "split": "held-out",
+  "pages": [
+   {
+    "url": "https://www.uvicorn.dev/",
+    "format": "html"
+   }
+  ],
+  "install_pages": [],
+  "hints": {
+   "file_hints": [
+    {
+     "contains": "async def app(scope",
+     "write_to": "main.py"
+    }
+   ],
+   "long_running": [
+    "uvicorn"
+   ]
+  },
+  "notes": ""
+ },
+ "pages": [
+  {
+   "url": "https://www.uvicorn.dev/",
+   "sha256": "2430e45e3ff493fc32e2fc8e7e2fa52c37296301ff677d630f40addea438a309",
+   "bytes": 48017,
+   "file": "guide0.html"
+  }
+ ],
+ "steps": [
+  {
+   "id": "g0#0",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pip install uvicorn",
+   "want": "",
+   "exit_code": 0,
+   "output": "Collecting uvicorn\n  Downloading uvicorn-0.58.0-py3-none-any.whl.metadata (6.8 kB)\nCollecting click>=7.0 (from uvicorn)\n  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)\nCollecting h11>=0.8 (from uvicorn)\n  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)\nDownloading uvicorn-0.58.0-py3-none-any.whl (89 kB)\nDownloading click-8.5.1-py3-none-any.whl (126 kB)\nDownloading h11-0.16.0-py3-none-any.whl (37 kB)\nInstalling collected packages: h11, click, uvicorn\nSuccessfully installed click-8.5.1 h11-0.16.0 uvicorn-0.58.0\n",
+   "note": null,
+   "duration": 0.6044447422027588,
+   "signature": null
+  },
+  {
+   "id": "g0#1",
+   "kind": "file",
+   "status": "pass",
+   "src": "async def app(scope, receive, send):\n    assert scope['type'] == 'http'\n\n    await send({\n        'type': 'http.response.start',\n        'status': 200,\n        'headers': [\n            (b'content-type', b'text/plain'),\n            (b'content-length', b'13'),\n        ],\n    })\n    await send({\n        'type': 'http.response.body',\n        'body': b'Hello, world!',\n    })\n",
+   "want": "",
+   "note": "wrote main.py",
+   "via_hint": true
+  },
+  {
+   "id": "g0#2",
+   "kind": "shell",
+   "status": "started",
+   "src": "uvicorn main:app",
+   "want": "",
+   "exit_code": null,
+   "output": "INFO:     Started server process [2187]\nINFO:     Waiting for application startup.\nINFO:     ASGI 'lifespan' protocol appears unsupported.\nINFO:     Application startup complete.\nINFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\nINFO:     Shutting down\nINFO:     Finished server process [2187]\n",
+   "note": null,
+   "duration": 8.146269798278809,
+   "signature": null
+  },
+  {
+   "id": "g0#3",
+   "kind": "file",
+   "status": "pass",
+   "src": "import uvicorn\n\nasync def app(scope, receive, send):\n    ...\n\nif __name__ == \"__main__\":\n    uvicorn.run(\"main:app\", port=5000, log_level=\"info\")\n",
+   "want": "",
+   "note": "wrote main.py",
+   "via_hint": true
+  },
+  {
+   "id": "g0#4",
+   "kind": "file",
+   "status": "pass",
+   "src": "import uvicorn\n\nasync def app(scope, receive, send):\n    ...\n\nif __name__ == \"__main__\":\n    config = uvicorn.Config(\"main:app\", port=5000, log_level=\"info\")\n    server = uvicorn.Server(config)\n    server.run()\n",
+   "want": "",
+   "note": "wrote main.py",
+   "via_hint": true
+  },
+  {
+   "id": "g0#5",
+   "kind": "file",
+   "status": "pass",
+   "src": "import asyncio\nimport uvicorn\n\nasync def app(scope, receive, send):\n    ...\n\nasync def main():\n    config = uvicorn.Config(\"main:app\", port=5000, log_level=\"info\")\n    server = uvicorn.Server(config)\n    await server.serve()\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n",
+   "want": "",
+   "note": "wrote main.py",
+   "via_hint": true
+  },
+  {
+   "id": "g0#6",
+   "kind": "shell",
+   "status": "pass",
+   "src": "python -m pip install uvicorn-worker",
+   "want": "",
+   "exit_code": 0,
+   "output": "Collecting uvicorn-worker\n  Downloading uvicorn_worker-0.4.0-py3-none-any.whl.metadata (2.6 kB)\nCollecting gunicorn>=21.0.0 (from uvicorn-worker)\n  Downloading gunicorn-27.0.1-py3-none-any.whl.metadata (5.6 kB)\nRequirement already satisfied: uvicorn>=0.36.0 in /tmp/qst-uvicorn-z8vwfokg/venv/lib/python3.12/site-packages (from uvicorn-worker) (0.58.0)\nRequirement already satisfied: click>=7.0 in /tmp/qst-uvicorn-z8vwfokg/venv/lib/python3.12/site-packages (from uvicorn>=0.36.0->uvicorn-worker) (8.5.1)\nRequirement already satisfied: h11>=0.8 in /tmp/qst-uvicorn-z8vwfokg/venv/lib/python3.12/site-packages (from uvicorn>=0.36.0->uvicorn-worker) (0.16.0)\nDownloading uvicorn_worker-0.4.0-py3-none-any.whl (5.4 kB)\nDownloading gunicorn-27.0.1-py3-none-any.whl (263 kB)\nInstalling collected packages: gunicorn, uvicorn-worker\nSuccessfully installed gunicorn-27.0.1 uvicorn-worker-0.4.0\n",
+   "note": null,
+   "duration": 0.5675904750823975,
+   "signature": null
+  },
+  {
+   "id": "g0#7",
+   "kind": "shell",
+   "status": "fail",
+   "src": "gunicorn example:app -w 4 -k uvicorn.workers.UvicornWorker",
+   "want": "",
+   "exit_code": 1,
+   "output": "[2026-12-29 17:52:49 +0000] [2212] [INFO] Starting gunicorn 27.0.1\n[2026-12-29 17:52:49 +0000] [2212] [INFO] Listening at: http://127.0.0.1:8000 (2212)\n[2026-12-29 17:52:49 +0000] [2212] [INFO] Using worker: uvicorn.workers.UvicornWorker\n[2026-12-29 17:52:49 +0000] [2213] [INFO] Booting worker with pid: 2213\n[2026-12-29 17:52:49 +0000] [2213] [ERROR] Exception in worker process\nTraceback (most recent call last):\n  File \"/tmp/qst-uvicorn-z8vwfokg/venv/lib/python3.12/site-packages/gunicorn/arbiter.py\", line 752, in spawn_worker\n    worker.init_process()\n  File \"/tmp/qst-uvicorn-z8vwfokg/venv/lib/python3.12/site-packages/gunicorn/workers/base.py\", line 138, in init_process\n    self.load_wsgi()\n  File \"/tmp/qst-uvicorn-z8vwfokg/venv/lib/python3.12/site-packages/gunicorn/workers/base.py\", line 150, in load_wsgi\n    self.wsgi = self.app.wsgi()\n                ^^^^^^^^^^^^^^^\n  File \"/tmp/qst-uvicorn-z8vwfokg/venv/lib/python3.12/site-packages/gunicorn/app/base.py\", line 67, in wsgi\n    self.callable = self.load()\n                    ^^^^^^^^^^^\n  File \"/tmp/qst-uvicorn-z8vwfokg/venv/lib/python3.12/site-packages/gunicorn/app/wsgiapp.py\", line 57, in load\n    return self.load_wsgiapp()\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/qst-uvicorn-z8vwfokg/venv/lib/python3.12/site-packages/gunicorn/app/wsgiapp.py\", line 47, in load_wsgiapp\n    return util.import_app(self.app_uri)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/qst-uvicorn-z8vwfokg/venv/lib/python3.12/site-packages/gunicorn/util.py\", line 420, in import_app\n    mod = importlib.import_module(module)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/importlib/__init__.py\", line 90, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1387, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1360, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1324, in _find_and_load_unlocked\nModuleNotFoundError: No module named 'example'\nNo module named 'example'\n[2026-12-29 17:52:49 +0000] [2213] [INFO] Worker exiting (pid: 2213)\n[2026-12-29 17:52:49 +0000] [2214] [INFO] Booting worker with pid: 2214\n[2026-12-29 17:52:49 +0000] [2214] [ERROR] Exception in worker process\nTraceback (most recent call last):\n  File \"/tmp/qst-uvicorn-z8vwfokg/venv/lib/python3.12/site-packages/gunicorn/arbiter.py\", line 752, in spawn_worker\n    worker.init_process()\n  File \"/tmp/qst-uvicorn-z8vwfokg/venv/lib/python3.12/site-packages/gunicorn/workers/base.py\", line 138, in init_process\n    self.load_wsgi()\n  File \"/tmp/qst-uvicorn-z8vwfokg/venv/lib/python3.12/site-packages/gunicorn/workers/base.py\", line 150, in load_wsgi\n    self.wsgi = self.app.wsgi()\n                ^^^^^^^^^^^^^^^\n  File \"/tmp/qst-uvicorn-z8vwfokg/venv/lib/python3.12/site-packages/gunicorn/app/base.py\", line 67, in wsgi\n    self.callable = self.load\n...[4275 chars cut]...\n load_wsgiapp\n    return util.import_app(self.app_uri)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/qst-uvicorn-z8vwfokg/venv/lib/python3.12/site-packages/gunicorn/util.py\", line 420, in import_app\n    mod = importlib.import_module(module)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/importlib/__init__.py\", line 90, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1387, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1360, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1324, in _find_and_load_unlocked\nModuleNotFoundError: No module named 'example'\nNo module named 'example'\n[2026-12-29 17:52:49 +0000] [2216] [INFO] Worker exiting (pid: 2216)\n[2026-12-29 17:52:49 +0000] [2212] [ERROR] Worker (pid:2213) exited with code 3.\n[2026-12-29 17:52:49 +0000] [2212] [INFO] Control socket listening at /run/user/1001/gunicorn.ctl\n[2026-12-29 17:52:49 +0000] [2212] [ERROR] Worker (pid:2214) exited with code 3.\nTraceback (most recent call last):\n  File \"/tmp/qst-uvicorn-z8vwfokg/venv/lib/python3.12/site-packages/gunicorn/arbiter.py\", line 270, in run\n    handler()\n  File \"/tmp/qst-uvicorn-z8vwfokg/venv/lib/python3.12/site-packages/gunicorn/arbiter.py\", line 299, in handle_chld\n    self.reap_workers()\n  File \"/tmp/qst-uvicorn-z8vwfokg/venv/lib/python3.12/site-packages/gunicorn/arbiter.py\", line 683, in reap_workers\n    raise HaltServer(reason, self.WORKER_BOOT_ERROR)\ngunicorn.errors.HaltServer: <HaltServer 'Worker failed to boot.' 3>\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/qst-uvicorn-z8vwfokg/venv/bin/gunicorn\", line 8, in <module>\n    sys.exit(run())\n             ^^^^^\n  File \"/tmp/qst-uvicorn-z8vwfokg/venv/lib/python3.12/site-packages/gunicorn/app/wsgiapp.py\", line 66, in run\n    WSGIApplication(\"%(prog)s [OPTIONS] [APP_MODULE]\", prog=prog).run()\n  File \"/tmp/qst-uvicorn-z8vwfokg/venv/lib/python3.12/site-packages/gunicorn/app/base.py\", line 236, in run\n    super().run()\n  File \"/tmp/qst-uvicorn-z8vwfokg/venv/lib/python3.12/site-packages/gunicorn/app/base.py\", line 72, in run\n    Arbiter(self).run()\n  File \"/tmp/qst-uvicorn-z8vwfokg/venv/lib/python3.12/site-packages/gunicorn/arbiter.py\", line 278, in run\n    self.halt(reason=inst.reason, exit_status=inst.exit_status)\n  File \"/tmp/qst-uvicorn-z8vwfokg/venv/lib/python3.12/site-packages/gunicorn/arbiter.py\", line 405, in halt\n    self.stop()\n  File \"/tmp/qst-uvicorn-z8vwfokg/venv/lib/python3.12/site-packages/gunicorn/arbiter.py\", line 485, in stop\n    self.reap_workers()\n  File \"/tmp/qst-uvicorn-z8vwfokg/venv/lib/python3.12/site-packages/gunicorn/arbiter.py\", line 683, in reap_workers\n    raise HaltServer(reason, self.WORKER_BOOT_ERROR)\ngunicorn.errors.HaltServer: <HaltServer 'Worker failed to boot.' 3>\n",
+   "note": "exit 1",
+   "duration": 0.36918044090270996,
+   "signature": "g0#7|fail|gunicorn.errors.HaltServer: <HaltServer 'Worker failed to boot.' N>"
+  },
+  {
+   "id": "g0#8",
+   "kind": "python",
+   "status": "pass",
+   "src": "def create_app():\n    app = ...\n    return app\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#9",
+   "kind": "shell",
+   "status": "fail",
+   "src": "uvicorn --factory main:create_app",
+   "want": "",
+   "exit_code": 3,
+   "output": "ERROR:    Error loading ASGI app. Attribute \"create_app\" not found in module \"main\".\n",
+   "note": "exit 3",
+   "duration": 0.07946562767028809,
+   "signature": "g0#9|fail|ERROR:    Error loading ASGI app. Attribute \"create_app\" not found in module \"main\"."
+  }
+ ],
+ "skipped": [
+  {
+   "page": "g0",
+   "block": 1,
+   "cmd": "uv add uvicorn",
+   "reason": "alternative installer or OS package manager (not the pip path)"
+  }
+ ],
+ "install": {
+  "source": "guide",
+  "cmd": "pip install uvicorn",
+  "step": "g0#0",
+  "order_issue": false
+ },
+ "status": "ok",
+ "notes": [],
+ "block_counts": {
+  "g0": 11
+ },
+ "pip_freeze": [
+  "click==8.5.1",
+  "gunicorn==27.0.1",
+  "h11==0.16.0",
+  "uvicorn==0.58.0",
+  "uvicorn-worker==0.4.0"
+ ],
+ "ended_at": "2026-12-29T17:52:49.837443+00:00"
+}

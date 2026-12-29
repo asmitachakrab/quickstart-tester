@@ -1,0 +1,957 @@
+{
+ "guide": "sympy",
+ "attempt": 1,
+ "started_at": "2026-12-29T17:53:01.806094+00:00",
+ "python": "3.12.16",
+ "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+ "spec": {
+  "id": "sympy",
+  "package": "sympy",
+  "category": "sci_ml",
+  "split": "held-out",
+  "pages": [
+   {
+    "url": "https://docs.sympy.org/latest/tutorials/intro-tutorial/preliminaries.html",
+    "format": "html"
+   },
+   {
+    "url": "https://docs.sympy.org/latest/tutorials/intro-tutorial/intro.html",
+    "format": "html"
+   },
+   {
+    "url": "https://docs.sympy.org/latest/tutorials/intro-tutorial/gotchas.html",
+    "format": "html"
+   },
+   {
+    "url": "https://docs.sympy.org/latest/tutorials/intro-tutorial/features.html",
+    "format": "html"
+   }
+  ],
+  "install_pages": [
+   "https://docs.sympy.org/latest/install.html"
+  ],
+  "hints": {},
+  "notes": ""
+ },
+ "pages": [
+  {
+   "url": "https://docs.sympy.org/latest/tutorials/intro-tutorial/preliminaries.html",
+   "sha256": "d33a6836cea401bff5208194e8abb104a08bb236885c49afc066e666ed79ecf8",
+   "bytes": 83095,
+   "file": "guide0.html"
+  },
+  {
+   "url": "https://docs.sympy.org/latest/tutorials/intro-tutorial/intro.html",
+   "sha256": "9cca1c9ee000445524ba6ab9965e12dde6886a958e834254a565e409da17b535",
+   "bytes": 103212,
+   "file": "guide1.html"
+  },
+  {
+   "url": "https://docs.sympy.org/latest/tutorials/intro-tutorial/gotchas.html",
+   "sha256": "6ed8f74982118653af75c71c509d4856e051d9f9724b766bf95744fdba2b888b",
+   "bytes": 111983,
+   "file": "guide2.html"
+  },
+  {
+   "url": "https://docs.sympy.org/latest/tutorials/intro-tutorial/features.html",
+   "sha256": "d5143720bc550fe7e3c8059cd428b13ade019f28ff81a943684c47c89efdb70b",
+   "bytes": 86070,
+   "file": "guide3.html"
+  },
+  {
+   "url": "https://docs.sympy.org/latest/install.html",
+   "sha256": "957398b9c2fa9294b61d0194a2b2d4c21dd66603ad1d79a399bbf3be0c0e7df5",
+   "bytes": 91100,
+   "file": "install0.html"
+  }
+ ],
+ "steps": [
+  {
+   "id": "install",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pip install sympy",
+   "want": "",
+   "exit_code": 0,
+   "output": "Collecting sympy\n  Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)\nCollecting mpmath<1.4,>=1.1.0 (from sympy)\n  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)\nDownloading sympy-1.14.0-py3-none-any.whl (6.3 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 6.3/6.3 MB 61.6 MB/s eta 0:00:00\nDownloading mpmath-1.3.0-py3-none-any.whl (536 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 536.2/536.2 kB 114.0 MB/s eta 0:00:00\nInstalling collected packages: mpmath, sympy\nSuccessfully installed mpmath-1.3.0 sympy-1.14.0\n",
+   "duration": 5.1344828605651855,
+   "signature": null
+  },
+  {
+   "id": "g1#0",
+   "kind": "repl",
+   "status": "pass",
+   "src": "import math\r\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g1#1",
+   "kind": "repl",
+   "status": "pass",
+   "src": "math.sqrt(9)\r\n",
+   "want": "3.0\r\n",
+   "output": "3.0\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g1#2",
+   "kind": "repl",
+   "status": "output_mismatch",
+   "src": "math.sqrt(8)\r\n",
+   "want": "2.82842712475\r\n",
+   "output": "2.8284271247461903\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g1#3",
+   "kind": "repl",
+   "status": "pass",
+   "src": "import sympy\r\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g1#4",
+   "kind": "repl",
+   "status": "pass",
+   "src": "sympy.sqrt(3)\r\n",
+   "want": "sqrt(3)\r\n",
+   "output": "sqrt(3)\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g1#5",
+   "kind": "repl",
+   "status": "pass",
+   "src": "sympy.sqrt(8)\r\n",
+   "want": "2*sqrt(2)\r\n",
+   "output": "2*sqrt(2)\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g1#6",
+   "kind": "repl",
+   "status": "pass",
+   "src": "from sympy import symbols\r\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g1#7",
+   "kind": "repl",
+   "status": "pass",
+   "src": "x, y = symbols('x y')\r\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g1#8",
+   "kind": "repl",
+   "status": "pass",
+   "src": "expr = x + 2*y\r\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g1#9",
+   "kind": "repl",
+   "status": "pass",
+   "src": "expr\r\n",
+   "want": "x + 2*y\r\n",
+   "output": "x + 2*y\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g1#10",
+   "kind": "repl",
+   "status": "pass",
+   "src": "expr + 1\r\n",
+   "want": "x + 2*y + 1\r\n",
+   "output": "x + 2*y + 1\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g1#11",
+   "kind": "repl",
+   "status": "pass",
+   "src": "expr - x\r\n",
+   "want": "2*y\r\n",
+   "output": "2*y\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g1#12",
+   "kind": "repl",
+   "status": "pass",
+   "src": "x*expr\r\n",
+   "want": "x*(x + 2*y)\r\n",
+   "output": "x*(x + 2*y)\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g1#13",
+   "kind": "repl",
+   "status": "pass",
+   "src": "from sympy import expand, factor\r\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g1#14",
+   "kind": "repl",
+   "status": "pass",
+   "src": "expanded_expr = expand(x*expr)\r\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g1#15",
+   "kind": "repl",
+   "status": "pass",
+   "src": "expanded_expr\r\n",
+   "want": "x**2 + 2*x*y\r\n",
+   "output": "x**2 + 2*x*y\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g1#16",
+   "kind": "repl",
+   "status": "pass",
+   "src": "factor(expanded_expr)\r\n",
+   "want": "x*(x + 2*y)\r\n",
+   "output": "x*(x + 2*y)\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g1#17",
+   "kind": "repl",
+   "status": "pass",
+   "src": "from sympy import *\r\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g1#18",
+   "kind": "repl",
+   "status": "pass",
+   "src": "x, t, z, nu = symbols('x t z nu')\r\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g1#19",
+   "kind": "repl",
+   "status": "pass",
+   "src": "init_printing(use_unicode=True)\r\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g1#20",
+   "kind": "repl",
+   "status": "pass",
+   "src": "diff(sin(x)*exp(x), x)\r\n",
+   "want": " x           x\r\n\u212f \u22c5sin(x) + \u212f \u22c5cos(x)\r\n",
+   "output": " x           x       \n\u212f \u22c5sin(x) + \u212f \u22c5cos(x)\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g1#21",
+   "kind": "repl",
+   "status": "pass",
+   "src": "integrate(exp(x)*sin(x) + exp(x)*cos(x), x)\r\n",
+   "want": " x\r\n\u212f \u22c5sin(x)\r\n",
+   "output": " x       \n\u212f \u22c5sin(x)\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g1#22",
+   "kind": "repl",
+   "status": "pass",
+   "src": "integrate(sin(x**2), (x, -oo, oo))\r\n",
+   "want": "\u221a2\u22c5\u221a\u03c0\r\n\u2500\u2500\u2500\u2500\u2500\r\n  2\r\n",
+   "output": "\u221a2\u22c5\u221a\u03c0\n\u2500\u2500\u2500\u2500\u2500\n  2  \n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g1#23",
+   "kind": "repl",
+   "status": "pass",
+   "src": "limit(sin(x)/x, x, 0)\r\n",
+   "want": "1\r\n",
+   "output": "1\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g1#24",
+   "kind": "repl",
+   "status": "pass",
+   "src": "solve(x**2 - 2, x)\r\n",
+   "want": "[-\u221a2, \u221a2]\r\n",
+   "output": "[-\u221a2, \u221a2]\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g1#25",
+   "kind": "repl",
+   "status": "pass",
+   "src": "y = Function('y')\r\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g1#26",
+   "kind": "repl",
+   "status": "pass",
+   "src": "dsolve(Eq(y(t).diff(t, t) - y(t), exp(t)), y(t))\r\n",
+   "want": "           -t   \u239b     t\u239e  t\r\ny(t) = C\u2082\u22c5\u212f   + \u239cC\u2081 + \u2500\u239f\u22c5\u212f\r\n                \u239d     2\u23a0\r\n",
+   "output": "           -t   \u239b     t\u239e  t\ny(t) = C\u2082\u22c5\u212f   + \u239cC\u2081 + \u2500\u239f\u22c5\u212f \n                \u239d     2\u23a0   \n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g1#27",
+   "kind": "repl",
+   "status": "pass",
+   "src": "Matrix([[1, 2], [2, 2]]).eigenvals()\r\n",
+   "want": "\u23a73   \u221a17     3   \u221a17   \u23ab\r\n\u23a8\u2500 - \u2500\u2500\u2500: 1, \u2500 + \u2500\u2500\u2500: 1\u23ac\r\n\u23a92    2      2    2    \u23ad\r\n",
+   "output": "\u23a73   \u221a17     3   \u221a17   \u23ab\n\u23a8\u2500 - \u2500\u2500\u2500: 1, \u2500 + \u2500\u2500\u2500: 1\u23ac\n\u23a92    2      2    2    \u23ad\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g1#28",
+   "kind": "repl",
+   "status": "pass",
+   "src": "besselj(nu, z).rewrite(jn)\r\n",
+   "want": "\u221a2\u22c5\u221az\u22c5jn(\u03bd - 1/2, z)\r\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\r\n         \u221a\u03c0\r\n",
+   "output": "\u221a2\u22c5\u221az\u22c5jn(\u03bd - 1/2, z)\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n         \u221a\u03c0         \n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g1#29",
+   "kind": "repl",
+   "status": "pass",
+   "src": "latex(Integral(cos(x)**2, (x, 0, pi)))\r\n",
+   "want": "\\int\\limits_{0}^{\\pi} \\cos^{2}{\\left(x \\right)}\\, dx\r\n",
+   "output": "\\int\\limits_{0}^{\\pi} \\cos^{2}{\\left(x \\right)}\\, dx\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#0",
+   "kind": "repl",
+   "status": "pass",
+   "src": "from sympy import *\r\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#1",
+   "kind": "repl",
+   "status": "output_mismatch",
+   "src": "x + 1\r\n",
+   "want": "Traceback (most recent call last):\r\n...\r\nNameError: name 'x' is not defined\r\n",
+   "output": "x + 1\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#2",
+   "kind": "repl",
+   "status": "pass",
+   "src": "x = symbols('x')\r\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#3",
+   "kind": "repl",
+   "status": "pass",
+   "src": "x + 1\r\n",
+   "want": "x + 1\r\n",
+   "output": "x + 1\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#4",
+   "kind": "repl",
+   "status": "pass",
+   "src": "x, y, z = symbols('x y z')\r\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#5",
+   "kind": "repl",
+   "status": "pass",
+   "src": "a, b = symbols('b a')\r\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#6",
+   "kind": "repl",
+   "status": "pass",
+   "src": "a\r\n",
+   "want": "b\r\n",
+   "output": "b\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#7",
+   "kind": "repl",
+   "status": "pass",
+   "src": "b\r\n",
+   "want": "a\r\n",
+   "output": "a\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#8",
+   "kind": "repl",
+   "status": "pass",
+   "src": "crazy = symbols('unrelated')\r\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#9",
+   "kind": "repl",
+   "status": "pass",
+   "src": "crazy + 1\r\n",
+   "want": "unrelated + 1\r\n",
+   "output": "unrelated + 1\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#10",
+   "kind": "python",
+   "status": "pass",
+   "src": "x = symbols('x')\r\nexpr = x + 1\r\nx = 2\r\nprint(expr)\r\n",
+   "want": "",
+   "output": "x + 1\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#11",
+   "kind": "repl",
+   "status": "pass",
+   "src": "x = symbols('x')\r\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#12",
+   "kind": "repl",
+   "status": "pass",
+   "src": "expr = x + 1\r\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#13",
+   "kind": "repl",
+   "status": "pass",
+   "src": "x = 2\r\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#14",
+   "kind": "repl",
+   "status": "pass",
+   "src": "print(expr)\r\n",
+   "want": "x + 1\r\n",
+   "output": "x + 1\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#15",
+   "kind": "repl",
+   "status": "pass",
+   "src": "x = 'abc'\r\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#16",
+   "kind": "repl",
+   "status": "pass",
+   "src": "expr = x + 'def'\r\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#17",
+   "kind": "repl",
+   "status": "output_mismatch",
+   "src": "expr\r\n",
+   "want": "'abcdef'\r\n",
+   "output": "abcdef\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#18",
+   "kind": "repl",
+   "status": "pass",
+   "src": "x = 'ABC'\r\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#19",
+   "kind": "repl",
+   "status": "output_mismatch",
+   "src": "expr\r\n",
+   "want": "'abcdef'\r\n",
+   "output": "abcdef\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#20",
+   "kind": "repl",
+   "status": "pass",
+   "src": "x = symbols('x')\r\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#21",
+   "kind": "repl",
+   "status": "pass",
+   "src": "expr = x + 1\r\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#22",
+   "kind": "repl",
+   "status": "pass",
+   "src": "expr.subs(x, 2)\r\n",
+   "want": "3\r\n",
+   "output": "3\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#23",
+   "kind": "repl",
+   "status": "pass",
+   "src": "x = symbols('x')\r\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#24",
+   "kind": "repl",
+   "status": "pass",
+   "src": "expr = x + 1\r\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#25",
+   "kind": "repl",
+   "status": "pass",
+   "src": "expr.subs(x, 2)\r\n",
+   "want": "3\r\n",
+   "output": "3\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#26",
+   "kind": "repl",
+   "status": "pass",
+   "src": "x + 1 == 4\r\n",
+   "want": "False\r\n",
+   "output": "False\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#27",
+   "kind": "repl",
+   "status": "output_mismatch",
+   "src": "Eq(x + 1, 4)\r\n",
+   "want": "Eq(x + 1, 4)\r\n",
+   "output": "x + 1 = 4\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#28",
+   "kind": "repl",
+   "status": "pass",
+   "src": "(x + 1)**2 == x**2 + 2*x + 1\r\n",
+   "want": "False\r\n",
+   "output": "False\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#29",
+   "kind": "repl",
+   "status": "pass",
+   "src": "a = (x + 1)**2\r\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#30",
+   "kind": "repl",
+   "status": "pass",
+   "src": "b = x**2 + 2*x + 1\r\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#31",
+   "kind": "repl",
+   "status": "pass",
+   "src": "simplify(a - b)\r\n",
+   "want": "0\r\n",
+   "output": "0\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#32",
+   "kind": "repl",
+   "status": "pass",
+   "src": "c = x**2 - 2*x + 1\r\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#33",
+   "kind": "repl",
+   "status": "output_mismatch",
+   "src": "simplify(a - c)\r\n",
+   "want": "4*x\r\n",
+   "output": "4\u22c5x\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#34",
+   "kind": "repl",
+   "status": "pass",
+   "src": "a = cos(x)**2 - sin(x)**2\r\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#35",
+   "kind": "repl",
+   "status": "pass",
+   "src": "b = cos(2*x)\r\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#36",
+   "kind": "repl",
+   "status": "pass",
+   "src": "a.equals(b)\r\n",
+   "want": "True\r\n",
+   "output": "True\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#37",
+   "kind": "repl",
+   "status": "pass",
+   "src": "True ^ False\r\n",
+   "want": "True\r\n",
+   "output": "True\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#38",
+   "kind": "repl",
+   "status": "pass",
+   "src": "True ^ True\r\n",
+   "want": "False\r\n",
+   "output": "False\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#39",
+   "kind": "repl",
+   "status": "output_mismatch",
+   "src": "Xor(x, y)\r\n",
+   "want": "x ^ y\r\n",
+   "output": "x \u22bb y\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#40",
+   "kind": "repl",
+   "status": "pass",
+   "src": "type(Integer(1) + 1)\r\n",
+   "want": "<class 'sympy.core.numbers.Integer'>\r\n",
+   "output": "<class 'sympy.core.numbers.Integer'>\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#41",
+   "kind": "repl",
+   "status": "pass",
+   "src": "type(1 + 1)\r\n",
+   "want": "<... 'int'>\r\n",
+   "output": "<class 'int'>\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#42",
+   "kind": "repl",
+   "status": "pass",
+   "src": "Integer(1)/Integer(3)\r\n",
+   "want": "1/3\r\n",
+   "output": "1/3\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#43",
+   "kind": "repl",
+   "status": "pass",
+   "src": "type(Integer(1)/Integer(3))\r\n",
+   "want": "<class 'sympy.core.numbers.Rational'>\r\n",
+   "output": "<class 'sympy.core.numbers.Rational'>\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#44",
+   "kind": "repl",
+   "status": "pass",
+   "src": "1/2\r\n",
+   "want": "0.5\r\n",
+   "output": "0.5\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#45",
+   "kind": "repl",
+   "status": "pass",
+   "src": "Rational(1, 2)\r\n",
+   "want": "1/2\r\n",
+   "output": "1/2\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#46",
+   "kind": "repl",
+   "status": "pass",
+   "src": "x + 1/2\r\n",
+   "want": "x + 0.5\r\n",
+   "output": "x + 0.5\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g2#47",
+   "kind": "repl",
+   "status": "pass",
+   "src": "x + Rational(1, 2)\r\n",
+   "want": "x + 1/2\r\n",
+   "output": "x + 1/2\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  }
+ ],
+ "skipped": [],
+ "install": {
+  "source": "install_page",
+  "cmd": "pip install sympy"
+ },
+ "status": "ok",
+ "notes": [],
+ "block_counts": {
+  "g0": 0,
+  "g1": 19,
+  "g2": 23,
+  "g3": 0
+ },
+ "pip_freeze": [
+  "mpmath==1.3.0",
+  "sympy==1.14.0"
+ ],
+ "ended_at": "2026-12-29T17:53:10.732863+00:00"
+}

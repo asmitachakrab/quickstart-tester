@@ -1,0 +1,661 @@
+{
+ "guide": "openpyxl",
+ "attempt": 1,
+ "started_at": "2026-12-29T17:53:03.477563+00:00",
+ "python": "3.12.16",
+ "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+ "spec": {
+  "id": "openpyxl",
+  "package": "openpyxl",
+  "category": "data",
+  "split": "held-out",
+  "pages": [
+   {
+    "url": "https://openpyxl.readthedocs.io/en/stable/tutorial.html",
+    "format": "html"
+   }
+  ],
+  "install_pages": [
+   "https://openpyxl.readthedocs.io/en/stable/"
+  ],
+  "hints": {},
+  "notes": "20th guide: filler by rule; page chosen by assistant, confirm from fetched hash"
+ },
+ "pages": [
+  {
+   "url": "https://openpyxl.readthedocs.io/en/stable/tutorial.html",
+   "sha256": "beb38543c67e4302448eeaf61e2aa679fc1acccf52fa7f62e93bc5da09007fe9",
+   "bytes": 40273,
+   "file": "guide0.html"
+  },
+  {
+   "url": "https://openpyxl.readthedocs.io/en/stable/",
+   "sha256": "9460a1193ad854f887d181d268710ddb35d905704b5e86ca0123ab5e025b0a9a",
+   "bytes": 17232,
+   "file": "install0.html"
+  }
+ ],
+ "steps": [
+  {
+   "id": "g0#0",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pip install openpyxl",
+   "want": "",
+   "exit_code": 0,
+   "output": "Collecting openpyxl\n  Downloading openpyxl-3.1.5-py2.py3-none-any.whl.metadata (2.5 kB)\nCollecting et-xmlfile (from openpyxl)\n  Downloading et_xmlfile-2.0.0-py3-none-any.whl.metadata (2.7 kB)\nDownloading openpyxl-3.1.5-py2.py3-none-any.whl (250 kB)\nDownloading et_xmlfile-2.0.0-py3-none-any.whl (18 kB)\nInstalling collected packages: et-xmlfile, openpyxl\nSuccessfully installed et-xmlfile-2.0.0 openpyxl-3.1.5\n",
+   "note": null,
+   "duration": 0.843620777130127,
+   "signature": null
+  },
+  {
+   "id": "g0#1",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pip install pillow",
+   "want": "",
+   "exit_code": 0,
+   "output": "Collecting pillow\n  Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)\nDownloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 7.1/7.1 MB 36.7 MB/s eta 0:00:00\nInstalling collected packages: pillow\nSuccessfully installed pillow-13.0.0\n",
+   "note": null,
+   "duration": 1.0696747303009033,
+   "signature": null
+  },
+  {
+   "id": "g0#2",
+   "kind": "repl",
+   "status": "pass",
+   "src": "from openpyxl import Workbook\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#3",
+   "kind": "repl",
+   "status": "pass",
+   "src": "wb = Workbook()\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#4",
+   "kind": "repl",
+   "status": "pass",
+   "src": "ws = wb.active\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#5",
+   "kind": "repl",
+   "status": "output_mismatch",
+   "src": "ws1 = wb.create_sheet(\"Mysheet\") # insert at the end (default)\n",
+   "want": "# or\n",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#6",
+   "kind": "repl",
+   "status": "output_mismatch",
+   "src": "ws2 = wb.create_sheet(\"Mysheet\", 0) # insert at first position\n",
+   "want": "# or\n",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#7",
+   "kind": "repl",
+   "status": "pass",
+   "src": "ws3 = wb.create_sheet(\"Mysheet\", -1) # insert at the penultimate position\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#8",
+   "kind": "python",
+   "status": "pass",
+   "src": "ws.title = \"New Title\"\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#9",
+   "kind": "repl",
+   "status": "pass",
+   "src": "ws3 = wb[\"New Title\"]\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#10",
+   "kind": "repl",
+   "status": "output_mismatch",
+   "src": "print(wb.sheetnames)\n",
+   "want": "['Sheet2', 'New Title', 'Sheet1']\n",
+   "output": "['Mysheet1', 'New Title', 'Mysheet2', 'Mysheet']\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#11",
+   "kind": "repl",
+   "status": "pass",
+   "src": "for sheet in wb:\n    print(sheet.title)\n",
+   "want": "",
+   "output": "Mysheet1\nNew Title\nMysheet2\nMysheet\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#12",
+   "kind": "repl",
+   "status": "pass",
+   "src": "source = wb.active\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#13",
+   "kind": "repl",
+   "status": "pass",
+   "src": "target = wb.copy_worksheet(source)\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#14",
+   "kind": "repl",
+   "status": "pass",
+   "src": "c = ws['A4']\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#15",
+   "kind": "repl",
+   "status": "pass",
+   "src": "ws['A4'] = 4\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#16",
+   "kind": "repl",
+   "status": "pass",
+   "src": "d = ws.cell(row=4, column=2, value=10)\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#17",
+   "kind": "repl",
+   "status": "pass",
+   "src": "for x in range(1,101):\n       for y in range(1,101):\n           ws.cell(row=x, column=y)\n",
+   "want": "",
+   "output": "<Cell 'New Title'.A1>\n<Cell 'New Title'.B1>\n<Cell 'New Title'.C1>\n<Cell 'New Title'.D1>\n<Cell 'New Title'.E1>\n<Cell 'New Title'.F1>\n<Cell 'New Title'.G1>\n<Cell 'New Title'.H1>\n<Cell 'New Title'.I1>\n<Cell 'New Title'.J1>\n<Cell 'New Title'.K1>\n<Cell 'New Title'.L1>\n<Cell 'New Title'.M1>\n<Cell 'New Title'.N1>\n<Cell 'New Title'.O1>\n<Cell 'New Title'.P1>\n<Cell 'New Title'.Q1>\n<Cell 'New Title'.R1>\n<Cell 'New Title'.S1>\n<Cell 'New Title'.T1>\n<Cell 'New Title'.U1>\n<Cell 'New Title'.V1>\n<Cell 'New Title'.W1>\n<Cell 'New Title'.X1>\n<Cell 'New Title'.Y1>\n<Cell 'New Title'.Z1>\n<Cell 'New Title'.AA1>\n<Cell 'New Title'.AB1>\n<Cell 'New Title'.AC1>\n<Cell 'New Title'.AD1>\n<Cell 'New Title'.AE1>\n<Cell 'New Title'.AF1>\n<Cell 'New Title'.AG1>\n<Cell 'New Title'.AH1>\n<Cell 'New Title'.AI1>\n<Cell 'New Title'.AJ1>\n<Cell 'New Title'.AK1>\n<Cell 'New Title'.AL1>\n<Cell 'New Title'.AM1>\n<Cell 'New Title'.AN1>\n<Cell 'New Title'.AO1>\n<Cell 'New Title'.AP1>\n<Cell 'New Title'.AQ1>\n<Cell 'New Title'.AR1>\n<Cell 'New Title'.AS1>\n<Cell 'New Title'.AT1>\n<Cell 'New Title'.AU1>\n<Cell 'New Title'.AV1>\n<Cell 'New Title'.AW1>\n<Cell 'New Title'.AX1>\n<Cell 'New Title'.AY1>\n<Cell 'New Title'.AZ1>\n<Cell 'New Title'.BA1>\n<Cell 'New Title'.BB1>\n<Cell 'New Title'.BC1>\n<Cell 'New Title'.BD1>\n<Cell 'New Title'.BE1>\n<Cell 'New Title'.BF1>\n<Cell 'New Title'.BG1>\n<Cell 'New Title'.BH1>\n<Cell 'New Title'.BI1>\n<Cell 'New Title'.BJ1>\n<Cell 'New Title'.BK1>\n<Cell 'New Title'.BL1>\n<Cell 'New Title'.BM1>\n<Cell 'New Title'.BN1>\n<Cell 'New Title'.BO1>\n<Cell 'New Title'.BP1>\n<Cell 'New Title'.BQ1>\n<Cell 'New Title'.BR1>\n<Cell 'New Title'.BS1>\n<Cell 'New Title'.BT1>\n<Cell 'New Title'.BU1>\n<Cell 'New Title'.BV1>\n<Cell 'New Title'.BW1>\n<Cell 'New Title'.BX1>\n<Cell 'New Title'.BY1>\n<Cell 'New Title'.BZ1>\n<Cell 'New Title'.CA1>\n<Cell 'New Title'.CB1>\n<Cell 'New Title'.CC1>\n<Cell 'New Title'.CD1>\n<Cell 'New Title'.CE1>\n<Cell 'New Title'.CF1>\n<Cell 'New Title'.CG1>\n<Cell 'New Title'.CH1>\n<Cell 'New Title'.CI1>\n<Cell 'New Title'.CJ1>\n<Cell 'New Title'.CK1>\n<Cell 'New Title'.CL1>\n<Cell 'New Title'.CM1>\n<Cell 'New Title'.CN1>\n<Cell 'New Title'.CO1>\n<Cell 'New Title'.CP1>\n<Cell 'New Title'.CQ1>\n<Cell 'New Title'.CR1>\n<Cell 'New Title'.CS1>\n<Cell 'New Title'.CT1>\n<Cell 'New Title'.CU1>\n<Cell 'New Title'.CV1>\n<Cell 'New Title'.A2>\n<Cell 'New Title'.B2>\n<Cell 'New Title'.C2>\n<Cell 'New Title'.D2>\n<Cell 'New Title'.E2>\n<Cell 'New Title'.F2>\n<Cell 'New Title'.G2>\n<Cell 'New Title'.H2>\n<Cell 'New Title'.I2>\n<Cell 'New Title'.J2>\n<Cell 'New Title'.K2>\n<Cell 'New Title'.L2>\n<Cell 'New Title'.M2>\n<Cell 'New Title'.N2>\n<Cell 'New Title'.O2>\n<Cell 'New Title'.P2>\n<Cell 'New Title'.Q2>\n<Cell 'New Title'.R2>\n<Cell 'New Title'.S2>\n<Cell 'New Title'.T2>\n<Cell 'New Title'.U2>\n<Cell 'New Title'.V2>\n<Cell 'New Title'.W2>\n<Cell 'New Title'.X2>\n<Cell 'New Title'.Y2>\n<Cell 'New Title'.Z2>\n<Cell 'New Title'.AA2>\n<Cell 'New Title'.AB2>\n<Cell 'New Title'.AC2>\n<Cell 'New Title'.AD2>\n<Cell 'New Title'.AE2>\n<Cell 'New Title'.AF2>\n<Cell 'New Title\n...[230600 chars cut]...\nell 'New Title'.CA99>\n<Cell 'New Title'.CB99>\n<Cell 'New Title'.CC99>\n<Cell 'New Title'.CD99>\n<Cell 'New Title'.CE99>\n<Cell 'New Title'.CF99>\n<Cell 'New Title'.CG99>\n<Cell 'New Title'.CH99>\n<Cell 'New Title'.CI99>\n<Cell 'New Title'.CJ99>\n<Cell 'New Title'.CK99>\n<Cell 'New Title'.CL99>\n<Cell 'New Title'.CM99>\n<Cell 'New Title'.CN99>\n<Cell 'New Title'.CO99>\n<Cell 'New Title'.CP99>\n<Cell 'New Title'.CQ99>\n<Cell 'New Title'.CR99>\n<Cell 'New Title'.CS99>\n<Cell 'New Title'.CT99>\n<Cell 'New Title'.CU99>\n<Cell 'New Title'.CV99>\n<Cell 'New Title'.A100>\n<Cell 'New Title'.B100>\n<Cell 'New Title'.C100>\n<Cell 'New Title'.D100>\n<Cell 'New Title'.E100>\n<Cell 'New Title'.F100>\n<Cell 'New Title'.G100>\n<Cell 'New Title'.H100>\n<Cell 'New Title'.I100>\n<Cell 'New Title'.J100>\n<Cell 'New Title'.K100>\n<Cell 'New Title'.L100>\n<Cell 'New Title'.M100>\n<Cell 'New Title'.N100>\n<Cell 'New Title'.O100>\n<Cell 'New Title'.P100>\n<Cell 'New Title'.Q100>\n<Cell 'New Title'.R100>\n<Cell 'New Title'.S100>\n<Cell 'New Title'.T100>\n<Cell 'New Title'.U100>\n<Cell 'New Title'.V100>\n<Cell 'New Title'.W100>\n<Cell 'New Title'.X100>\n<Cell 'New Title'.Y100>\n<Cell 'New Title'.Z100>\n<Cell 'New Title'.AA100>\n<Cell 'New Title'.AB100>\n<Cell 'New Title'.AC100>\n<Cell 'New Title'.AD100>\n<Cell 'New Title'.AE100>\n<Cell 'New Title'.AF100>\n<Cell 'New Title'.AG100>\n<Cell 'New Title'.AH100>\n<Cell 'New Title'.AI100>\n<Cell 'New Title'.AJ100>\n<Cell 'New Title'.AK100>\n<Cell 'New Title'.AL100>\n<Cell 'New Title'.AM100>\n<Cell 'New Title'.AN100>\n<Cell 'New Title'.AO100>\n<Cell 'New Title'.AP100>\n<Cell 'New Title'.AQ100>\n<Cell 'New Title'.AR100>\n<Cell 'New Title'.AS100>\n<Cell 'New Title'.AT100>\n<Cell 'New Title'.AU100>\n<Cell 'New Title'.AV100>\n<Cell 'New Title'.AW100>\n<Cell 'New Title'.AX100>\n<Cell 'New Title'.AY100>\n<Cell 'New Title'.AZ100>\n<Cell 'New Title'.BA100>\n<Cell 'New Title'.BB100>\n<Cell 'New Title'.BC100>\n<Cell 'New Title'.BD100>\n<Cell 'New Title'.BE100>\n<Cell 'New Title'.BF100>\n<Cell 'New Title'.BG100>\n<Cell 'New Title'.BH100>\n<Cell 'New Title'.BI100>\n<Cell 'New Title'.BJ100>\n<Cell 'New Title'.BK100>\n<Cell 'New Title'.BL100>\n<Cell 'New Title'.BM100>\n<Cell 'New Title'.BN100>\n<Cell 'New Title'.BO100>\n<Cell 'New Title'.BP100>\n<Cell 'New Title'.BQ100>\n<Cell 'New Title'.BR100>\n<Cell 'New Title'.BS100>\n<Cell 'New Title'.BT100>\n<Cell 'New Title'.BU100>\n<Cell 'New Title'.BV100>\n<Cell 'New Title'.BW100>\n<Cell 'New Title'.BX100>\n<Cell 'New Title'.BY100>\n<Cell 'New Title'.BZ100>\n<Cell 'New Title'.CA100>\n<Cell 'New Title'.CB100>\n<Cell 'New Title'.CC100>\n<Cell 'New Title'.CD100>\n<Cell 'New Title'.CE100>\n<Cell 'New Title'.CF100>\n<Cell 'New Title'.CG100>\n<Cell 'New Title'.CH100>\n<Cell 'New Title'.CI100>\n<Cell 'New Title'.CJ100>\n<Cell 'New Title'.CK100>\n<Cell 'New Title'.CL100>\n<Cell 'New Title'.CM100>\n<Cell 'New Title'.CN100>\n<Cell 'New Title'.CO100>\n<Cell 'New Title'.CP100>\n<Cell 'New Title'.CQ100>\n<Cell 'New Title'.CR100>\n<Cell 'New Title'.CS100>\n<Cell 'New Title'.CT100>\n<Cell 'New Title'.CU100>\n<Cell 'New Title'.CV100>\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#18",
+   "kind": "repl",
+   "status": "pass",
+   "src": "cell_range = ws['A1':'C2']\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#19",
+   "kind": "repl",
+   "status": "pass",
+   "src": "colC = ws['C']\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#20",
+   "kind": "repl",
+   "status": "pass",
+   "src": "col_range = ws['C:D']\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#21",
+   "kind": "repl",
+   "status": "pass",
+   "src": "row10 = ws[10]\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#22",
+   "kind": "repl",
+   "status": "pass",
+   "src": "row_range = ws[5:10]\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#23",
+   "kind": "repl",
+   "status": "output_mismatch",
+   "src": "for row in ws.iter_rows(min_row=1, max_col=3, max_row=2):\n   for cell in row:\n       print(cell)\n",
+   "want": "<Cell Sheet1.A1>\n<Cell Sheet1.B1>\n<Cell Sheet1.C1>\n<Cell Sheet1.A2>\n<Cell Sheet1.B2>\n<Cell Sheet1.C2>\n",
+   "output": "<Cell 'New Title'.A1>\n<Cell 'New Title'.B1>\n<Cell 'New Title'.C1>\n<Cell 'New Title'.A2>\n<Cell 'New Title'.B2>\n<Cell 'New Title'.C2>\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#24",
+   "kind": "repl",
+   "status": "output_mismatch",
+   "src": "for col in ws.iter_cols(min_row=1, max_col=3, max_row=2):\n    for cell in col:\n        print(cell)\n",
+   "want": "<Cell Sheet1.A1>\n<Cell Sheet1.A2>\n<Cell Sheet1.B1>\n<Cell Sheet1.B2>\n<Cell Sheet1.C1>\n<Cell Sheet1.C2>\n",
+   "output": "<Cell 'New Title'.A1>\n<Cell 'New Title'.A2>\n<Cell 'New Title'.B1>\n<Cell 'New Title'.B2>\n<Cell 'New Title'.C1>\n<Cell 'New Title'.C2>\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#25",
+   "kind": "repl",
+   "status": "pass",
+   "src": "ws = wb.active\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#26",
+   "kind": "repl",
+   "status": "pass",
+   "src": "ws['C9'] = 'hello world'\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#27",
+   "kind": "repl",
+   "status": "output_mismatch",
+   "src": "tuple(ws.rows)\n",
+   "want": "((<Cell Sheet.A1>, <Cell Sheet.B1>, <Cell Sheet.C1>),\n(<Cell Sheet.A2>, <Cell Sheet.B2>, <Cell Sheet.C2>),\n(<Cell Sheet.A3>, <Cell Sheet.B3>, <Cell Sheet.C3>),\n(<Cell Sheet.A4>, <Cell Sheet.B4>, <Cell Sheet.C4>),\n(<Cell Sheet.A5>, <Cell Sheet.B5>, <Cell Sheet.C5>),\n(<Cell Sheet.A6>, <Cell Sheet.B6>, <Cell Sheet.C6>),\n(<Cell Sheet.A7>, <Cell Sheet.B7>, <Cell Sheet.C7>),\n(<Cell Sheet.A8>, <Cell Sheet.B8>, <Cell Sheet.C8>),\n(<Cell Sheet.A9>, <Cell Sheet.B9>, <Cell Sheet.C9>))\n",
+   "output": "((<Cell 'Mysheet1'.A1>, <Cell 'Mysheet1'.B1>, <Cell 'Mysheet1'.C1>), (<Cell 'Mysheet1'.A2>, <Cell 'Mysheet1'.B2>, <Cell 'Mysheet1'.C2>), (<Cell 'Mysheet1'.A3>, <Cell 'Mysheet1'.B3>, <Cell 'Mysheet1'.C3>), (<Cell 'Mysheet1'.A4>, <Cell 'Mysheet1'.B4>, <Cell 'Mysheet1'.C4>), (<Cell 'Mysheet1'.A5>, <Cell 'Mysheet1'.B5>, <Cell 'Mysheet1'.C5>), (<Cell 'Mysheet1'.A6>, <Cell 'Mysheet1'.B6>, <Cell 'Mysheet1'.C6>), (<Cell 'Mysheet1'.A7>, <Cell 'Mysheet1'.B7>, <Cell 'Mysheet1'.C7>), (<Cell 'Mysheet1'.A8>, <Cell 'Mysheet1'.B8>, <Cell 'Mysheet1'.C8>), (<Cell 'Mysheet1'.A9>, <Cell 'Mysheet1'.B9>, <Cell 'Mysheet1'.C9>))\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#28",
+   "kind": "repl",
+   "status": "output_mismatch",
+   "src": "tuple(ws.columns)\n",
+   "want": "((<Cell Sheet.A1>,\n<Cell Sheet.A2>,\n<Cell Sheet.A3>,\n<Cell Sheet.A4>,\n<Cell Sheet.A5>,\n<Cell Sheet.A6>,\n...\n<Cell Sheet.B7>,\n<Cell Sheet.B8>,\n<Cell Sheet.B9>),\n(<Cell Sheet.C1>,\n<Cell Sheet.C2>,\n<Cell Sheet.C3>,\n<Cell Sheet.C4>,\n<Cell Sheet.C5>,\n<Cell Sheet.C6>,\n<Cell Sheet.C7>,\n<Cell Sheet.C8>,\n<Cell Sheet.C9>))\n",
+   "output": "((<Cell 'Mysheet1'.A1>, <Cell 'Mysheet1'.A2>, <Cell 'Mysheet1'.A3>, <Cell 'Mysheet1'.A4>, <Cell 'Mysheet1'.A5>, <Cell 'Mysheet1'.A6>, <Cell 'Mysheet1'.A7>, <Cell 'Mysheet1'.A8>, <Cell 'Mysheet1'.A9>), (<Cell 'Mysheet1'.B1>, <Cell 'Mysheet1'.B2>, <Cell 'Mysheet1'.B3>, <Cell 'Mysheet1'.B4>, <Cell 'Mysheet1'.B5>, <Cell 'Mysheet1'.B6>, <Cell 'Mysheet1'.B7>, <Cell 'Mysheet1'.B8>, <Cell 'Mysheet1'.B9>), (<Cell 'Mysheet1'.C1>, <Cell 'Mysheet1'.C2>, <Cell 'Mysheet1'.C3>, <Cell 'Mysheet1'.C4>, <Cell 'Mysheet1'.C5>, <Cell 'Mysheet1'.C6>, <Cell 'Mysheet1'.C7>, <Cell 'Mysheet1'.C8>, <Cell 'Mysheet1'.C9>))\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#29",
+   "kind": "python",
+   "status": "pass",
+   "src": "for row in ws.values:\n   for value in row:\n     print(value)\n",
+   "want": "",
+   "output": "None\nNone\nNone\nNone\nNone\nNone\nNone\nNone\nNone\nNone\nNone\nNone\nNone\nNone\nNone\nNone\nNone\nNone\nNone\nNone\nNone\nNone\nNone\nNone\nNone\nNone\nhello world\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#30",
+   "kind": "repl",
+   "status": "pass",
+   "src": "for row in ws.iter_rows(min_row=1, max_col=3, max_row=2, values_only=True):\n  print(row)\n",
+   "want": "",
+   "output": "(None, None, None)\n(None, None, None)\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#31",
+   "kind": "repl",
+   "status": "pass",
+   "src": "c.value = 'hello, world'\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#32",
+   "kind": "repl",
+   "status": "output_mismatch",
+   "src": "print(c.value)\n",
+   "want": "'hello, world'\n",
+   "output": "hello, world\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#33",
+   "kind": "repl",
+   "status": "pass",
+   "src": "d.value = 3.14\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#34",
+   "kind": "repl",
+   "status": "pass",
+   "src": "print(d.value)\n",
+   "want": "3.14\n",
+   "output": "3.14\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#35",
+   "kind": "repl",
+   "status": "pass",
+   "src": "wb = Workbook()\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#36",
+   "kind": "repl",
+   "status": "pass",
+   "src": "wb.save('balances.xlsx')\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#37",
+   "kind": "repl",
+   "status": "fail",
+   "src": "wb = load_workbook('document.xlsx')\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-bfl63b9l/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'load_workbook' is not defined\n",
+   "signature": "g0#37|NameError|name 'load_workbook' is not defined"
+  },
+  {
+   "id": "g0#38",
+   "kind": "repl",
+   "status": "pass",
+   "src": "wb.template = True\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#39",
+   "kind": "repl",
+   "status": "pass",
+   "src": "wb.save('document_template.xltx')\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#40",
+   "kind": "repl",
+   "status": "pass",
+   "src": "from tempfile import NamedTemporaryFile\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#41",
+   "kind": "repl",
+   "status": "pass",
+   "src": "from openpyxl import Workbook\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#42",
+   "kind": "repl",
+   "status": "pass",
+   "src": "wb = Workbook()\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#43",
+   "kind": "repl",
+   "status": "fail",
+   "src": "with NamedTemporaryFile() as tmp:\n",
+   "want": "        wb.save(tmp.name)\n        tmp.seek(0)\n        stream = tmp.read()\n",
+   "output": "",
+   "note": "IndentationError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-bfl63b9l/_driver.py\", line 10, in <module>\n    code = compile(req[\"src\"], \"<guide>\", req[\"mode\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<guide>\", line 1\n    with NamedTemporaryFile() as tmp:\n                                     ^\nIndentationError: expected an indented block after 'with' statement on line 1\n",
+   "signature": "g0#43|IndentationError|expected an indented block after 'with' statement on line N (<guide>, line N)"
+  },
+  {
+   "id": "g0#44",
+   "kind": "repl",
+   "status": "fail",
+   "src": "wb = load_workbook('document.xlsx')\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-bfl63b9l/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'load_workbook' is not defined\n",
+   "signature": "g0#44|NameError|name 'load_workbook' is not defined"
+  },
+  {
+   "id": "g0#45",
+   "kind": "repl",
+   "status": "pass",
+   "src": "wb.save('new_document.xlsm')\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#46",
+   "kind": "repl",
+   "status": "fail",
+   "src": "wb = load_workbook('document.xlsm')\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-bfl63b9l/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'load_workbook' is not defined\n",
+   "signature": "g0#46|NameError|name 'load_workbook' is not defined"
+  },
+  {
+   "id": "g0#47",
+   "kind": "repl",
+   "status": "pass",
+   "src": "wb.save('new_document.xlsm')\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#48",
+   "kind": "repl",
+   "status": "fail",
+   "src": "wb = load_workbook('document.xltm', keep_vba=True)\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-bfl63b9l/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'load_workbook' is not defined\n",
+   "signature": "g0#48|NameError|name 'load_workbook' is not defined"
+  },
+  {
+   "id": "g0#49",
+   "kind": "repl",
+   "status": "pass",
+   "src": "wb.save('new_document.xlsm')\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#50",
+   "kind": "repl",
+   "status": "pass",
+   "src": "from openpyxl import load_workbook\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#51",
+   "kind": "repl",
+   "status": "fail",
+   "src": "wb = load_workbook(filename = 'empty_book.xlsx')\n",
+   "want": "",
+   "output": "",
+   "note": "FileNotFoundError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-bfl63b9l/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\n  File \"/tmp/qst-openpyxl-bfl63b9l/venv/lib/python3.12/site-packages/openpyxl/reader/excel.py\", line 346, in load_workbook\n    reader = ExcelReader(filename, read_only, keep_vba,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/qst-openpyxl-bfl63b9l/venv/lib/python3.12/site-packages/openpyxl/reader/excel.py\", line 123, in __init__\n    self.archive = _validate_archive(fn)\n                   ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/qst-openpyxl-bfl63b9l/venv/lib/python3.12/site-packages/openpyxl/reader/excel.py\", line 95, in _validate_archive\n    archive = ZipFile(filename, 'r')\n              ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/zipfile/__init__.py\", line 1378, in __init__\n    self.fp = io.open(file, filemode)\n              ^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'empty_book.xlsx'\n",
+   "signature": "g0#51|FileNotFoundError|[Errno N] No such file or directory: 'empty_book.xlsx'"
+  },
+  {
+   "id": "g0#52",
+   "kind": "repl",
+   "status": "fail",
+   "src": "sheet_ranges = wb['range names']\n",
+   "want": "",
+   "output": "",
+   "note": "KeyError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-bfl63b9l/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\n  File \"/tmp/qst-openpyxl-bfl63b9l/venv/lib/python3.12/site-packages/openpyxl/workbook/workbook.py\", line 287, in __getitem__\n    raise KeyError(\"Worksheet {0} does not exist.\".format(key))\nKeyError: 'Worksheet range names does not exist.'\n",
+   "signature": "g0#52|KeyError|'Worksheet range names does not exist.'"
+  },
+  {
+   "id": "g0#53",
+   "kind": "repl",
+   "status": "fail",
+   "src": "print(sheet_ranges['D18'].value)\n",
+   "want": "3\n",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-bfl63b9l/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'sheet_ranges' is not defined\n",
+   "signature": "g0#53|NameError|name 'sheet_ranges' is not defined"
+  }
+ ],
+ "skipped": [
+  {
+   "page": "g0",
+   "block": 2,
+   "cmd": "pip install -e hg+https://foss.heptapod.net/openpyxl/openpyxl/@3.1#egg=openpyxl",
+   "reason": "development/editable install alternative (not the user install path)"
+  }
+ ],
+ "install": {
+  "source": "guide",
+  "cmd": "pip install openpyxl",
+  "step": "g0#0",
+  "order_issue": false
+ },
+ "status": "ok",
+ "notes": [],
+ "block_counts": {
+  "g0": 29
+ },
+ "pip_freeze": [
+  "et_xmlfile==2.0.0",
+  "openpyxl==3.1.5",
+  "pillow==13.0.0"
+ ],
+ "ended_at": "2026-12-29T17:53:08.489558+00:00"
+}
