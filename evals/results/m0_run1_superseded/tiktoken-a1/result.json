@@ -1,0 +1,120 @@
+{
+ "guide": "tiktoken",
+ "attempt": 1,
+ "started_at": "2026-12-29T17:09:06.157417+00:00",
+ "python": "3.12.16",
+ "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+ "spec": {
+  "id": "tiktoken",
+  "package": "tiktoken",
+  "category": "ai_llm",
+  "split": "held-out",
+  "pages": [
+   {
+    "url": "https://raw.githubusercontent.com/openai/tiktoken/main/README.md",
+    "format": "md"
+   }
+  ],
+  "install_pages": [],
+  "hints": {},
+  "notes": ""
+ },
+ "pages": [
+  {
+   "url": "https://raw.githubusercontent.com/openai/tiktoken/main/README.md",
+   "sha256": "3e6cf1c4d6df2d4b9fc3d9a09d8e68a3734f4dd4d0a11341abd3a7c62256bc2a",
+   "bytes": 4807,
+   "file": "guide0.md"
+  }
+ ],
+ "steps": [
+  {
+   "id": "g0#0",
+   "kind": "python",
+   "status": "fail",
+   "src": "import tiktoken\nenc = tiktoken.get_encoding(\"o200k_base\")\nassert enc.decode(enc.encode(\"hello world\")) == \"hello world\"\n\n# To get the tokeniser corresponding to a specific model in the OpenAI API:\nenc = tiktoken.encoding_for_model(\"gpt-4o\")\n",
+   "want": "",
+   "output": "",
+   "note": "ModuleNotFoundError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-tiktoken-g9_ei186/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nModuleNotFoundError: No module named 'tiktoken'\n",
+   "signature": "g0#0|ModuleNotFoundError|No module named 'tiktoken'"
+  },
+  {
+   "id": "g0#1",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pip install tiktoken",
+   "want": "",
+   "exit_code": 0,
+   "output": "Collecting tiktoken\n  Downloading tiktoken-0.14.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (6.7 kB)\nCollecting regex (from tiktoken)\n  Downloading regex-2026.12.31-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (42 kB)\nCollecting requests (from tiktoken)\n  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)\nCollecting charset_normalizer<4,>=2 (from requests->tiktoken)\n  Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)\nCollecting idna<4,>=2.5 (from requests->tiktoken)\n  Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)\nCollecting urllib3<3,>=1.26 (from requests->tiktoken)\n  Downloading urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)\nCollecting certifi>=2023.5.7 (from requests->tiktoken)\n  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)\nDownloading tiktoken-0.14.0-cp312-cp312-manylinux_2_28_x86_64.whl (1.2 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 1.2/1.2 MB 219.1 MB/s eta 0:00:00\nDownloading regex-2026.12.31-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (976 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 976.5/976.5 kB 142.9 MB/s eta 0:00:00\nDownloading requests-2.34.2-py3-none-any.whl (73 kB)\nDownloading certifi-2026.11.20-py3-none-any.whl (127 kB)\nDownloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)\nDownloading idna-3.22-py3-none-any.whl (70 kB)\nDownloading urllib3-2.8.1-py3-none-any.whl (137 kB)\nInstalling collected packages: urllib3, regex, idna, charset_normalizer, certifi, requests, tiktoken\nSuccessfully installed certifi-2026.11.20 charset_normalizer-3.5.3 idna-3.22 regex-2026.12.31 requests-2.34.2 tiktoken-0.14.0 urllib3-2.8.1\n",
+   "note": null,
+   "duration": 1.1512136459350586,
+   "signature": null
+  },
+  {
+   "id": "g0#2",
+   "kind": "python",
+   "status": "pass",
+   "src": "from tiktoken._educational import *\n\n# Train a BPE tokeniser on a small amount of text\nenc = train_simple_encoding()\n\n# Visualise how the GPT-4 encoder encodes text\nenc = SimpleBytePairEncoding.from_tiktoken(\"cl100k_base\")\nenc.encode(\"hello world aaaaaaaaaaaa\")\n",
+   "want": "",
+   "output": "The current most common pair is b' ' + b' '\nSo we made b'  ' our 257th token\nNow the first fifty words in our training data look like:\n\u001b[48;5;167m\"\u001b[48;5;179m\"\u001b[48;5;185m\"\u001b[48;5;77mT\u001b[48;5;80mh\u001b[48;5;68mi\u001b[48;5;134ms\u001b[48;5;167m \u001b[48;5;179mi\u001b[48;5;185ms\u001b[48;5;77m \u001b[48;5;80ma\u001b[48;5;68mn\u001b[48;5;134m \u001b[48;5;167me\u001b[48;5;179md\u001b[48;5;185mu\u001b[48;5;77mc\u001b[48;5;80ma\u001b[48;5;68mt\u001b[48;5;134mi\u001b[48;5;167mo\u001b[48;5;179mn\u001b[48;5;185ma\u001b[48;5;77ml\u001b[48;5;80m \u001b[48;5;68mi\u001b[48;5;134mm\u001b[48;5;167mp\u001b[48;5;179ml\u001b[48;5;185me\u001b[48;5;77mm\u001b[48;5;80me\u001b[48;5;68mn\u001b[48;5;134mt\u001b[48;5;167ma\u001b[48;5;179mt\u001b[48;5;185mi\u001b[48;5;77mo\u001b[48;5;80mn\u001b[48;5;68m \u001b[48;5;134mo\u001b[48;5;167mf\u001b[48;5;179m \u001b[48;5;185mt\u001b[48;5;77mh\u001b[48;5;80me\u001b[48;5;68m \u001b[48;5;134mb\u001b[48;5;167my\u001b[48;5;179mt\u001b[48;5;185me\u001b[48;5;77m \u001b[48;5;80mp\u001b[48;5;68ma\u001b[48;5;134mi\u001b[48;5;167mr\u001b[48;5;179m \u001b[48;5;185me\u001b[48;5;77mn\u001b[48;5;80mc\u001b[48;5;68mo\u001b[48;5;134md\u001b[48;5;167mi\u001b[48;5;179mn\u001b[48;5;185mg\u001b[48;5;77m \u001b[48;5;80ma\u001b[48;5;68ml\u001b[48;5;134mg\u001b[48;5;167mo\u001b[48;5;179mr\u001b[48;5;185mi\u001b[48;5;77mt\u001b[48;5;80mh\u001b[48;5;68mm\u001b[48;5;134m.\u001b[48;5;167m\"\u001b[48;5;179m\"\u001b[48;5;185m\"\u001b[48;5;77m\n\u001b[48;5;80m\n\u001b[48;5;68mf\u001b[48;5;134mr\u001b[48;5;167mo\u001b[48;5;179mm\u001b[48;5;185m \u001b[48;5;77m_\u001b[48;5;80m_\u001b[48;5;68mf\u001b[48;5;134mu\u001b[48;5;167mt\u001b[48;5;179mu\u001b[48;5;185mr\u001b[48;5;77me\u001b[48;5;80m_\u001b[48;5;68m_\u001b[48;5;134m \u001b[48;5;167mi\u001b[48;5;179mm\u001b[48;5;185mp\u001b[48;5;77mo\u001b[48;5;80mr\u001b[48;5;68mt\u001b[48;5;134m \u001b[48;5;167ma\u001b[48;5;179mn\u001b[48;5;185mn\u001b[48;5;77mo\u001b[48;5;80mt\u001b[48;5;68ma\u001b[48;5;134mt\u001b[48;5;167mi\u001b[48;5;179mo\u001b[48;5;185mn\u001b[48;5;77ms\u001b[48;5;80m\n\u001b[48;5;68m\n\u001b[48;5;134mi\u001b[48;5;167mm\u001b[48;5;179mp\u001b[48;5;185mo\u001b[48;5;77mr\u001b[48;5;80mt\u001b[48;5;68m \u001b[48;5;134mc\u001b[48;5;167mo\u001b[48;5;179ml\u001b[48;5;185ml\u001b[48;5;77me\u001b[48;5;80mc\u001b[48;5;68mt\u001b[48;5;134mi\u001b[48;5;167mo\u001b[48;5;179mn\u001b[48;5;185ms\u001b[48;5;77m\n\u001b[48;5;80m\n\u001b[48;5;68mi\u001b[48;5;134mm\u001b[48;5;167mp\u001b[48;5;179mo\u001b[48;5;185mr\u001b[48;5;77mt\u001b[48;5;80m \u001b[48;5;68mr\u001b[48;5;134me\u001b[48;5;167mg\u001b[48;5;179me\u001b[48;5;185mx\u001b[48;5;77m\n\u001b[48;5;80m\n\u001b[48;5;68mi\u001b[48;5;134mm\u001b[48;5;167mp\u001b[48;5;179mo\u001b[48;5;185mr\u001b[48;5;77mt\u001b[48;5;80m \u001b[48;5;68mt\u001b[48;5;134mi\u001b[48;5;167mk\u001b[48;5;179mt\u001b[48;5;185mo\u001b[48;5;77mk\u001b[48;5;80me\u001b[48;5;68mn\u001b[48;5;134m\n\u001b[48;5;167m\n\u001b[48;5;179m\n\u001b[48;5;185mc\u001b[48;5;77ml\u001b[48;5;80ma\u001b[48;5;68ms\u001b[48;5;134ms\u001b[48;5;167m \u001b[48;5;179mS\u001b[48;5;185mi\u001b[48;5;77mm\u001b[48;5;80mp\u001b[48;5;68ml\u001b[48;5;134me\u001b[48;5;167mB\u001b[48;5;179my\u001b[48;5;185mt\u001b[48;5;77me\u001b[48;5;80mP\u001b[48;5;68ma\u001b[48;5;134mi\u001b[48;5;167mr\u001b[48;5;179mE\u001b[48;5;185mn\u001b[48;5;77mc\u001b[48;5;80mo\u001b[48;5;68md\u001b[48;5;134mi\u001b[48;5;167mn\u001b[48;5;179mg\u001b[48;5;185m:\u001b[48;5;77m\n\u001b[48;5;80m  \u001b[48;5;134m \u001b[48;5;167m \u001b[48;5;179md\u001b[48;5;185me\u001b[48;5;77mf\u001b[48;5;80m \u001b[48;5;68m_\u001b[48;5;134m_\u001b[48;5;167mi\u001b[48;5;179mn\u001b[48;5;185mi\u001b[48;5;77mt\u001b[48;5;80m_\u001b[48;5;68m_\u001b[48;5;134m(\u001b[48;5;167ms\u001b[48;5;179me\u001b[48;5;185ml\u001b[48;5;77mf\u001b[48;5;80m,\u001b[48;5;68m \u001b[48;5;134m*\u001b[48;5;167m,\u001b[48;5;179m \u001b[48;5;185mp\u001b[48;5;77ma\u001b[48;5;80mt\u001b[48;5;68m_\u001b[48;5;134ms\u001b[48;5;167mt\u001b[48;5;179mr\u001b[48;5;185m:\u001b[0m\n\n\nThe current most common pair is b'  ' + b'  '\nSo we made b'    ' our 258th token\nNow the first fifty words in our training data look like:\n\u001b[48;5;167m\"\u001b[48;5;1\n...[628890 chars cut]...\nm\"\"\"\u001b[48;5;77m\n\u001b[48;5;80m\n\u001b[48;5;68mf\u001b[48;5;134mro\u001b[48;5;179mm\u001b[48;5;185m \u001b[48;5;77m__\u001b[48;5;68mf\u001b[48;5;134mu\u001b[48;5;167mtu\u001b[48;5;185mre\u001b[48;5;80m__\u001b[48;5;134m i\u001b[48;5;179mmport\u001b[48;5;134m a\u001b[48;5;179mnn\u001b[48;5;77mot\u001b[48;5;68mation\u001b[48;5;77ms\u001b[48;5;80m\n\u001b[48;5;68m\n\u001b[48;5;134mimport\u001b[48;5;68m \u001b[48;5;134mcol\u001b[48;5;185mle\u001b[48;5;80mction\u001b[48;5;185ms\u001b[48;5;77m\n\u001b[48;5;80m\n\u001b[48;5;68mimport\u001b[48;5;80m regex\u001b[48;5;77m\n\u001b[48;5;80m\n\u001b[48;5;68mimport\u001b[48;5;80m t\u001b[48;5;134miktoken\u001b[48;5;167m\n\n\u001b[48;5;179m\n\u001b[48;5;185mc\u001b[48;5;77mla\u001b[48;5;68mss\u001b[48;5;167m SimpleBytePairEncoding\u001b[48;5;185m:\u001b[48;5;77m\n   \u001b[48;5;167m def\u001b[48;5;80m \u001b[48;5;68m__\u001b[48;5;167min\u001b[48;5;185mit\u001b[48;5;80m__\u001b[48;5;134m(\u001b[48;5;167mself\u001b[48;5;80m,\u001b[48;5;68m \u001b[48;5;134m*\u001b[48;5;167m,\u001b[48;5;179m pat\u001b[48;5;68m_\u001b[48;5;134mstr\u001b[48;5;185m:\u001b[0m\n\n\nThis is the sequence of merges performed in order to encode 'hello world':\n\u001b[48;5;167mh\u001b[48;5;179me\u001b[48;5;185ml\u001b[48;5;77ml\u001b[48;5;80mo\u001b[0m\n\u001b[48;5;167mhe\u001b[48;5;185ml\u001b[48;5;77ml\u001b[48;5;80mo\u001b[0m\n\u001b[48;5;167mhe\u001b[48;5;185mll\u001b[48;5;80mo\u001b[0m\n\u001b[48;5;167mhe\u001b[48;5;185mllo\u001b[0m\n\u001b[48;5;167mhello\u001b[0m\n\n\u001b[48;5;167m \u001b[48;5;179mw\u001b[48;5;185mo\u001b[48;5;77mr\u001b[48;5;80ml\u001b[48;5;68md\u001b[0m\n\u001b[48;5;167m \u001b[48;5;179mw\u001b[48;5;185mor\u001b[48;5;80ml\u001b[48;5;68md\u001b[0m\n\u001b[48;5;167m w\u001b[48;5;185mor\u001b[48;5;80ml\u001b[48;5;68md\u001b[0m\n\u001b[48;5;167m w\u001b[48;5;185mor\u001b[48;5;80mld\u001b[0m\n\u001b[48;5;167m wor\u001b[48;5;80mld\u001b[0m\n\u001b[48;5;167m world\u001b[0m\n\n\u001b[48;5;167mh\u001b[48;5;179me\u001b[48;5;185ml\u001b[48;5;77ml\u001b[48;5;80mo\u001b[0m\n\u001b[48;5;167mh\u001b[48;5;179mel\u001b[48;5;77ml\u001b[48;5;80mo\u001b[0m\n\u001b[48;5;167mh\u001b[48;5;179mel\u001b[48;5;77mlo\u001b[0m\n\u001b[48;5;167mh\u001b[48;5;179mello\u001b[0m\n\u001b[48;5;167mhello\u001b[0m\n\n\u001b[48;5;167m \u001b[48;5;179mw\u001b[48;5;185mo\u001b[48;5;77mr\u001b[48;5;80ml\u001b[48;5;68md\u001b[0m\n\u001b[48;5;167m \u001b[48;5;179mw\u001b[48;5;185mor\u001b[48;5;80ml\u001b[48;5;68md\u001b[0m\n\u001b[48;5;167m w\u001b[48;5;185mor\u001b[48;5;80ml\u001b[48;5;68md\u001b[0m\n\u001b[48;5;167m w\u001b[48;5;185mor\u001b[48;5;80mld\u001b[0m\n\u001b[48;5;167m w\u001b[48;5;185morld\u001b[0m\n\u001b[48;5;167m world\u001b[0m\n\n\u001b[48;5;167m \u001b[48;5;179ma\u001b[48;5;185ma\u001b[48;5;77ma\u001b[48;5;80ma\u001b[48;5;68ma\u001b[48;5;134ma\u001b[48;5;167ma\u001b[48;5;179ma\u001b[48;5;185ma\u001b[48;5;77ma\u001b[48;5;80ma\u001b[48;5;68ma\u001b[0m\n\u001b[48;5;167m a\u001b[48;5;185ma\u001b[48;5;77ma\u001b[48;5;80ma\u001b[48;5;68ma\u001b[48;5;134ma\u001b[48;5;167ma\u001b[48;5;179ma\u001b[48;5;185ma\u001b[48;5;77ma\u001b[48;5;80ma\u001b[48;5;68ma\u001b[0m\n\u001b[48;5;167m a\u001b[48;5;185maa\u001b[48;5;80ma\u001b[48;5;68ma\u001b[48;5;134ma\u001b[48;5;167ma\u001b[48;5;179ma\u001b[48;5;185ma\u001b[48;5;77ma\u001b[48;5;80ma\u001b[48;5;68ma\u001b[0m\n\u001b[48;5;167m a\u001b[48;5;185maa\u001b[48;5;80maa\u001b[48;5;134ma\u001b[48;5;167ma\u001b[48;5;179ma\u001b[48;5;185ma\u001b[48;5;77ma\u001b[48;5;80ma\u001b[48;5;68ma\u001b[0m\n\u001b[48;5;167m a\u001b[48;5;185maa\u001b[48;5;80maa\u001b[48;5;134maa\u001b[48;5;179ma\u001b[48;5;185ma\u001b[48;5;77ma\u001b[48;5;80ma\u001b[48;5;68ma\u001b[0m\n\u001b[48;5;167m a\u001b[48;5;185maa\u001b[48;5;80maa\u001b[48;5;134maa\u001b[48;5;179maa\u001b[48;5;77ma\u001b[48;5;80ma\u001b[48;5;68ma\u001b[0m\n\u001b[48;5;167m a\u001b[48;5;185maa\u001b[48;5;80maa\u001b[48;5;134maa\u001b[48;5;179maa\u001b[48;5;77maa\u001b[48;5;68ma\u001b[0m\n\u001b[48;5;167m a\u001b[48;5;185maaaa\u001b[48;5;134maa\u001b[48;5;179maa\u001b[48;5;77maa\u001b[48;5;68ma\u001b[0m\n\u001b[48;5;167m a\u001b[48;5;185maaaa\u001b[48;5;134maaaa\u001b[48;5;77maa\u001b[48;5;68ma\u001b[0m\n\u001b[48;5;167m a\u001b[48;5;185maaaa\u001b[48;5;134maaaa\u001b[48;5;77maaa\u001b[0m\n\u001b[48;5;167m a\u001b[48;5;185maaaaaaaa\u001b[48;5;77maaa\u001b[0m\n\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#3",
+   "kind": "python",
+   "status": "pass",
+   "src": "cl100k_base = tiktoken.get_encoding(\"cl100k_base\")\n\n# In production, load the arguments directly instead of accessing private attributes\n# See openai_public.py for examples of arguments for specific encodings\nenc = tiktoken.Encoding(\n    # If you're changing the set of special tokens, make sure to use a different name\n    # It should be clear from the name what behaviour to expect.\n    name=\"cl100k_im\",\n    pat_str=cl100k_base._pat_str,\n    mergeable_ranks=cl100k_base._mergeable_ranks,\n    special_tokens={\n        **cl100k_base._special_tokens,\n        \"<|im_start|>\": 100264,\n        \"<|im_end|>\": 100265,\n    }\n)\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#4",
+   "kind": "python",
+   "status": "fail",
+   "src": "my_tiktoken_extension\n\u251c\u2500\u2500 tiktoken_ext\n\u2502\u00a0\u00a0 \u2514\u2500\u2500 my_encodings.py\n\u2514\u2500\u2500 setup.py\n",
+   "want": "",
+   "output": "",
+   "note": "SyntaxError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-tiktoken-g9_ei186/_driver.py\", line 10, in <module>\n    code = compile(req[\"src\"], \"<guide>\", req[\"mode\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<guide>\", line 2\n    \u251c\u2500\u2500 tiktoken_ext\n    ^\nSyntaxError: invalid character '\u251c' (U+251C)\n",
+   "signature": "g0#4|SyntaxError|invalid character '\u251c' (U+NC) (<guide>, line N)"
+  },
+  {
+   "id": "g0#5",
+   "kind": "python",
+   "status": "fail",
+   "src": "from setuptools import setup, find_namespace_packages\n\nsetup(\n    name=\"my_tiktoken_extension\",\n    packages=find_namespace_packages(include=['tiktoken_ext*']),\n    install_requires=[\"tiktoken\"],\n    ...\n)\n",
+   "want": "",
+   "output": "",
+   "note": "SyntaxError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-tiktoken-g9_ei186/_driver.py\", line 10, in <module>\n    code = compile(req[\"src\"], \"<guide>\", req[\"mode\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<guide>\", line 8\n    )\n    ^\nSyntaxError: positional argument follows keyword argument\n",
+   "signature": "g0#5|SyntaxError|positional argument follows keyword argument (<guide>, line N)"
+  }
+ ],
+ "skipped": [],
+ "install": {
+  "source": "guide",
+  "cmd": "pip install tiktoken",
+  "step": "g0#1"
+ },
+ "status": "ok",
+ "notes": [],
+ "block_counts": {
+  "g0": 6
+ },
+ "pip_freeze": [
+  "certifi==2026.11.20",
+  "charset-normalizer==3.5.3",
+  "idna==3.22",
+  "regex==2026.12.31",
+  "requests==2.34.2",
+  "tiktoken==0.14.0",
+  "urllib3==2.8.1"
+ ],
+ "ended_at": "2026-12-29T17:09:10.727085+00:00"
+}

@@ -1,0 +1,665 @@
+{
+ "guide": "openpyxl",
+ "attempt": 2,
+ "started_at": "2026-12-29T17:09:06.652315+00:00",
+ "python": "3.12.16",
+ "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+ "spec": {
+  "id": "openpyxl",
+  "package": "openpyxl",
+  "category": "data",
+  "split": "held-out",
+  "pages": [
+   {
+    "url": "https://openpyxl.readthedocs.io/en/stable/tutorial.html",
+    "format": "html"
+   }
+  ],
+  "install_pages": [
+   "https://openpyxl.readthedocs.io/en/stable/"
+  ],
+  "hints": {},
+  "notes": "20th guide: filler by rule; page chosen by assistant, confirm from fetched hash"
+ },
+ "pages": [
+  {
+   "url": "https://openpyxl.readthedocs.io/en/stable/tutorial.html",
+   "sha256": "beb38543c67e4302448eeaf61e2aa679fc1acccf52fa7f62e93bc5da09007fe9",
+   "bytes": 40273,
+   "file": "guide0.html"
+  },
+  {
+   "url": "https://openpyxl.readthedocs.io/en/stable/",
+   "sha256": "9460a1193ad854f887d181d268710ddb35d905704b5e86ca0123ab5e025b0a9a",
+   "bytes": 17232,
+   "file": "install0.html"
+  }
+ ],
+ "steps": [
+  {
+   "id": "g0#0",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pip install openpyxl",
+   "want": "",
+   "exit_code": 0,
+   "output": "Collecting openpyxl\n  Downloading openpyxl-3.1.5-py2.py3-none-any.whl.metadata (2.5 kB)\nCollecting et-xmlfile (from openpyxl)\n  Downloading et_xmlfile-2.0.0-py3-none-any.whl.metadata (2.7 kB)\nDownloading openpyxl-3.1.5-py2.py3-none-any.whl (250 kB)\nDownloading et_xmlfile-2.0.0-py3-none-any.whl (18 kB)\nInstalling collected packages: et-xmlfile, openpyxl\nSuccessfully installed et-xmlfile-2.0.0 openpyxl-3.1.5\n",
+   "note": null,
+   "duration": 0.8264191150665283,
+   "signature": null
+  },
+  {
+   "id": "g0#1",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pip install pillow",
+   "want": "",
+   "exit_code": 0,
+   "output": "Collecting pillow\n  Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)\nDownloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 7.1/7.1 MB 82.7 MB/s eta 0:00:00\nInstalling collected packages: pillow\nSuccessfully installed pillow-13.0.0\n",
+   "note": null,
+   "duration": 1.147801399230957,
+   "signature": null
+  },
+  {
+   "id": "g0#2",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pip install -e hg+https://foss.heptapod.net/openpyxl/openpyxl/@3.1#egg=openpyxl",
+   "want": "",
+   "exit_code": 0,
+   "output": "Obtaining openpyxl from hg+https://foss.heptapod.net/openpyxl/openpyxl/@3.1#egg=openpyxl\n  Cloning hg https://foss.heptapod.net/openpyxl/openpyxl/ (to revision 3.1) to /tmp/qst-openpyxl-03lgcq4b/venv/src/openpyxl\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Checking if build backend supports build_editable: started\n  Checking if build backend supports build_editable: finished with status 'done'\n  Getting requirements to build editable: started\n  Getting requirements to build editable: finished with status 'done'\n  Preparing editable metadata (pyproject.toml): started\n  Preparing editable metadata (pyproject.toml): finished with status 'done'\nRequirement already satisfied: et_xmlfile in /tmp/qst-openpyxl-03lgcq4b/venv/lib/python3.12/site-packages (from openpyxl) (2.0.0)\nBuilding wheels for collected packages: openpyxl\n  Building editable for openpyxl (pyproject.toml): started\n  Building editable for openpyxl (pyproject.toml): finished with status 'done'\n  Created wheel for openpyxl: filename=openpyxl-3.1.6-0.editable-py2.py3-none-any.whl size=4548 sha256=662573c444dbea5f448611a0bc1615fac930ceac82a8c036985c39e7cd949de4\n  Stored in directory: /tmp/pip-ephem-wheel-cache-h_wrsgj5/wheels/f3/0b/e9/1d239ad10a95714dfe0c0de3ff742f6176b3a799bceb12d17e\nSuccessfully built openpyxl\nInstalling collected packages: openpyxl\n  Attempting uninstall: openpyxl\n    Found existing installation: openpyxl 3.1.5\n    Uninstalling openpyxl-3.1.5:\n      Successfully uninstalled openpyxl-3.1.5\nSuccessfully installed openpyxl-3.1.6\n  Running command hg clone --noupdate --quiet https://foss.heptapod.net/openpyxl/openpyxl/ /tmp/qst-openpyxl-03lgcq4b/venv/src/openpyxl\n  Running command hg update --quiet --rev=3.1\n",
+   "note": null,
+   "duration": 10.240533351898193,
+   "signature": null
+  },
+  {
+   "id": "g0#3",
+   "kind": "repl",
+   "status": "fail",
+   "src": "from openpyxl import Workbook\n",
+   "want": "",
+   "output": "",
+   "note": "ModuleNotFoundError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nModuleNotFoundError: No module named 'openpyxl'\n",
+   "signature": "g0#3|ModuleNotFoundError|No module named 'openpyxl'"
+  },
+  {
+   "id": "g0#4",
+   "kind": "repl",
+   "status": "fail",
+   "src": "wb = Workbook()\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'Workbook' is not defined\n",
+   "signature": "g0#4|NameError|name 'Workbook' is not defined"
+  },
+  {
+   "id": "g0#5",
+   "kind": "repl",
+   "status": "fail",
+   "src": "ws = wb.active\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'wb' is not defined\n",
+   "signature": "g0#5|NameError|name 'wb' is not defined"
+  },
+  {
+   "id": "g0#6",
+   "kind": "repl",
+   "status": "fail",
+   "src": "ws1 = wb.create_sheet(\"Mysheet\") # insert at the end (default)\n",
+   "want": "# or\n",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'wb' is not defined\n",
+   "signature": "g0#6|NameError|name 'wb' is not defined"
+  },
+  {
+   "id": "g0#7",
+   "kind": "repl",
+   "status": "fail",
+   "src": "ws2 = wb.create_sheet(\"Mysheet\", 0) # insert at first position\n",
+   "want": "# or\n",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'wb' is not defined\n",
+   "signature": "g0#7|NameError|name 'wb' is not defined"
+  },
+  {
+   "id": "g0#8",
+   "kind": "repl",
+   "status": "fail",
+   "src": "ws3 = wb.create_sheet(\"Mysheet\", -1) # insert at the penultimate position\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'wb' is not defined\n",
+   "signature": "g0#8|NameError|name 'wb' is not defined"
+  },
+  {
+   "id": "g0#9",
+   "kind": "python",
+   "status": "fail",
+   "src": "ws.title = \"New Title\"\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'ws' is not defined\n",
+   "signature": "g0#9|NameError|name 'ws' is not defined"
+  },
+  {
+   "id": "g0#10",
+   "kind": "repl",
+   "status": "fail",
+   "src": "ws3 = wb[\"New Title\"]\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'wb' is not defined\n",
+   "signature": "g0#10|NameError|name 'wb' is not defined"
+  },
+  {
+   "id": "g0#11",
+   "kind": "repl",
+   "status": "fail",
+   "src": "print(wb.sheetnames)\n",
+   "want": "['Sheet2', 'New Title', 'Sheet1']\n",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'wb' is not defined\n",
+   "signature": "g0#11|NameError|name 'wb' is not defined"
+  },
+  {
+   "id": "g0#12",
+   "kind": "repl",
+   "status": "fail",
+   "src": "for sheet in wb:\n    print(sheet.title)\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'wb' is not defined\n",
+   "signature": "g0#12|NameError|name 'wb' is not defined"
+  },
+  {
+   "id": "g0#13",
+   "kind": "repl",
+   "status": "fail",
+   "src": "source = wb.active\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'wb' is not defined\n",
+   "signature": "g0#13|NameError|name 'wb' is not defined"
+  },
+  {
+   "id": "g0#14",
+   "kind": "repl",
+   "status": "fail",
+   "src": "target = wb.copy_worksheet(source)\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'wb' is not defined\n",
+   "signature": "g0#14|NameError|name 'wb' is not defined"
+  },
+  {
+   "id": "g0#15",
+   "kind": "repl",
+   "status": "fail",
+   "src": "c = ws['A4']\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'ws' is not defined\n",
+   "signature": "g0#15|NameError|name 'ws' is not defined"
+  },
+  {
+   "id": "g0#16",
+   "kind": "repl",
+   "status": "fail",
+   "src": "ws['A4'] = 4\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'ws' is not defined\n",
+   "signature": "g0#16|NameError|name 'ws' is not defined"
+  },
+  {
+   "id": "g0#17",
+   "kind": "repl",
+   "status": "fail",
+   "src": "d = ws.cell(row=4, column=2, value=10)\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'ws' is not defined\n",
+   "signature": "g0#17|NameError|name 'ws' is not defined"
+  },
+  {
+   "id": "g0#18",
+   "kind": "repl",
+   "status": "fail",
+   "src": "for x in range(1,101):\n       for y in range(1,101):\n           ws.cell(row=x, column=y)\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 3, in <module>\nNameError: name 'ws' is not defined\n",
+   "signature": "g0#18|NameError|name 'ws' is not defined"
+  },
+  {
+   "id": "g0#19",
+   "kind": "repl",
+   "status": "fail",
+   "src": "cell_range = ws['A1':'C2']\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'ws' is not defined\n",
+   "signature": "g0#19|NameError|name 'ws' is not defined"
+  },
+  {
+   "id": "g0#20",
+   "kind": "repl",
+   "status": "fail",
+   "src": "colC = ws['C']\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'ws' is not defined\n",
+   "signature": "g0#20|NameError|name 'ws' is not defined"
+  },
+  {
+   "id": "g0#21",
+   "kind": "repl",
+   "status": "fail",
+   "src": "col_range = ws['C:D']\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'ws' is not defined\n",
+   "signature": "g0#21|NameError|name 'ws' is not defined"
+  },
+  {
+   "id": "g0#22",
+   "kind": "repl",
+   "status": "fail",
+   "src": "row10 = ws[10]\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'ws' is not defined\n",
+   "signature": "g0#22|NameError|name 'ws' is not defined"
+  },
+  {
+   "id": "g0#23",
+   "kind": "repl",
+   "status": "fail",
+   "src": "row_range = ws[5:10]\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'ws' is not defined\n",
+   "signature": "g0#23|NameError|name 'ws' is not defined"
+  },
+  {
+   "id": "g0#24",
+   "kind": "repl",
+   "status": "fail",
+   "src": "for row in ws.iter_rows(min_row=1, max_col=3, max_row=2):\n   for cell in row:\n       print(cell)\n",
+   "want": "<Cell Sheet1.A1>\n<Cell Sheet1.B1>\n<Cell Sheet1.C1>\n<Cell Sheet1.A2>\n<Cell Sheet1.B2>\n<Cell Sheet1.C2>\n",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'ws' is not defined\n",
+   "signature": "g0#24|NameError|name 'ws' is not defined"
+  },
+  {
+   "id": "g0#25",
+   "kind": "repl",
+   "status": "fail",
+   "src": "for col in ws.iter_cols(min_row=1, max_col=3, max_row=2):\n    for cell in col:\n        print(cell)\n",
+   "want": "<Cell Sheet1.A1>\n<Cell Sheet1.A2>\n<Cell Sheet1.B1>\n<Cell Sheet1.B2>\n<Cell Sheet1.C1>\n<Cell Sheet1.C2>\n",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'ws' is not defined\n",
+   "signature": "g0#25|NameError|name 'ws' is not defined"
+  },
+  {
+   "id": "g0#26",
+   "kind": "repl",
+   "status": "fail",
+   "src": "ws = wb.active\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'wb' is not defined\n",
+   "signature": "g0#26|NameError|name 'wb' is not defined"
+  },
+  {
+   "id": "g0#27",
+   "kind": "repl",
+   "status": "fail",
+   "src": "ws['C9'] = 'hello world'\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'ws' is not defined\n",
+   "signature": "g0#27|NameError|name 'ws' is not defined"
+  },
+  {
+   "id": "g0#28",
+   "kind": "repl",
+   "status": "fail",
+   "src": "tuple(ws.rows)\n",
+   "want": "((<Cell Sheet.A1>, <Cell Sheet.B1>, <Cell Sheet.C1>),\n(<Cell Sheet.A2>, <Cell Sheet.B2>, <Cell Sheet.C2>),\n(<Cell Sheet.A3>, <Cell Sheet.B3>, <Cell Sheet.C3>),\n(<Cell Sheet.A4>, <Cell Sheet.B4>, <Cell Sheet.C4>),\n(<Cell Sheet.A5>, <Cell Sheet.B5>, <Cell Sheet.C5>),\n(<Cell Sheet.A6>, <Cell Sheet.B6>, <Cell Sheet.C6>),\n(<Cell Sheet.A7>, <Cell Sheet.B7>, <Cell Sheet.C7>),\n(<Cell Sheet.A8>, <Cell Sheet.B8>, <Cell Sheet.C8>),\n(<Cell Sheet.A9>, <Cell Sheet.B9>, <Cell Sheet.C9>))\n",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'ws' is not defined\n",
+   "signature": "g0#28|NameError|name 'ws' is not defined"
+  },
+  {
+   "id": "g0#29",
+   "kind": "repl",
+   "status": "fail",
+   "src": "tuple(ws.columns)\n",
+   "want": "((<Cell Sheet.A1>,\n<Cell Sheet.A2>,\n<Cell Sheet.A3>,\n<Cell Sheet.A4>,\n<Cell Sheet.A5>,\n<Cell Sheet.A6>,\n...\n<Cell Sheet.B7>,\n<Cell Sheet.B8>,\n<Cell Sheet.B9>),\n(<Cell Sheet.C1>,\n<Cell Sheet.C2>,\n<Cell Sheet.C3>,\n<Cell Sheet.C4>,\n<Cell Sheet.C5>,\n<Cell Sheet.C6>,\n<Cell Sheet.C7>,\n<Cell Sheet.C8>,\n<Cell Sheet.C9>))\n",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'ws' is not defined\n",
+   "signature": "g0#29|NameError|name 'ws' is not defined"
+  },
+  {
+   "id": "g0#30",
+   "kind": "python",
+   "status": "fail",
+   "src": "for row in ws.values:\n   for value in row:\n     print(value)\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'ws' is not defined\n",
+   "signature": "g0#30|NameError|name 'ws' is not defined"
+  },
+  {
+   "id": "g0#31",
+   "kind": "repl",
+   "status": "fail",
+   "src": "for row in ws.iter_rows(min_row=1, max_col=3, max_row=2, values_only=True):\n  print(row)\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'ws' is not defined\n",
+   "signature": "g0#31|NameError|name 'ws' is not defined"
+  },
+  {
+   "id": "g0#32",
+   "kind": "repl",
+   "status": "fail",
+   "src": "c.value = 'hello, world'\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'c' is not defined\n",
+   "signature": "g0#32|NameError|name 'c' is not defined"
+  },
+  {
+   "id": "g0#33",
+   "kind": "repl",
+   "status": "fail",
+   "src": "print(c.value)\n",
+   "want": "'hello, world'\n",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'c' is not defined\n",
+   "signature": "g0#33|NameError|name 'c' is not defined"
+  },
+  {
+   "id": "g0#34",
+   "kind": "repl",
+   "status": "fail",
+   "src": "d.value = 3.14\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'd' is not defined\n",
+   "signature": "g0#34|NameError|name 'd' is not defined"
+  },
+  {
+   "id": "g0#35",
+   "kind": "repl",
+   "status": "fail",
+   "src": "print(d.value)\n",
+   "want": "3.14\n",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'd' is not defined\n",
+   "signature": "g0#35|NameError|name 'd' is not defined"
+  },
+  {
+   "id": "g0#36",
+   "kind": "repl",
+   "status": "fail",
+   "src": "wb = Workbook()\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'Workbook' is not defined\n",
+   "signature": "g0#36|NameError|name 'Workbook' is not defined"
+  },
+  {
+   "id": "g0#37",
+   "kind": "repl",
+   "status": "fail",
+   "src": "wb.save('balances.xlsx')\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'wb' is not defined\n",
+   "signature": "g0#37|NameError|name 'wb' is not defined"
+  },
+  {
+   "id": "g0#38",
+   "kind": "repl",
+   "status": "fail",
+   "src": "wb = load_workbook('document.xlsx')\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'load_workbook' is not defined\n",
+   "signature": "g0#38|NameError|name 'load_workbook' is not defined"
+  },
+  {
+   "id": "g0#39",
+   "kind": "repl",
+   "status": "fail",
+   "src": "wb.template = True\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'wb' is not defined\n",
+   "signature": "g0#39|NameError|name 'wb' is not defined"
+  },
+  {
+   "id": "g0#40",
+   "kind": "repl",
+   "status": "fail",
+   "src": "wb.save('document_template.xltx')\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'wb' is not defined\n",
+   "signature": "g0#40|NameError|name 'wb' is not defined"
+  },
+  {
+   "id": "g0#41",
+   "kind": "repl",
+   "status": "pass",
+   "src": "from tempfile import NamedTemporaryFile\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#42",
+   "kind": "repl",
+   "status": "fail",
+   "src": "from openpyxl import Workbook\n",
+   "want": "",
+   "output": "",
+   "note": "ModuleNotFoundError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nModuleNotFoundError: No module named 'openpyxl'\n",
+   "signature": "g0#42|ModuleNotFoundError|No module named 'openpyxl'"
+  },
+  {
+   "id": "g0#43",
+   "kind": "repl",
+   "status": "fail",
+   "src": "wb = Workbook()\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'Workbook' is not defined\n",
+   "signature": "g0#43|NameError|name 'Workbook' is not defined"
+  },
+  {
+   "id": "g0#44",
+   "kind": "repl",
+   "status": "fail",
+   "src": "with NamedTemporaryFile() as tmp:\n",
+   "want": "        wb.save(tmp.name)\n        tmp.seek(0)\n        stream = tmp.read()\n",
+   "output": "",
+   "note": "IndentationError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 10, in <module>\n    code = compile(req[\"src\"], \"<guide>\", req[\"mode\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<guide>\", line 1\n    with NamedTemporaryFile() as tmp:\n                                     ^\nIndentationError: expected an indented block after 'with' statement on line 1\n",
+   "signature": "g0#44|IndentationError|expected an indented block after 'with' statement on line N (<guide>, line N)"
+  },
+  {
+   "id": "g0#45",
+   "kind": "repl",
+   "status": "fail",
+   "src": "wb = load_workbook('document.xlsx')\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'load_workbook' is not defined\n",
+   "signature": "g0#45|NameError|name 'load_workbook' is not defined"
+  },
+  {
+   "id": "g0#46",
+   "kind": "repl",
+   "status": "fail",
+   "src": "wb.save('new_document.xlsm')\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'wb' is not defined\n",
+   "signature": "g0#46|NameError|name 'wb' is not defined"
+  },
+  {
+   "id": "g0#47",
+   "kind": "repl",
+   "status": "fail",
+   "src": "wb = load_workbook('document.xlsm')\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'load_workbook' is not defined\n",
+   "signature": "g0#47|NameError|name 'load_workbook' is not defined"
+  },
+  {
+   "id": "g0#48",
+   "kind": "repl",
+   "status": "fail",
+   "src": "wb.save('new_document.xlsm')\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'wb' is not defined\n",
+   "signature": "g0#48|NameError|name 'wb' is not defined"
+  },
+  {
+   "id": "g0#49",
+   "kind": "repl",
+   "status": "fail",
+   "src": "wb = load_workbook('document.xltm', keep_vba=True)\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'load_workbook' is not defined\n",
+   "signature": "g0#49|NameError|name 'load_workbook' is not defined"
+  },
+  {
+   "id": "g0#50",
+   "kind": "repl",
+   "status": "fail",
+   "src": "wb.save('new_document.xlsm')\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'wb' is not defined\n",
+   "signature": "g0#50|NameError|name 'wb' is not defined"
+  },
+  {
+   "id": "g0#51",
+   "kind": "repl",
+   "status": "fail",
+   "src": "from openpyxl import load_workbook\n",
+   "want": "",
+   "output": "",
+   "note": "ModuleNotFoundError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nModuleNotFoundError: No module named 'openpyxl'\n",
+   "signature": "g0#51|ModuleNotFoundError|No module named 'openpyxl'"
+  },
+  {
+   "id": "g0#52",
+   "kind": "repl",
+   "status": "fail",
+   "src": "wb = load_workbook(filename = 'empty_book.xlsx')\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'load_workbook' is not defined\n",
+   "signature": "g0#52|NameError|name 'load_workbook' is not defined"
+  },
+  {
+   "id": "g0#53",
+   "kind": "repl",
+   "status": "fail",
+   "src": "sheet_ranges = wb['range names']\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'wb' is not defined\n",
+   "signature": "g0#53|NameError|name 'wb' is not defined"
+  },
+  {
+   "id": "g0#54",
+   "kind": "repl",
+   "status": "fail",
+   "src": "print(sheet_ranges['D18'].value)\n",
+   "want": "3\n",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-openpyxl-03lgcq4b/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'sheet_ranges' is not defined\n",
+   "signature": "g0#54|NameError|name 'sheet_ranges' is not defined"
+  }
+ ],
+ "skipped": [],
+ "install": {
+  "source": "guide",
+  "cmd": "pip install openpyxl",
+  "step": "g0#0"
+ },
+ "status": "ok",
+ "notes": [],
+ "block_counts": {
+  "g0": 29
+ },
+ "pip_freeze": [
+  "et_xmlfile==2.0.0",
+  "-e hg+https://foss.heptapod.net/openpyxl/openpyxl/@fa6f025011dce383f5ee3b683cf3388e2bfcc458#egg=openpyxl",
+  "pillow==13.0.0"
+ ],
+ "ended_at": "2026-12-29T17:09:22.964189+00:00"
+}

@@ -1,0 +1,183 @@
+{
+ "guide": "click",
+ "attempt": 2,
+ "started_at": "2026-12-29T17:09:05.701677+00:00",
+ "python": "3.12.16",
+ "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+ "spec": {
+  "id": "click",
+  "package": "click",
+  "category": "dev_cli",
+  "split": "dev",
+  "pages": [
+   {
+    "url": "https://click.palletsprojects.com/en/stable/quickstart/",
+    "format": "html"
+   }
+  ],
+  "install_pages": [],
+  "hints": {},
+  "notes": ""
+ },
+ "pages": [
+  {
+   "url": "https://click.palletsprojects.com/en/stable/quickstart/",
+   "sha256": "233df896f6928733e89a38b45e89c3a877a8d0a3a921d08318b03e5f4caef2b3",
+   "bytes": 22769,
+   "file": "guide0.html"
+  }
+ ],
+ "steps": [
+  {
+   "id": "g0#0",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pip install click",
+   "want": "",
+   "exit_code": 0,
+   "output": "Collecting click\n  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)\nDownloading click-8.5.1-py3-none-any.whl (126 kB)\nInstalling collected packages: click\nSuccessfully installed click-8.5.1\n",
+   "note": null,
+   "duration": 0.45738697052001953,
+   "signature": null
+  },
+  {
+   "id": "g0#1",
+   "kind": "python",
+   "status": "pass",
+   "src": "import click\n\n@click.command()\ndef hello():\n    click.echo('Hello World!')\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#2",
+   "kind": "python",
+   "status": "pass",
+   "src": "if __name__ == '__main__':\n    hello()\n",
+   "want": "",
+   "output": "Hello World!\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#3",
+   "kind": "shell",
+   "status": "fail",
+   "src": "python hello.py",
+   "want": "Hello World!",
+   "exit_code": 2,
+   "output": "python: can't open file '/tmp/qst-click-gymc9ebz/guide/hello.py': [Errno 2] No such file or directory\n",
+   "note": "exit 2",
+   "duration": 0.009845495223999023,
+   "signature": "g0#3|fail|python: can't open file '<path>': [Errno N] No such file or directory"
+  },
+  {
+   "id": "g0#4",
+   "kind": "shell",
+   "status": "fail",
+   "src": "python hello.py --help",
+   "want": "Usage: hello.py [OPTIONS]\n\nOptions:\n  --help  Show this message and exit.",
+   "exit_code": 2,
+   "output": "python: can't open file '/tmp/qst-click-gymc9ebz/guide/hello.py': [Errno 2] No such file or directory\n",
+   "note": "exit 2",
+   "duration": 0.00941014289855957,
+   "signature": "g0#4|fail|python: can't open file '<path>': [Errno N] No such file or directory"
+  },
+  {
+   "id": "g0#5",
+   "kind": "python",
+   "status": "pass",
+   "src": "@click.group()\ndef cli():\n    pass\n\n@click.command()\ndef initdb():\n    click.echo('Initialized the database')\n\n@click.command()\ndef dropdb():\n    click.echo('Dropped the database')\n\ncli.add_command(initdb)\ncli.add_command(dropdb)\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#6",
+   "kind": "python",
+   "status": "pass",
+   "src": "@click.group()\ndef cli():\n    pass\n\n@cli.command()\ndef initdb():\n    click.echo('Initialized the database')\n\n@cli.command()\ndef dropdb():\n    click.echo('Dropped the database')\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#7",
+   "kind": "python",
+   "status": "fail",
+   "src": "if __name__ == '__main__':\n    cli()\n",
+   "want": "",
+   "output": "Usage: _driver.py [OPTIONS] COMMAND [ARGS]...\n\nOptions:\n  --help  Show this message and exit.\n\nCommands:\n  dropdb\n  initdb\n",
+   "note": "SystemExit",
+   "traceback": null,
+   "signature": "g0#7|SystemExit|N"
+  },
+  {
+   "id": "g0#8",
+   "kind": "python",
+   "status": "pass",
+   "src": "@click.command()\ndef greet():\n    click.echo(\"Hello, World!\")\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#9",
+   "kind": "python",
+   "status": "pass",
+   "src": "@click.group()\ndef group():\n    pass\n\ngroup.add_command(greet)\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#10",
+   "kind": "python",
+   "status": "pass",
+   "src": "@click.command()\n@click.option('--count', default=1, help='number of greetings')\n@click.argument('name')\ndef hello(count, name):\n    for x in range(count):\n        click.echo(f\"Hello {name}!\")\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#11",
+   "kind": "shell",
+   "status": "fail",
+   "src": "python hello.py --help",
+   "want": "Usage: hello.py [OPTIONS] NAME\n\nOptions:\n  --count INTEGER  number of greetings\n  --help           Show this message and exit.",
+   "exit_code": 2,
+   "output": "python: can't open file '/tmp/qst-click-gymc9ebz/guide/hello.py': [Errno 2] No such file or directory\n",
+   "note": "exit 2",
+   "duration": 0.009569883346557617,
+   "signature": "g0#11|fail|python: can't open file '<path>': [Errno N] No such file or directory"
+  }
+ ],
+ "skipped": [],
+ "install": {
+  "source": "guide",
+  "cmd": "pip install click",
+  "step": "g0#0"
+ },
+ "status": "ok",
+ "notes": [],
+ "block_counts": {
+  "g0": 12
+ },
+ "pip_freeze": [
+  "click==8.5.1"
+ ],
+ "ended_at": "2026-12-29T17:09:08.494538+00:00"
+}

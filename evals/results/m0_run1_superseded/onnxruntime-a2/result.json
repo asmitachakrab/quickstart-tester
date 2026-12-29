@@ -1,0 +1,299 @@
+{
+ "guide": "onnxruntime",
+ "attempt": 2,
+ "started_at": "2026-12-29T17:09:13.851843+00:00",
+ "python": "3.12.16",
+ "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+ "spec": {
+  "id": "onnxruntime",
+  "package": "onnxruntime",
+  "category": "ai_llm",
+  "split": "dev",
+  "pages": [
+   {
+    "url": "https://raw.githubusercontent.com/microsoft/onnxruntime/gh-pages/docs/get-started/with-python.md",
+    "format": "md"
+   }
+  ],
+  "install_pages": [],
+  "hints": {},
+  "notes": ""
+ },
+ "pages": [
+  {
+   "url": "https://raw.githubusercontent.com/microsoft/onnxruntime/gh-pages/docs/get-started/with-python.md",
+   "sha256": "1947f9d523b057d5129894e8e4bb08c5d2413fc2efd8b8ff4e168d5cae7cdc35",
+   "bytes": 9798,
+   "file": "guide0.md"
+  }
+ ],
+ "steps": [
+  {
+   "id": "g0#0",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pip install onnxruntime",
+   "want": "",
+   "exit_code": 0,
+   "output": "Collecting onnxruntime\n  Downloading onnxruntime-1.32.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (5.8 kB)\nCollecting flatbuffers (from onnxruntime)\n  Downloading flatbuffers-26.12.11-py3-none-any.whl.metadata (937 bytes)\nCollecting numpy>=1.21.6 (from onnxruntime)\n  Downloading numpy-2.6.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.8 kB)\nCollecting packaging (from onnxruntime)\n  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)\nCollecting protobuf>=4.25.8 (from onnxruntime)\n  Downloading protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl.metadata (587 bytes)\nDownloading onnxruntime-1.32.0-cp312-cp312-manylinux_2_28_x86_64.whl (27.8 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 27.8/27.8 MB 148.8 MB/s eta 0:00:00\nDownloading numpy-2.6.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.4 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 16.4/16.4 MB 331.9 MB/s eta 0:00:00\nDownloading protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl (360 kB)\nDownloading flatbuffers-26.12.11-py3-none-any.whl (30 kB)\nDownloading packaging-26.4-py3-none-any.whl (140 kB)\nInstalling collected packages: flatbuffers, protobuf, packaging, numpy, onnxruntime\nSuccessfully installed flatbuffers-26.12.11 numpy-2.6.0 onnxruntime-1.32.0 packaging-26.4 protobuf-7.37.1\n",
+   "note": null,
+   "duration": 3.6980671882629395,
+   "signature": null
+  },
+  {
+   "id": "g0#1",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pip install onnxruntime-gpu",
+   "want": "",
+   "exit_code": 0,
+   "output": "Collecting onnxruntime-gpu\n  Downloading onnxruntime_gpu-1.32.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (6.2 kB)\nRequirement already satisfied: flatbuffers in /tmp/qst-onnxruntime-ek6hqzp4/venv/lib/python3.12/site-packages (from onnxruntime-gpu) (26.12.11)\nRequirement already satisfied: numpy>=1.21.6 in /tmp/qst-onnxruntime-ek6hqzp4/venv/lib/python3.12/site-packages (from onnxruntime-gpu) (2.6.0)\nRequirement already satisfied: packaging in /tmp/qst-onnxruntime-ek6hqzp4/venv/lib/python3.12/site-packages (from onnxruntime-gpu) (26.4)\nRequirement already satisfied: protobuf>=4.25.8 in /tmp/qst-onnxruntime-ek6hqzp4/venv/lib/python3.12/site-packages (from onnxruntime-gpu) (7.37.1)\nDownloading onnxruntime_gpu-1.32.0-cp312-cp312-manylinux_2_28_x86_64.whl (251.4 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 251.4/251.4 MB 126.1 MB/s eta 0:00:00\nInstalling collected packages: onnxruntime-gpu\nSuccessfully installed onnxruntime-gpu-1.32.0\n",
+   "note": null,
+   "duration": 3.9651544094085693,
+   "signature": null
+  },
+  {
+   "id": "g0#2",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pip install onnxruntime-gpu --extra-index-url https://aiinfra.pkgs.visualstudio.com/PublicPackages/_packaging/onnxruntime-cuda-11/pypi/simple/",
+   "want": "",
+   "exit_code": 0,
+   "output": "Looking in indexes: https://pypi.org/simple, https://aiinfra.pkgs.visualstudio.com/PublicPackages/_packaging/onnxruntime-cuda-11/pypi/simple/\nRequirement already satisfied: onnxruntime-gpu in /tmp/qst-onnxruntime-ek6hqzp4/venv/lib/python3.12/site-packages (1.32.0)\nRequirement already satisfied: flatbuffers in /tmp/qst-onnxruntime-ek6hqzp4/venv/lib/python3.12/site-packages (from onnxruntime-gpu) (26.12.11)\nRequirement already satisfied: numpy>=1.21.6 in /tmp/qst-onnxruntime-ek6hqzp4/venv/lib/python3.12/site-packages (from onnxruntime-gpu) (2.6.0)\nRequirement already satisfied: packaging in /tmp/qst-onnxruntime-ek6hqzp4/venv/lib/python3.12/site-packages (from onnxruntime-gpu) (26.4)\nRequirement already satisfied: protobuf>=4.25.8 in /tmp/qst-onnxruntime-ek6hqzp4/venv/lib/python3.12/site-packages (from onnxruntime-gpu) (7.37.1)\n",
+   "note": null,
+   "duration": 0.3033618927001953,
+   "signature": null
+  },
+  {
+   "id": "g0#3",
+   "kind": "python",
+   "status": "fail",
+   "src": "## ONNX is built into PyTorch\npip install torch\n",
+   "want": "",
+   "output": "",
+   "note": "SyntaxError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-onnxruntime-ek6hqzp4/_driver.py\", line 10, in <module>\n    code = compile(req[\"src\"], \"<guide>\", req[\"mode\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<guide>\", line 2\n    pip install torch\n        ^^^^^^^\nSyntaxError: invalid syntax\n",
+   "signature": "g0#3|SyntaxError|invalid syntax (<guide>, line N)"
+  },
+  {
+   "id": "g0#4",
+   "kind": "python",
+   "status": "fail",
+   "src": "## tensorflow\npip install tf2onnx\n",
+   "want": "",
+   "output": "",
+   "note": "SyntaxError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-onnxruntime-ek6hqzp4/_driver.py\", line 10, in <module>\n    code = compile(req[\"src\"], \"<guide>\", req[\"mode\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<guide>\", line 2\n    pip install tf2onnx\n        ^^^^^^^\nSyntaxError: invalid syntax\n",
+   "signature": "g0#4|SyntaxError|invalid syntax (<guide>, line N)"
+  },
+  {
+   "id": "g0#5",
+   "kind": "python",
+   "status": "fail",
+   "src": "## sklearn\npip install skl2onnx\n",
+   "want": "",
+   "output": "",
+   "note": "SyntaxError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-onnxruntime-ek6hqzp4/_driver.py\", line 10, in <module>\n    code = compile(req[\"src\"], \"<guide>\", req[\"mode\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<guide>\", line 2\n    pip install skl2onnx\n        ^^^^^^^\nSyntaxError: invalid syntax\n",
+   "signature": "g0#5|SyntaxError|invalid syntax (<guide>, line N)"
+  },
+  {
+   "id": "g0#6",
+   "kind": "python",
+   "status": "fail",
+   "src": "torch.onnx.export(model,                                # model being run\n                  torch.randn(1, 28, 28).to(device),    # model input (or a tuple for multiple inputs)\n                  \"fashion_mnist_model.onnx\",           # where to save the model (can be a file or file-like object)\n                  input_names = ['input'],              # the model's input names\n                  output_names = ['output'])            # the model's output names\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-onnxruntime-ek6hqzp4/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'torch' is not defined\n",
+   "signature": "g0#6|NameError|name 'torch' is not defined"
+  },
+  {
+   "id": "g0#7",
+   "kind": "python",
+   "status": "fail",
+   "src": "import onnx\nonnx_model = onnx.load(\"fashion_mnist_model.onnx\")\nonnx.checker.check_model(onnx_model)\n",
+   "want": "",
+   "output": "",
+   "note": "ModuleNotFoundError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-onnxruntime-ek6hqzp4/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nModuleNotFoundError: No module named 'onnx'\n",
+   "signature": "g0#7|ModuleNotFoundError|No module named 'onnx'"
+  },
+  {
+   "id": "g0#8",
+   "kind": "python",
+   "status": "fail",
+   "src": "import onnxruntime as ort\nimport numpy as np\nx, y = test_data[0][0], test_data[0][1]\nort_sess = ort.InferenceSession('fashion_mnist_model.onnx')\noutputs = ort_sess.run(None, {'input': x.numpy()})\n\n# Print Result\npredicted, actual = classes[outputs[0][0].argmax(0)], classes[y]\nprint(f'Predicted: \"{predicted}\", Actual: \"{actual}\"')\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-onnxruntime-ek6hqzp4/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 3, in <module>\nNameError: name 'test_data' is not defined\n",
+   "signature": "g0#8|NameError|name 'test_data' is not defined"
+  },
+  {
+   "id": "g0#9",
+   "kind": "python",
+   "status": "fail",
+   "src": "import torch\ntext = \"Text from the news article\"\ntext = torch.tensor(text_pipeline(text))\noffsets = torch.tensor([0])\n",
+   "want": "",
+   "output": "",
+   "note": "ModuleNotFoundError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-onnxruntime-ek6hqzp4/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nModuleNotFoundError: No module named 'torch'\n",
+   "signature": "g0#9|ModuleNotFoundError|No module named 'torch'"
+  },
+  {
+   "id": "g0#10",
+   "kind": "python",
+   "status": "fail",
+   "src": "# Export the model\ntorch.onnx.export(model,                     # model being run\n                  (text, offsets),           # model input (or a tuple for multiple inputs)\n                  \"ag_news_model.onnx\",      # where to save the model (can be a file or file-like object)\n                  export_params=True,        # store the trained parameter weights inside the model file\n                  opset_version=10,          # the ONNX version to export the model to\n                  do_constant_folding=True,  # whether to execute constant folding for optimization\n                  input_names = ['input', 'offsets'],   # the model's input names\n                  output_names = ['output'], # the model's output names\n                  dynamic_axes={'input' : {0 : 'batch_size'},    # variable length axes\n                                'output' : {0 : 'batch_size'}})\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-onnxruntime-ek6hqzp4/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 2, in <module>\nNameError: name 'torch' is not defined\n",
+   "signature": "g0#10|NameError|name 'torch' is not defined"
+  },
+  {
+   "id": "g0#11",
+   "kind": "python",
+   "status": "fail",
+   "src": "import onnx\nonnx_model = onnx.load(\"ag_news_model.onnx\")\nonnx.checker.check_model(onnx_model)\n",
+   "want": "",
+   "output": "",
+   "note": "ModuleNotFoundError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-onnxruntime-ek6hqzp4/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nModuleNotFoundError: No module named 'onnx'\n",
+   "signature": "g0#11|ModuleNotFoundError|No module named 'onnx'"
+  },
+  {
+   "id": "g0#12",
+   "kind": "python",
+   "status": "fail",
+   "src": "import onnxruntime as ort\nimport numpy as np\nort_sess = ort.InferenceSession('ag_news_model.onnx')\noutputs = ort_sess.run(None, {'input': text.numpy(),\n                              'offsets':  torch.tensor([0]).numpy()})\n# Print Result\nresult = outputs[0].argmax(axis=1)+1\nprint(\"This is a %s news\" %ag_news_label[result[0]])\n",
+   "want": "",
+   "output": "",
+   "note": "NoSuchFile",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-onnxruntime-ek6hqzp4/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 3, in <module>\n  File \"/tmp/qst-onnxruntime-ek6hqzp4/venv/lib/python3.12/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py\", line 694, in __init__\n    self._create_inference_session(providers, provider_options, disabled_optimizers)\n  File \"/tmp/qst-onnxruntime-ek6hqzp4/venv/lib/python3.12/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py\", line 753, in _create_inference_session\n    sess = C.InferenceSession(session_options, self._model_path, True, self._read_config_from_model)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nonnxruntime.capi.onnxruntime_pybind11_state.NoSuchFile: [ONNXRuntimeError] : 3 : NO_SUCHFILE : Load model from ag_news_model.onnx failed:Load model ag_news_model.onnx failed. File doesn't exist\n",
+   "signature": "g0#12|NoSuchFile|[ONNXRuntimeError] : N : NO_SUCHFILE : Load model from ag_news_model.onnx failed:Load model ag_news_model.onnx failed. File doesn't exist"
+  },
+  {
+   "id": "g0#13",
+   "kind": "python",
+   "status": "fail",
+   "src": "import os\nimport tensorflow as tf\nfrom tensorflow.keras.applications.resnet50 import ResNet50\nimport onnxruntime\n\nmodel = ResNet50(weights='imagenet')\n\npreds = model.predict(x)\nprint('Keras Predicted:', decode_predictions(preds, top=3)[0])\nmodel.save(os.path.join(\"/tmp\", model.name))\n",
+   "want": "",
+   "output": "",
+   "note": "ModuleNotFoundError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-onnxruntime-ek6hqzp4/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 2, in <module>\nModuleNotFoundError: No module named 'tensorflow'\n",
+   "signature": "g0#13|ModuleNotFoundError|No module named 'tensorflow'"
+  },
+  {
+   "id": "g0#14",
+   "kind": "python",
+   "status": "fail",
+   "src": "import tf2onnx\nimport onnxruntime as rt\n\nspec = (tf.TensorSpec((None, 224, 224, 3), tf.float32, name=\"input\"),)\noutput_path = model.name + \".onnx\"\n\nmodel_proto, _ = tf2onnx.convert.from_keras(model, input_signature=spec, opset=13, output_path=output_path)\noutput_names = [n.name for n in model_proto.graph.output]\n",
+   "want": "",
+   "output": "",
+   "note": "ModuleNotFoundError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-onnxruntime-ek6hqzp4/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nModuleNotFoundError: No module named 'tf2onnx'\n",
+   "signature": "g0#14|ModuleNotFoundError|No module named 'tfNonnx'"
+  },
+  {
+   "id": "g0#15",
+   "kind": "python",
+   "status": "fail",
+   "src": "providers = ['CPUExecutionProvider']\nm = rt.InferenceSession(output_path, providers=providers)\nonnx_pred = m.run(output_names, {\"input\": x})\n\nprint('ONNX Predicted:', decode_predictions(onnx_pred[0], top=3)[0])\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-onnxruntime-ek6hqzp4/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 2, in <module>\nNameError: name 'rt' is not defined\n",
+   "signature": "g0#15|NameError|name 'rt' is not defined"
+  },
+  {
+   "id": "g0#16",
+   "kind": "python",
+   "status": "fail",
+   "src": "from sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\niris = load_iris()\nX, y = iris.data, iris.target\nX_train, X_test, y_train, y_test = train_test_split(X, y)\n\nfrom sklearn.linear_model import LogisticRegression\nclr = LogisticRegression()\nclr.fit(X_train, y_train)\nprint(clr)\n\nLogisticRegression()\n",
+   "want": "",
+   "output": "",
+   "note": "ModuleNotFoundError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-onnxruntime-ek6hqzp4/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nModuleNotFoundError: No module named 'sklearn'\n",
+   "signature": "g0#16|ModuleNotFoundError|No module named 'sklearn'"
+  },
+  {
+   "id": "g0#17",
+   "kind": "python",
+   "status": "fail",
+   "src": "\nfrom skl2onnx import convert_sklearn\nfrom skl2onnx.common.data_types import FloatTensorType\n\ninitial_type = [('float_input', FloatTensorType([None, 4]))]\nonx = convert_sklearn(clr, initial_types=initial_type)\nwith open(\"logreg_iris.onnx\", \"wb\") as f:\n    f.write(onx.SerializeToString())\n",
+   "want": "",
+   "output": "",
+   "note": "ModuleNotFoundError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-onnxruntime-ek6hqzp4/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 2, in <module>\nModuleNotFoundError: No module named 'skl2onnx'\n",
+   "signature": "g0#17|ModuleNotFoundError|No module named 'sklNonnx'"
+  },
+  {
+   "id": "g0#18",
+   "kind": "python",
+   "status": "fail",
+   "src": "\nimport numpy\nimport onnxruntime as rt\n\nsess = rt.InferenceSession(\"logreg_iris.onnx\")\ninput_name = sess.get_inputs()[0].name\npred_onx = sess.run(None, {input_name: X_test.astype(numpy.float32)})[0]\nprint(pred_onx)\n\nOUTPUT:\n [0 1 0 0 1 2 2 0 0 2 1 0 2 2 1 1 2 2 2 0 2 2 1 2 1 1 1 0 2 1 1 1 1 0 1 0 0\n  1]\n",
+   "want": "",
+   "output": "",
+   "note": "SyntaxError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-onnxruntime-ek6hqzp4/_driver.py\", line 10, in <module>\n    code = compile(req[\"src\"], \"<guide>\", req[\"mode\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<guide>\", line 10\n    OUTPUT:\n           ^\nSyntaxError: invalid syntax\n",
+   "signature": "g0#18|SyntaxError|invalid syntax (<guide>, line N)"
+  },
+  {
+   "id": "g0#19",
+   "kind": "python",
+   "status": "fail",
+   "src": "import numpy\nimport onnxruntime as rt\n\nsess = rt.InferenceSession(\"logreg_iris.onnx\")\ninput_name = sess.get_inputs()[0].name\nlabel_name = sess.get_outputs()[0].name\npred_onx = sess.run(\n    [label_name], {input_name: X_test.astype(numpy.float32)})[0]\nprint(pred_onx)\n\n",
+   "want": "",
+   "output": "",
+   "note": "NoSuchFile",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-onnxruntime-ek6hqzp4/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 4, in <module>\n  File \"/tmp/qst-onnxruntime-ek6hqzp4/venv/lib/python3.12/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py\", line 694, in __init__\n    self._create_inference_session(providers, provider_options, disabled_optimizers)\n  File \"/tmp/qst-onnxruntime-ek6hqzp4/venv/lib/python3.12/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py\", line 753, in _create_inference_session\n    sess = C.InferenceSession(session_options, self._model_path, True, self._read_config_from_model)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nonnxruntime.capi.onnxruntime_pybind11_state.NoSuchFile: [ONNXRuntimeError] : 3 : NO_SUCHFILE : Load model from logreg_iris.onnx failed:Load model logreg_iris.onnx failed. File doesn't exist\n",
+   "signature": "g0#19|NoSuchFile|[ONNXRuntimeError] : N : NO_SUCHFILE : Load model from logreg_iris.onnx failed:Load model logreg_iris.onnx failed. File doesn't exist"
+  },
+  {
+   "id": "g0#20",
+   "kind": "shell",
+   "status": "pass",
+   "src": "python -m pip install onnxruntime-gpu --extra-index-url=https://aiinfra.pkgs.visualstudio.com/PublicPackages/_packaging/ort-cuda-11-nightly/pypi/simple/",
+   "want": "",
+   "exit_code": 0,
+   "output": "Looking in indexes: https://pypi.org/simple, https://aiinfra.pkgs.visualstudio.com/PublicPackages/_packaging/ort-cuda-11-nightly/pypi/simple/\nRequirement already satisfied: onnxruntime-gpu in /tmp/qst-onnxruntime-ek6hqzp4/venv/lib/python3.12/site-packages (1.32.0)\nRequirement already satisfied: flatbuffers in /tmp/qst-onnxruntime-ek6hqzp4/venv/lib/python3.12/site-packages (from onnxruntime-gpu) (26.12.11)\nRequirement already satisfied: numpy>=1.21.6 in /tmp/qst-onnxruntime-ek6hqzp4/venv/lib/python3.12/site-packages (from onnxruntime-gpu) (2.6.0)\nRequirement already satisfied: packaging in /tmp/qst-onnxruntime-ek6hqzp4/venv/lib/python3.12/site-packages (from onnxruntime-gpu) (26.4)\nRequirement already satisfied: protobuf>=4.25.8 in /tmp/qst-onnxruntime-ek6hqzp4/venv/lib/python3.12/site-packages (from onnxruntime-gpu) (7.37.1)\n",
+   "note": null,
+   "duration": 0.29735422134399414,
+   "signature": null
+  },
+  {
+   "id": "g0#21",
+   "kind": "shell",
+   "status": "pass",
+   "src": "python -m pip install onnxruntime-gpu --pre --extra-index-url=https://aiinfra.pkgs.visualstudio.com/PublicPackages/_packaging/ORT-Nightly/pypi/simple/",
+   "want": "",
+   "exit_code": 0,
+   "output": "Looking in indexes: https://pypi.org/simple, https://aiinfra.pkgs.visualstudio.com/PublicPackages/_packaging/ORT-Nightly/pypi/simple/\nRequirement already satisfied: onnxruntime-gpu in /tmp/qst-onnxruntime-ek6hqzp4/venv/lib/python3.12/site-packages (1.32.0)\nRequirement already satisfied: flatbuffers in /tmp/qst-onnxruntime-ek6hqzp4/venv/lib/python3.12/site-packages (from onnxruntime-gpu) (26.12.11)\nRequirement already satisfied: numpy>=1.21.6 in /tmp/qst-onnxruntime-ek6hqzp4/venv/lib/python3.12/site-packages (from onnxruntime-gpu) (2.6.0)\nRequirement already satisfied: packaging in /tmp/qst-onnxruntime-ek6hqzp4/venv/lib/python3.12/site-packages (from onnxruntime-gpu) (26.4)\nRequirement already satisfied: protobuf>=4.25.8 in /tmp/qst-onnxruntime-ek6hqzp4/venv/lib/python3.12/site-packages (from onnxruntime-gpu) (7.37.1)\n",
+   "note": null,
+   "duration": 0.2983567714691162,
+   "signature": null
+  }
+ ],
+ "skipped": [],
+ "install": {
+  "source": "guide",
+  "cmd": "pip install onnxruntime",
+  "step": "g0#0"
+ },
+ "status": "ok",
+ "notes": [],
+ "block_counts": {
+  "g0": 22
+ },
+ "pip_freeze": [
+  "flatbuffers==26.12.11",
+  "numpy==2.6.0",
+  "onnxruntime==1.32.0",
+  "onnxruntime-gpu==1.32.0",
+  "packaging==26.4",
+  "protobuf==7.37.1"
+ ],
+ "ended_at": "2026-12-29T17:09:25.836410+00:00"
+}

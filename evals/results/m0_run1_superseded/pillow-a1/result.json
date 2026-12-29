@@ -1,0 +1,483 @@
+{
+ "guide": "pillow",
+ "attempt": 1,
+ "started_at": "2026-12-29T17:09:28.830002+00:00",
+ "python": "3.12.16",
+ "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+ "spec": {
+  "id": "pillow",
+  "package": "pillow",
+  "category": "sci_ml",
+  "split": "held-out",
+  "pages": [
+   {
+    "url": "https://pillow.readthedocs.io/en/stable/handbook/tutorial.html",
+    "format": "html"
+   }
+  ],
+  "install_pages": [
+   "https://pillow.readthedocs.io/en/stable/installation/basic-installation.html"
+  ],
+  "hints": {},
+  "notes": ""
+ },
+ "pages": [
+  {
+   "url": "https://pillow.readthedocs.io/en/stable/handbook/tutorial.html",
+   "sha256": "204bf8fa0d5c7ce6cf4e584a711d5c93f0b92694e83ff6aaa7c82a0a9d1b24a1",
+   "bytes": 115801,
+   "file": "guide0.html"
+  },
+  {
+   "url": "https://pillow.readthedocs.io/en/stable/installation/basic-installation.html",
+   "sha256": "e96f4c2228773e0d45bd354201c5e3b86173e93f991b53543d0f75172041fa58",
+   "bytes": 44849,
+   "file": "install0.html"
+  }
+ ],
+ "steps": [
+  {
+   "id": "install",
+   "kind": "shell",
+   "status": "pass",
+   "src": "python3 -m pip install --upgrade Pillow",
+   "want": "",
+   "exit_code": 0,
+   "output": "Collecting Pillow\n  Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)\nDownloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 7.1/7.1 MB 95.8 MB/s eta 0:00:00\nInstalling collected packages: Pillow\nSuccessfully installed Pillow-13.0.0\n",
+   "duration": 1.1179914474487305,
+   "signature": null
+  },
+  {
+   "id": "g0#0",
+   "kind": "repl",
+   "status": "pass",
+   "src": "from PIL import Image\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#1",
+   "kind": "repl",
+   "status": "fail",
+   "src": "im = Image.open(\"hopper.ppm\")\n",
+   "want": "",
+   "output": "",
+   "note": "FileNotFoundError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-pillow-lfm5fe6_/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\n  File \"/tmp/qst-pillow-lfm5fe6_/venv/lib/python3.12/site-packages/PIL/Image.py\", line 3654, in open\n    fp = builtins.open(filename, \"rb\")\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'hopper.ppm'\n",
+   "signature": "g0#1|FileNotFoundError|[Errno N] No such file or directory: 'hopper.ppm'"
+  },
+  {
+   "id": "g0#2",
+   "kind": "repl",
+   "status": "fail",
+   "src": "print(im.format, im.size, im.mode)\n",
+   "want": "PPM (512, 512) RGB\n",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-pillow-lfm5fe6_/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'im' is not defined\n",
+   "signature": "g0#2|NameError|name 'im' is not defined"
+  },
+  {
+   "id": "g0#3",
+   "kind": "repl",
+   "status": "fail",
+   "src": "im.show()\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-pillow-lfm5fe6_/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'im' is not defined\n",
+   "signature": "g0#3|NameError|name 'im' is not defined"
+  },
+  {
+   "id": "g0#4",
+   "kind": "python",
+   "status": "pass",
+   "src": "import os, sys\nfrom PIL import Image\n\nfor infile in sys.argv[1:]:\n    f, e = os.path.splitext(infile)\n    outfile = f + \".jpg\"\n    if infile != outfile:\n        try:\n            with Image.open(infile) as im:\n                im.save(outfile)\n        except OSError:\n            print(\"cannot convert\", infile)\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#5",
+   "kind": "python",
+   "status": "pass",
+   "src": "import os, sys\nfrom PIL import Image\n\nsize = (128, 128)\n\nfor infile in sys.argv[1:]:\n    outfile = os.path.splitext(infile)[0] + \".thumbnail\"\n    if infile != outfile:\n        try:\n            with Image.open(infile) as im:\n                im.thumbnail(size)\n                im.save(outfile, \"JPEG\")\n        except OSError:\n            print(\"cannot create thumbnail for\", infile)\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#6",
+   "kind": "python",
+   "status": "pass",
+   "src": "import sys\nfrom PIL import Image\n\nfor infile in sys.argv[1:]:\n    try:\n        with Image.open(infile) as im:\n            print(infile, im.format, f\"{im.size}x{im.mode}\")\n    except OSError:\n        pass\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#7",
+   "kind": "python",
+   "status": "fail",
+   "src": "box = (0, 0, 64, 64)\nregion = im.crop(box)\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-pillow-lfm5fe6_/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 2, in <module>\nNameError: name 'im' is not defined\n",
+   "signature": "g0#7|NameError|name 'im' is not defined"
+  },
+  {
+   "id": "g0#8",
+   "kind": "python",
+   "status": "fail",
+   "src": "region = region.transpose(Image.Transpose.ROTATE_180)\nim.paste(region, box)\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-pillow-lfm5fe6_/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'region' is not defined\n",
+   "signature": "g0#8|NameError|name 'region' is not defined"
+  },
+  {
+   "id": "g0#9",
+   "kind": "python",
+   "status": "pass",
+   "src": "def roll(im: Image.Image, delta: int) -> Image.Image:\n    \"\"\"Roll an image sideways.\"\"\"\n    xsize, ysize = im.size\n\n    delta = delta % xsize\n    if delta == 0:\n        return im\n\n    part1 = im.crop((0, 0, delta, ysize))\n    part2 = im.crop((delta, 0, xsize, ysize))\n    im.paste(part1, (xsize - delta, 0, xsize, ysize))\n    im.paste(part2, (0, 0, xsize - delta, ysize))\n\n    return im\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#10",
+   "kind": "python",
+   "status": "pass",
+   "src": "def merge(im1: Image.Image, im2: Image.Image) -> Image.Image:\n    w = im1.size[0] + im2.size[0]\n    h = max(im1.size[1], im2.size[1])\n    im = Image.new(\"RGBA\", (w, h))\n\n    im.paste(im1)\n    im.paste(im2, (im1.size[0], 0))\n\n    return im\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#11",
+   "kind": "python",
+   "status": "fail",
+   "src": "r, g, b = im.split()\nim = Image.merge(\"RGB\", (b, g, r))\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-pillow-lfm5fe6_/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'im' is not defined\n",
+   "signature": "g0#11|NameError|name 'im' is not defined"
+  },
+  {
+   "id": "g0#12",
+   "kind": "python",
+   "status": "fail",
+   "src": "out = im.resize((128, 128))\nout = im.rotate(45) # degrees counterclockwise\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-pillow-lfm5fe6_/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'im' is not defined\n",
+   "signature": "g0#12|NameError|name 'im' is not defined"
+  },
+  {
+   "id": "g0#13",
+   "kind": "python",
+   "status": "fail",
+   "src": "out = im.transpose(Image.Transpose.FLIP_LEFT_RIGHT)\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-pillow-lfm5fe6_/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'im' is not defined\n",
+   "signature": "g0#13|NameError|name 'im' is not defined"
+  },
+  {
+   "id": "g0#14",
+   "kind": "python",
+   "status": "fail",
+   "src": "out = im.transpose(Image.Transpose.FLIP_TOP_BOTTOM)\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-pillow-lfm5fe6_/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'im' is not defined\n",
+   "signature": "g0#14|NameError|name 'im' is not defined"
+  },
+  {
+   "id": "g0#15",
+   "kind": "python",
+   "status": "fail",
+   "src": "out = im.transpose(Image.Transpose.ROTATE_90)\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-pillow-lfm5fe6_/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'im' is not defined\n",
+   "signature": "g0#15|NameError|name 'im' is not defined"
+  },
+  {
+   "id": "g0#16",
+   "kind": "python",
+   "status": "fail",
+   "src": "out = im.transpose(Image.Transpose.ROTATE_180)\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-pillow-lfm5fe6_/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'im' is not defined\n",
+   "signature": "g0#16|NameError|name 'im' is not defined"
+  },
+  {
+   "id": "g0#17",
+   "kind": "python",
+   "status": "fail",
+   "src": "out = im.transpose(Image.Transpose.ROTATE_270)\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-pillow-lfm5fe6_/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'im' is not defined\n",
+   "signature": "g0#17|NameError|name 'im' is not defined"
+  },
+  {
+   "id": "g0#18",
+   "kind": "python",
+   "status": "fail",
+   "src": "from PIL import Image, ImageOps\nsize = (100, 150)\nwith Image.open(\"hopper.webp\") as im:\n    ImageOps.contain(im, size).save(\"imageops_contain.webp\")\n    ImageOps.cover(im, size).save(\"imageops_cover.webp\")\n    ImageOps.fit(im, size).save(\"imageops_fit.webp\")\n    ImageOps.pad(im, size, color=\"#f00\").save(\"imageops_pad.webp\")\n\n    # thumbnail() can also be used,\n    # but will modify the image object in place\n    im.thumbnail(size)\n    im.save(\"image_thumbnail.webp\")\n",
+   "want": "",
+   "output": "",
+   "note": "FileNotFoundError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-pillow-lfm5fe6_/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 3, in <module>\n  File \"/tmp/qst-pillow-lfm5fe6_/venv/lib/python3.12/site-packages/PIL/Image.py\", line 3654, in open\n    fp = builtins.open(filename, \"rb\")\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'hopper.webp'\n",
+   "signature": "g0#18|FileNotFoundError|[Errno N] No such file or directory: 'hopper.webp'"
+  },
+  {
+   "id": "g0#19",
+   "kind": "python",
+   "status": "fail",
+   "src": "from PIL import Image\n\nwith Image.open(\"hopper.ppm\") as im:\n    im = im.convert(\"L\")\n",
+   "want": "",
+   "output": "",
+   "note": "FileNotFoundError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-pillow-lfm5fe6_/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 3, in <module>\n  File \"/tmp/qst-pillow-lfm5fe6_/venv/lib/python3.12/site-packages/PIL/Image.py\", line 3654, in open\n    fp = builtins.open(filename, \"rb\")\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'hopper.ppm'\n",
+   "signature": "g0#19|FileNotFoundError|[Errno N] No such file or directory: 'hopper.ppm'"
+  },
+  {
+   "id": "g0#20",
+   "kind": "python",
+   "status": "fail",
+   "src": "from PIL import ImageFilter\nout = im.filter(ImageFilter.DETAIL)\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-pillow-lfm5fe6_/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 2, in <module>\nNameError: name 'im' is not defined\n",
+   "signature": "g0#20|NameError|name 'im' is not defined"
+  },
+  {
+   "id": "g0#21",
+   "kind": "python",
+   "status": "fail",
+   "src": "# multiply each pixel by 20\nout = im.point(lambda i: i * 20)\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-pillow-lfm5fe6_/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 2, in <module>\nNameError: name 'im' is not defined\n",
+   "signature": "g0#21|NameError|name 'im' is not defined"
+  },
+  {
+   "id": "g0#22",
+   "kind": "python",
+   "status": "fail",
+   "src": "# split the image into individual bands\nsource = im.split()\n\nR, G, B = 0, 1, 2\n\n# select regions where red is less than 100\nmask = source[R].point(lambda i: i < 100 and 255)\n\n# process the green band\nout = source[G].point(lambda i: i * 0.7)\n\n# paste the processed band back, but only where red was < 100\nsource[G].paste(out, None, mask)\n\n# build a new multiband image\nim = Image.merge(im.mode, source)\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-pillow-lfm5fe6_/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 2, in <module>\nNameError: name 'im' is not defined\n",
+   "signature": "g0#22|NameError|name 'im' is not defined"
+  },
+  {
+   "id": "g0#23",
+   "kind": "python",
+   "status": "fail",
+   "src": "imout = im.point(lambda i: expression and 255)\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-pillow-lfm5fe6_/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'im' is not defined\n",
+   "signature": "g0#23|NameError|name 'im' is not defined"
+  },
+  {
+   "id": "g0#24",
+   "kind": "python",
+   "status": "fail",
+   "src": "from PIL import ImageEnhance\n\nenh = ImageEnhance.Contrast(im)\nenh.enhance(1.3).show(\"30% more contrast\")\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-pillow-lfm5fe6_/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 3, in <module>\nNameError: name 'im' is not defined\n",
+   "signature": "g0#24|NameError|name 'im' is not defined"
+  },
+  {
+   "id": "g0#25",
+   "kind": "python",
+   "status": "fail",
+   "src": "from PIL import Image\n\nwith Image.open(\"animation.gif\") as im:\n    im.seek(1)  # skip to the second frame\n\n    try:\n        while 1:\n            im.seek(im.tell() + 1)\n            # do something to im\n    except EOFError:\n        pass  # end of sequence\n",
+   "want": "",
+   "output": "",
+   "note": "FileNotFoundError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-pillow-lfm5fe6_/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 3, in <module>\n  File \"/tmp/qst-pillow-lfm5fe6_/venv/lib/python3.12/site-packages/PIL/Image.py\", line 3654, in open\n    fp = builtins.open(filename, \"rb\")\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'animation.gif'\n",
+   "signature": "g0#25|FileNotFoundError|[Errno N] No such file or directory: 'animation.gif'"
+  },
+  {
+   "id": "g0#26",
+   "kind": "python",
+   "status": "fail",
+   "src": "from PIL import Image\n\n# List of image filenames\nimage_filenames = [\n    \"hopper.jpg\",\n    \"rotated_hopper_270.jpg\",\n    \"rotated_hopper_180.jpg\",\n    \"rotated_hopper_90.jpg\",\n]\n\n# Open images and create a list\nimages = [Image.open(filename) for filename in image_filenames]\n\n# Save the images as an animated GIF\nimages[0].save(\n    \"animated_hopper.gif\",\n    append_images=images[1:],\n    duration=500,  # duration of each frame in milliseconds\n    loop=0,  # loop forever\n)\n",
+   "want": "",
+   "output": "",
+   "note": "FileNotFoundError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-pillow-lfm5fe6_/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 12, in <module>\n  File \"/tmp/qst-pillow-lfm5fe6_/venv/lib/python3.12/site-packages/PIL/Image.py\", line 3654, in open\n    fp = builtins.open(filename, \"rb\")\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'hopper.jpg'\n",
+   "signature": "g0#26|FileNotFoundError|[Errno N] No such file or directory: 'hopper.jpg'"
+  },
+  {
+   "id": "g0#27",
+   "kind": "python",
+   "status": "fail",
+   "src": "from PIL import ImageSequence\nfor frame in ImageSequence.Iterator(im):\n    # ...do something to frame...\n",
+   "want": "",
+   "output": "",
+   "note": "IndentationError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-pillow-lfm5fe6_/_driver.py\", line 10, in <module>\n    code = compile(req[\"src\"], \"<guide>\", req[\"mode\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<guide>\", line 3\n    # ...do something to frame...\n                                 ^\nIndentationError: expected an indented block after 'for' statement on line 2\n",
+   "signature": "g0#27|IndentationError|expected an indented block after 'for' statement on line N (<guide>, line N)"
+  },
+  {
+   "id": "g0#28",
+   "kind": "python",
+   "status": "fail",
+   "src": "from PIL import Image, PSDraw\nimport os\n\n# Define the PostScript file\nps_file = open(\"hopper.ps\", \"wb\")\n\n# Create a PSDraw object\nps = PSDraw.PSDraw(ps_file)\n\n# Start the document\nps.begin_document()\n\n# Set the text to be drawn\ntext = \"Hopper\"\n\n# Define the PostScript font\nfont_name = \"Helvetica-Narrow-Bold\"\nfont_size = 36\n\n# Calculate text size (approximation as PSDraw doesn't provide direct method)\n# Assuming average character width as 0.6 of the font size\ntext_width = len(text) * font_size * 0.6\ntext_height = font_size\n\n# Set the position (top-center)\npage_width, page_height = 595, 842  # A4 size in points\ntext_x = (page_width - text_width) // 2\ntext_y = page_height - text_height - 50  # Distance from the top of the page\n\n# Load the image\nimage_path = \"hopper.ppm\"  # Update this with your image path\nwith Image.open(image_path) as im:\n    # Resize the image if it's too large\n    im.thumbnail((page_width - 100, page_height // 2))\n\n    # Define the box where the image will be placed\n    img_x = (page_width - im.width) // 2\n    img_y = text_y + text_height - 200  # 200 points below the text\n\n    # Draw the image (75 dpi)\n    ps.image((img_x, img_y, img_x + im.width, img_y + im.height), im, 75)\n\n# Draw the text\nps.setfont(font_name, font_size)\nps.text((text_x, text_y), text)\n\n# End the document\nps.end_document()\nps_file.close()\n",
+   "want": "",
+   "output": "",
+   "note": "FileNotFoundError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-pillow-lfm5fe6_/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 32, in <module>\n  File \"/tmp/qst-pillow-lfm5fe6_/venv/lib/python3.12/site-packages/PIL/Image.py\", line 3654, in open\n    fp = builtins.open(filename, \"rb\")\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'hopper.ppm'\n",
+   "signature": "g0#28|FileNotFoundError|[Errno N] No such file or directory: 'hopper.ppm'"
+  },
+  {
+   "id": "g0#29",
+   "kind": "python",
+   "status": "fail",
+   "src": "from PIL import Image\nwith Image.open(\"hopper.ppm\") as im:\n    ...\n",
+   "want": "",
+   "output": "",
+   "note": "FileNotFoundError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-pillow-lfm5fe6_/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 2, in <module>\n  File \"/tmp/qst-pillow-lfm5fe6_/venv/lib/python3.12/site-packages/PIL/Image.py\", line 3654, in open\n    fp = builtins.open(filename, \"rb\")\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'hopper.ppm'\n",
+   "signature": "g0#29|FileNotFoundError|[Errno N] No such file or directory: 'hopper.ppm'"
+  },
+  {
+   "id": "g0#30",
+   "kind": "python",
+   "status": "fail",
+   "src": "from PIL import Image\n\nwith open(\"hopper.ppm\", \"rb\") as fp:\n    im = Image.open(fp)\n",
+   "want": "",
+   "output": "",
+   "note": "FileNotFoundError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-pillow-lfm5fe6_/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 3, in <module>\nFileNotFoundError: [Errno 2] No such file or directory: 'hopper.ppm'\n",
+   "signature": "g0#30|FileNotFoundError|[Errno N] No such file or directory: 'hopper.ppm'"
+  },
+  {
+   "id": "g0#31",
+   "kind": "python",
+   "status": "fail",
+   "src": "from PIL import Image\nimport io\n\nim = Image.open(io.BytesIO(buffer))\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-pillow-lfm5fe6_/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 4, in <module>\nNameError: name 'buffer' is not defined\n",
+   "signature": "g0#31|NameError|name 'buffer' is not defined"
+  },
+  {
+   "id": "g0#32",
+   "kind": "python",
+   "status": "pass",
+   "src": "from PIL import Image\nfrom urllib.request import urlopen\nurl = \"https://python-pillow.org/assets/images/pillow-logo.png\"\nimg = Image.open(urlopen(url))\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#33",
+   "kind": "python",
+   "status": "fail",
+   "src": "from PIL import Image, TarIO\n\nfp = TarIO.TarIO(\"hopper.tar\", \"hopper.jpg\")\nim = Image.open(fp)\n",
+   "want": "",
+   "output": "",
+   "note": "FileNotFoundError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-pillow-lfm5fe6_/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 3, in <module>\n  File \"/tmp/qst-pillow-lfm5fe6_/venv/lib/python3.12/site-packages/PIL/TarIO.py\", line 35, in __init__\n    self.fh = open(tarfile, \"rb\")\n              ^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'hopper.tar'\n",
+   "signature": "g0#33|FileNotFoundError|[Errno N] No such file or directory: 'hopper.tar'"
+  },
+  {
+   "id": "g0#34",
+   "kind": "python",
+   "status": "pass",
+   "src": "import glob\nfrom PIL import Image\n\ndef compress_image(source_path: str, dest_path: str) -> None:\n    with Image.open(source_path) as img:\n        if img.mode != \"RGB\":\n            img = img.convert(\"RGB\")\n        img.save(dest_path, \"JPEG\", optimize=True, quality=80)\n\n\npaths = glob.glob(\"*.png\")\nfor path in paths:\n    compress_image(path, path[:-4] + \".jpg\")\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#35",
+   "kind": "python",
+   "status": "pass",
+   "src": "from pathlib import Path\n\npaths = Path(\".\").glob(\"*.png\")\nfor path in paths:\n    compress_image(path, path.stem + \".jpg\")\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#36",
+   "kind": "python",
+   "status": "fail",
+   "src": "from PIL import Image\n\nwith Image.open(file) as im:\n    print(\"original =\", im.mode, im.size)\n\n    im.draft(\"L\", (100, 100))\n    print(\"draft =\", im.mode, im.size)\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-pillow-lfm5fe6_/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 3, in <module>\nNameError: name 'file' is not defined\n",
+   "signature": "g0#36|NameError|name 'file' is not defined"
+  },
+  {
+   "id": "g0#37",
+   "kind": "python",
+   "status": "fail",
+   "src": "original = RGB (512, 512)\ndraft = L (128, 128)\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-pillow-lfm5fe6_/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'RGB' is not defined\n",
+   "signature": "g0#37|NameError|name 'RGB' is not defined"
+  }
+ ],
+ "skipped": [],
+ "install": {
+  "source": "install_page",
+  "cmd": "python3 -m pip install --upgrade Pillow"
+ },
+ "status": "ok",
+ "notes": [],
+ "block_counts": {
+  "g0": 37
+ },
+ "pip_freeze": [
+  "pillow==13.0.0"
+ ],
+ "ended_at": "2026-12-29T17:09:35.934144+00:00"
+}

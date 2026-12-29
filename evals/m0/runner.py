@@ -232,7 +232,15 @@ def main_run(spec: dict, attempt: int, out_root: Path) -> dict:
     in_guide = X.pick_install(all_steps, pkg)
     pre_install: str | None = None
     if in_guide:
-        result["install"] = {"source": "guide", "cmd": in_guide["cmd"], "step": in_guide["id"]}
+        first_use = next((i for i, st in enumerate(all_steps) if st["kind"] in ("python", "repl")), None)
+        at = all_steps.index(in_guide)
+        order_issue = first_use is not None and first_use < at
+        result["install"] = {"source": "guide", "cmd": in_guide["cmd"], "step": in_guide["id"],
+                             "order_issue": order_issue}
+        if order_issue:
+            # a reader sees the install line on the same page: run it first, but record that the guide
+            # shows code before the install instruction (a possible ordering fault, labelled by a human)
+            pre_install = in_guide["cmd"]
     else:
         picked = X.pick_install(install_steps, pkg)
         if picked:
@@ -241,7 +249,7 @@ def main_run(spec: dict, attempt: int, out_root: Path) -> dict:
         else:
             fb = None
             for t in install_texts + [""]:
-                fb = X.install_from_text(t, pkg) if t else None
+                fb = X.install_from_text(X.html_text(t), pkg) if t else None
                 if fb:
                     break
             if fb:

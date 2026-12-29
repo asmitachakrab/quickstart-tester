@@ -1,0 +1,429 @@
+{
+ "guide": "sqlalchemy",
+ "attempt": 1,
+ "started_at": "2026-12-29T17:09:06.827044+00:00",
+ "python": "3.12.16",
+ "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+ "spec": {
+  "id": "sqlalchemy",
+  "package": "SQLAlchemy",
+  "category": "data",
+  "split": "held-out",
+  "pages": [
+   {
+    "url": "https://docs.sqlalchemy.org/en/20/orm/quickstart.html",
+    "format": "html"
+   }
+  ],
+  "install_pages": [
+   "https://docs.sqlalchemy.org/en/20/intro.html"
+  ],
+  "hints": {},
+  "notes": ""
+ },
+ "pages": [
+  {
+   "url": "https://docs.sqlalchemy.org/en/20/orm/quickstart.html",
+   "sha256": "93eba2ee294c8b27c5519db9eceb7080f15ca7f85b40ff48f72a1c140697d81e",
+   "bytes": 90472,
+   "file": "guide0.html"
+  },
+  {
+   "url": "https://docs.sqlalchemy.org/en/20/intro.html",
+   "sha256": "80d525f1e596a4496afa2d8aaf1eecaf7b1f56f5ba2b54ba0685ba9c5d61261a",
+   "bytes": 36863,
+   "file": "install0.html"
+  }
+ ],
+ "steps": [
+  {
+   "id": "install",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pip install SQLAlchemy",
+   "want": "",
+   "exit_code": 0,
+   "output": "Collecting SQLAlchemy\n  Downloading sqlalchemy-2.1.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (9.7 kB)\nCollecting typing-extensions>=4.6.0 (from SQLAlchemy)\n  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)\nDownloading sqlalchemy-2.1.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.8 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 4.8/4.8 MB 48.5 MB/s eta 0:00:00\nDownloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)\nInstalling collected packages: typing-extensions, SQLAlchemy\nSuccessfully installed SQLAlchemy-2.1.10 typing-extensions-4.16.0\n",
+   "duration": 2.065077781677246,
+   "signature": null
+  },
+  {
+   "id": "g0#0",
+   "kind": "repl",
+   "status": "pass",
+   "src": "from typing import List\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#1",
+   "kind": "repl",
+   "status": "pass",
+   "src": "from typing import Optional\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#2",
+   "kind": "repl",
+   "status": "pass",
+   "src": "from sqlalchemy import ForeignKey\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#3",
+   "kind": "repl",
+   "status": "pass",
+   "src": "from sqlalchemy import String\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#4",
+   "kind": "repl",
+   "status": "pass",
+   "src": "from sqlalchemy.orm import DeclarativeBase\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#5",
+   "kind": "repl",
+   "status": "pass",
+   "src": "from sqlalchemy.orm import Mapped\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#6",
+   "kind": "repl",
+   "status": "pass",
+   "src": "from sqlalchemy.orm import mapped_column\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#7",
+   "kind": "repl",
+   "status": "pass",
+   "src": "from sqlalchemy.orm import relationship\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#8",
+   "kind": "repl",
+   "status": "pass",
+   "src": "class Base(DeclarativeBase):\n    pass\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#9",
+   "kind": "repl",
+   "status": "pass",
+   "src": "class User(Base):\n    __tablename__ = \"user_account\"\n\n    id: Mapped[int] = mapped_column(primary_key=True)\n    name: Mapped[str] = mapped_column(String(30))\n    fullname: Mapped[Optional[str]]\n\n    addresses: Mapped[List[\"Address\"]] = relationship(\n        back_populates=\"user\", cascade=\"all, delete-orphan\"\n    )\n\n    def __repr__(self) -> str:\n        return f\"User(id={self.id!r}, name={self.name!r}, fullname={self.fullname!r})\"\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#10",
+   "kind": "repl",
+   "status": "pass",
+   "src": "class Address(Base):\n    __tablename__ = \"address\"\n\n    id: Mapped[int] = mapped_column(primary_key=True)\n    email_address: Mapped[str]\n    user_id: Mapped[int] = mapped_column(ForeignKey(\"user_account.id\"))\n\n    user: Mapped[\"User\"] = relationship(back_populates=\"addresses\")\n\n    def __repr__(self) -> str:\n        return f\"Address(id={self.id!r}, email_address={self.email_address!r})\"\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#11",
+   "kind": "repl",
+   "status": "pass",
+   "src": "from sqlalchemy import create_engine\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#12",
+   "kind": "repl",
+   "status": "pass",
+   "src": "engine = create_engine(\"sqlite://\", echo=True)\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#13",
+   "kind": "repl",
+   "status": "output_mismatch",
+   "src": "Base.metadata.create_all(engine)\n",
+   "want": "BEGIN (implicit)\nPRAGMA main.table_...info(\"user_account\")\n...\nPRAGMA main.table_...info(\"address\")\n...\nCREATE TABLE user_account (\n    id INTEGER NOT NULL,\n    name VARCHAR(30) NOT NULL,\n    fullname VARCHAR,\n    PRIMARY KEY (id)\n)\n...\nCREATE TABLE address (\n    id INTEGER NOT NULL,\n    email_address VARCHAR NOT NULL,\n    user_id INTEGER NOT NULL,\n    PRIMARY KEY (id),\n    FOREIGN KEY(user_id) REFERENCES user_account (id)\n)\n...\nCOMMIT\n",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#14",
+   "kind": "repl",
+   "status": "pass",
+   "src": "from sqlalchemy.orm import Session\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#15",
+   "kind": "repl",
+   "status": "output_mismatch",
+   "src": "with Session(engine) as session:\n    spongebob = User(\n        name=\"spongebob\",\n        fullname=\"Spongebob Squarepants\",\n        addresses=[Address(email_address=\"[email\u00a0protected]\")],\n    )\n    sandy = User(\n        name=\"sandy\",\n        fullname=\"Sandy Cheeks\",\n        addresses=[\n            Address(email_address=\"[email\u00a0protected]\"),\n            Address(email_address=\"[email\u00a0protected]\"),\n        ],\n    )\n    patrick = User(name=\"patrick\", fullname=\"Patrick Star\")\n\n    session.add_all([spongebob, sandy, patrick])\n\n    session.commit()\n",
+   "want": "BEGIN (implicit)\nINSERT INTO user_account (name, fullname) VALUES (?, ?) RETURNING id\n[...] ('spongebob', 'Spongebob Squarepants')\nINSERT INTO user_account (name, fullname) VALUES (?, ?) RETURNING id\n[...] ('sandy', 'Sandy Cheeks')\nINSERT INTO user_account (name, fullname) VALUES (?, ?) RETURNING id\n[...] ('patrick', 'Patrick Star')\nINSERT INTO address (email_address, user_id) VALUES (?, ?) RETURNING id\n[...] ('[email\u00a0protected]', 1)\nINSERT INTO address (email_address, user_id) VALUES (?, ?) RETURNING id\n[...] ('[email\u00a0protected]', 2)\nINSERT INTO address (email_address, user_id) VALUES (?, ?) RETURNING id\n[...] ('[email\u00a0protected]', 2)\nCOMMIT\n",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#16",
+   "kind": "repl",
+   "status": "pass",
+   "src": "from sqlalchemy import select\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#17",
+   "kind": "repl",
+   "status": "pass",
+   "src": "session = Session(engine)\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#18",
+   "kind": "repl",
+   "status": "pass",
+   "src": "stmt = select(User).where(User.name.in_([\"spongebob\", \"sandy\"]))\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#19",
+   "kind": "repl",
+   "status": "output_mismatch",
+   "src": "for user in session.scalars(stmt):\n    print(user)\n",
+   "want": "BEGIN (implicit)\nSELECT user_account.id, user_account.name, user_account.fullname\nFROM user_account\nWHERE user_account.name IN (?, ?)\n[...] ('spongebob', 'sandy')\nUser(id=1, name='spongebob', fullname='Spongebob Squarepants')\nUser(id=2, name='sandy', fullname='Sandy Cheeks')\n",
+   "output": "User(id=1, name='spongebob', fullname='Spongebob Squarepants')\nUser(id=2, name='sandy', fullname='Sandy Cheeks')\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#20",
+   "kind": "repl",
+   "status": "pass",
+   "src": "stmt = (\n    select(Address)\n    .join(Address.user)\n    .where(User.name == \"sandy\")\n    .where(Address.email_address == \"[email\u00a0protected]\")\n)\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#21",
+   "kind": "repl",
+   "status": "fail",
+   "src": "sandy_address = session.scalars(stmt).one()\n",
+   "want": "SELECT address.id, address.email_address, address.user_id\nFROM address JOIN user_account ON user_account.id = address.user_id\nWHERE user_account.name = ? AND address.email_address = ?\n[...] ('sandy', '[email\u00a0protected]')\n",
+   "output": "",
+   "note": "MultipleResultsFound",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-sqlalchemy-uoy173da/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\n  File \"/tmp/qst-sqlalchemy-uoy173da/venv/lib/python3.12/site-packages/sqlalchemy/engine/result.py\", line 1421, in one\n    return self._only_one_row(\n           ^^^^^^^^^^^^^^^^^^^\n  File \"lib/sqlalchemy/engine/_result_cy.py\", line 598, in sqlalchemy.engine._result_cy.BaseResultInternal._only_one_row\nsqlalchemy.exc.MultipleResultsFound: Multiple rows were found when exactly one was required\n",
+   "signature": "g0#21|MultipleResultsFound|Multiple rows were found when exactly one was required"
+  },
+  {
+   "id": "g0#22",
+   "kind": "repl",
+   "status": "fail",
+   "src": "sandy_address\n",
+   "want": "Address(id=2, email_address='[email\u00a0protected]')\n",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-sqlalchemy-uoy173da/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'sandy_address' is not defined\n",
+   "signature": "g0#22|NameError|name 'sandy_address' is not defined"
+  },
+  {
+   "id": "g0#23",
+   "kind": "repl",
+   "status": "pass",
+   "src": "stmt = select(User).where(User.name == \"patrick\")\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#24",
+   "kind": "repl",
+   "status": "output_mismatch",
+   "src": "patrick = session.scalars(stmt).one()\n",
+   "want": "SELECT user_account.id, user_account.name, user_account.fullname\nFROM user_account\nWHERE user_account.name = ?\n[...] ('patrick',)\n",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#25",
+   "kind": "repl",
+   "status": "output_mismatch",
+   "src": "patrick.addresses.append(Address(email_address=\"[email\u00a0protected]\"))\n",
+   "want": "SELECT address.id AS address_id, address.email_address AS address_email_address, address.user_id AS address_user_id\nFROM address\nWHERE ? = address.user_id\n[...] (3,)\n",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#26",
+   "kind": "repl",
+   "status": "fail",
+   "src": "sandy_address.email_address = \"[email\u00a0protected]\"\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-sqlalchemy-uoy173da/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'sandy_address' is not defined\n",
+   "signature": "g0#26|NameError|name 'sandy_address' is not defined"
+  },
+  {
+   "id": "g0#27",
+   "kind": "repl",
+   "status": "output_mismatch",
+   "src": "session.commit()\n",
+   "want": "UPDATE address SET email_address=? WHERE address.id = ?\n[...] ('[email\u00a0protected]', 2)\nINSERT INTO address (email_address, user_id) VALUES (?, ?)\n[...] ('[email\u00a0protected]', 3)\nCOMMIT\n",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#28",
+   "kind": "repl",
+   "status": "output_mismatch",
+   "src": "sandy = session.get(User, 2)\n",
+   "want": "BEGIN (implicit)\nSELECT user_account.id AS user_account_id, user_account.name AS user_account_name, user_account.fullname AS user_account_fullname\nFROM user_account\nWHERE user_account.id = ?\n[...] (2,)\n",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#29",
+   "kind": "repl",
+   "status": "fail",
+   "src": "sandy.addresses.remove(sandy_address)\n",
+   "want": "SELECT address.id AS address_id, address.email_address AS address_email_address, address.user_id AS address_user_id\nFROM address\nWHERE ? = address.user_id\n[...] (2,)\n",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-sqlalchemy-uoy173da/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'sandy_address' is not defined\n",
+   "signature": "g0#29|NameError|name 'sandy_address' is not defined"
+  },
+  {
+   "id": "g0#30",
+   "kind": "repl",
+   "status": "output_mismatch",
+   "src": "session.flush()\n",
+   "want": "DELETE FROM address WHERE address.id = ?\n[...] (2,)\n",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#31",
+   "kind": "repl",
+   "status": "output_mismatch",
+   "src": "session.delete(patrick)\n",
+   "want": "SELECT user_account.id AS user_account_id, user_account.name AS user_account_name, user_account.fullname AS user_account_fullname\nFROM user_account\nWHERE user_account.id = ?\n[...] (3,)\nSELECT address.id AS address_id, address.email_address AS address_email_address, address.user_id AS address_user_id\nFROM address\nWHERE ? = address.user_id\n[...] (3,)\n",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#32",
+   "kind": "repl",
+   "status": "output_mismatch",
+   "src": "session.commit()\n",
+   "want": "DELETE FROM address WHERE address.id = ?\n[...] (4,)\nDELETE FROM user_account WHERE user_account.id = ?\n[...] (3,)\nCOMMIT\n",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  }
+ ],
+ "skipped": [],
+ "install": {
+  "source": "install_page",
+  "cmd": "pip install SQLAlchemy"
+ },
+ "status": "ok",
+ "notes": [],
+ "block_counts": {
+  "g0": 11
+ },
+ "pip_freeze": [
+  "SQLAlchemy==2.1.10",
+  "typing_extensions==4.16.0"
+ ],
+ "ended_at": "2026-12-29T17:09:13.499399+00:00"
+}

@@ -56,6 +56,15 @@ def fetch(url: str, retries: int = 3, timeout: int = 30) -> bytes:
     raise RuntimeError(f"fetch failed: {url}: {last}")
 
 
+def decode_cfemail(hexstr: str) -> str:
+    """Cloudflare e-mail protection: first byte is the XOR key for the rest."""
+    try:
+        b = bytes.fromhex(hexstr)
+        return "".join(chr(c ^ b[0]) for c in b[1:])
+    except Exception:
+        return "[email protected]"
+
+
 # ---------------------------------------------------------------- HTML blocks
 class _PreCollector(HTMLParser):
     """Collect the text of every <pre> element, ignoring copy buttons and line numbers."""
@@ -79,6 +88,11 @@ class _PreCollector(HTMLParser):
                 self.buf = []
             return
         if not self.depth:
+            return
+        cf = dict(attrs).get("data-cfemail")
+        if cf and not self.skip:
+            self.buf.append(decode_cfemail(cf))  # site obfuscated an e-mail address; restore the real text
+            self.skip.append([tag, 0])
             return
         if self.skip:
             if tag == self.skip[-1][0]:
@@ -180,13 +194,31 @@ def first_line(text: str) -> str:
     return ""
 
 
+def _looks_like_commands(text: str) -> bool:
+    """True if every non-comment line is a bare command (no Python syntax) and the text is not valid Python."""
+    import ast
+    try:
+        ast.parse(text)
+        return False
+    except SyntaxError:
+        pass
+    lines = [ln for ln in text.splitlines() if ln.strip() and not ln.strip().startswith("#")]
+    return bool(lines) and all(re.match(r"^[A-Za-z][\w.-]*(\s+[-\w.:/\[\]=,@*~'\"]+)+\s*$", ln.strip()) and "(" not in ln for ln in lines)
+
+
+def is_tree_diagram(text: str) -> bool:
+    return any(ch in text for ch in "\u251c\u2514\u2502")
+
+
 def classify(text: str) -> str:
     fl = first_line(text)
+    if is_tree_diagram(text):
+        return "illustration"
     if fl.startswith(">>>") or re.match(r"^In \[\d+\]:", fl):
         return "repl"
     if _FILE_HEADER.match(fl):
         return "file"
-    if _SHELL_START.match(fl):
+    if _SHELL_START.match(fl) or _looks_like_commands(text):
         return "shell"
     return "python"
 
@@ -253,6 +285,8 @@ def skip_reason_for_command(cmd: str) -> str | None:
     low = cmd.lower()
     if any(low.startswith(p) for p in _SKIP_START):
         return "alternative installer or OS package manager (not the pip path)"
+    if re.search(r"pip3?\s+install\b.*(\s-e\s|--editable|\bhg\+|\bgit\+)", low):
+        return "development/editable install alternative (not the user install path)"
     if "venv" in low or "activate" in low or "virtualenv" in low:
         return "runner supplies a fresh venv (allowed newcomer prerequisite)"
     if "\\scripts\\" in low or low.startswith("set-") or "powershell" in low:
@@ -276,6 +310,9 @@ def extract_steps(blocks: list[str], page: str, hints: dict | None = None) -> tu
             steps.append({**base, "kind": "file", "path": written, "src": text + "\n", "want": "", "via_hint": True})
             continue
         kind = classify(text)
+        if kind == "illustration":
+            skipped.append({**base, "reason": "directory-tree illustration, not a command"})
+            continue
         if kind == "file":
             m = _FILE_HEADER.match(first_line(text))
             steps.append({**base, "kind": "file", "path": m.group(1), "src": text + "\n", "want": "", "via_hint": False})

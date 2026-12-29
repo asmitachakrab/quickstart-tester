@@ -79,3 +79,28 @@ def test_error_signature_ignores_paths_numbers_addresses():
     b = X.error_signature("g0#1", "ValueError", "bad 99 at 0xabc in /tmp/y.py")
     assert a == b
     assert a != X.error_signature("g0#2", "ValueError", "bad 12")
+
+
+def test_cloudflare_email_decoded():
+    # "a@b.co" with key 0x10
+    key = 0x10
+    enc = bytes([key] + [ord(c) ^ key for c in "a@b.co"]).hex()
+    html = f'<pre>x = "<a class="__cf_email__" data-cfemail="{enc}">[email&#160;protected]</a>"</pre>'
+    assert X.html_blocks(html) == ['x = "a@b.co"']
+
+
+def test_tree_diagram_is_skipped_not_run():
+    steps, skipped = X.extract_steps(["pkg\n\u251c\u2500\u2500 a.py\n\u2514\u2500\u2500 b.py"], "g0")
+    assert not steps and "tree" in skipped[0]["reason"]
+
+
+def test_bare_command_block_is_shell_not_python():
+    assert X.classify("gunicorn example:app -w 4 -k uvicorn.workers.UvicornWorker") == "shell"
+    assert X.classify("## ONNX is built into PyTorch\npip install torch") == "shell"
+    assert X.classify("x = 1\nprint(x)") == "python"
+    assert X.classify("foo(1)") == "python"
+
+
+def test_editable_install_is_skipped():
+    assert X.skip_reason_for_command("pip install -e hg+https://example.org/x@3.1#egg=x")
+    assert X.skip_reason_for_command("pip install x") is None

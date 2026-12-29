@@ -1,0 +1,167 @@
+{
+ "guide": "pandas",
+ "attempt": 2,
+ "started_at": "2026-12-29T17:09:13.220092+00:00",
+ "python": "3.12.16",
+ "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+ "spec": {
+  "id": "pandas",
+  "package": "pandas",
+  "category": "data",
+  "split": "dev",
+  "pages": [
+   {
+    "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/01_table_oriented.html",
+    "format": "html"
+   }
+  ],
+  "install_pages": [
+   "https://pandas.pydata.org/docs/getting_started/install.html"
+  ],
+  "hints": {},
+  "notes": ""
+ },
+ "pages": [
+  {
+   "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/01_table_oriented.html",
+   "sha256": "4b5c1a6000376af41fecad7a63529e42b0c7d4a0a39a20487a7b61d4545cfcf7",
+   "bytes": 41977,
+   "file": "guide0.html"
+  },
+  {
+   "url": "https://pandas.pydata.org/docs/getting_started/install.html",
+   "sha256": "77ce6988c4ce71eb45aee025ad93b11b18651da1a9453d8d9fabbc759086fecd",
+   "bytes": 61335,
+   "file": "install0.html"
+  }
+ ],
+ "steps": [
+  {
+   "id": "install",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pip install pandas",
+   "want": "",
+   "exit_code": 0,
+   "output": "Collecting pandas\n  Downloading pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)\nCollecting numpy>=2.0.2 (from pandas)\n  Downloading numpy-2.6.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.8 kB)\nCollecting python-dateutil>=2.9.0 (from pandas)\n  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)\nCollecting tzdata (from python-dateutil>=2.9.0->pandas)\n  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)\nDownloading pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.0 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 12.0/12.0 MB 217.8 MB/s eta 0:00:00\nDownloading numpy-2.6.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.4 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 16.4/16.4 MB 341.9 MB/s eta 0:00:00\nDownloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)\nDownloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)\nInstalling collected packages: tzdata, numpy, python-dateutil, pandas\nSuccessfully installed numpy-2.6.0 pandas-3.1.2 python-dateutil-4.0.0 tzdata-2026.6\n",
+   "duration": 6.126031398773193,
+   "signature": null
+  },
+  {
+   "id": "g0#0",
+   "kind": "repl",
+   "status": "pass",
+   "src": "import pandas as pd\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#1",
+   "kind": "repl",
+   "status": "pass",
+   "src": "df = pd.DataFrame(\n    {\n        \"Name\": [\n            \"Braund, Mr. Owen Harris\",\n            \"Allen, Mr. William Henry\",\n            \"Bonnell, Miss Elizabeth\",\n        ],\n        \"Age\": [22, 35, 58],\n        \"Sex\": [\"male\", \"male\", \"female\"],\n    }\n)\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#2",
+   "kind": "repl",
+   "status": "pass",
+   "src": "df\n",
+   "want": "                       Name  Age     Sex\n0   Braund, Mr. Owen Harris   22    male\n1  Allen, Mr. William Henry   35    male\n2   Bonnell, Miss Elizabeth   58  female\n",
+   "output": "                       Name  Age     Sex\n0   Braund, Mr. Owen Harris   22    male\n1  Allen, Mr. William Henry   35    male\n2   Bonnell, Miss Elizabeth   58  female\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#3",
+   "kind": "repl",
+   "status": "pass",
+   "src": "df[\"Age\"]\n",
+   "want": "0    22\n1    35\n2    58\nName: Age, dtype: int64\n",
+   "output": "0    22\n1    35\n2    58\nName: Age, dtype: int64\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#4",
+   "kind": "repl",
+   "status": "pass",
+   "src": "ages = pd.Series([22, 35, 58], name=\"Age\")\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#5",
+   "kind": "repl",
+   "status": "pass",
+   "src": "ages\n",
+   "want": "0    22\n1    35\n2    58\nName: Age, dtype: int64\n",
+   "output": "0    22\n1    35\n2    58\nName: Age, dtype: int64\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#6",
+   "kind": "repl",
+   "status": "output_mismatch",
+   "src": "df[\"Age\"].max()\n",
+   "want": "58\n",
+   "output": "np.int64(58)\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#7",
+   "kind": "repl",
+   "status": "output_mismatch",
+   "src": "ages.max()\n",
+   "want": "58\n",
+   "output": "np.int64(58)\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#8",
+   "kind": "repl",
+   "status": "pass",
+   "src": "df.describe()\n",
+   "want": "             Age\ncount   3.000000\nmean   38.333333\nstd    18.230012\nmin    22.000000\n25%    28.500000\n50%    35.000000\n75%    46.500000\nmax    58.000000\n",
+   "output": "             Age\ncount   3.000000\nmean   38.333333\nstd    18.230012\nmin    22.000000\n25%    28.500000\n50%    35.000000\n75%    46.500000\nmax    58.000000\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  }
+ ],
+ "skipped": [],
+ "install": {
+  "source": "install_page",
+  "cmd": "pip install pandas"
+ },
+ "status": "ok",
+ "notes": [],
+ "block_counts": {
+  "g0": 7
+ },
+ "pip_freeze": [
+  "numpy==2.6.0",
+  "pandas==3.1.2",
+  "python-dateutil==4.0.0",
+  "tzdata==2026.6"
+ ],
+ "ended_at": "2026-12-29T17:09:23.091283+00:00"
+}
