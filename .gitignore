@@ -1,0 +1,8 @@
+# Employer reference documents: never commit
+*.docx
+*.pptx
+# Raw downloaded data and run output
+evals/datasets/raw/
+runs/
+__pycache__/
+.venv/
