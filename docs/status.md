@@ -2,7 +2,7 @@
 
 Date: 2026-12-29
 Current milestone: **M0, risk test (no product code)**
-State: guide selection done except 1 package; no guide has been run yet. Blocked on a Linux runner (GitHub Actions) setup.
+State: M0 tooling built and committed locally; waiting for the builder to push it so GitHub Actions can run the 20 guides (2 fresh Linux runs each). No real result exists yet.
 
 ## Done
 - Rules, frozen candidate order, pool snapshot (PyPI top downloads 2026-12-01).
@@ -12,12 +12,21 @@ State: guide selection done except 1 package; no guide has been run yet. Blocked
 - Split by the pre-written hash rule came out 5 dev / 15 held-out. That is just how the hash fell. It is kept as written (changing it now would break the "decide before looking" rule); it means little tuning data in M2/M3 and may need more dev guides later (to be decided with the builder, not silently).
 - Credential-gated skips: AI/LLM 6 of 10 walked (openai, mcp, huggingface-hub, anthropic, google-genai, langchain).
 
+## M0 tooling (new, 2026-12-29)
+- `evals/m0/extract.py`: fetch (robots.txt respected), HTML/Markdown code-block extraction, step list, skip reasons, install-command pick, error signatures. 12 unit tests pass (`python -m pytest tests/unit`).
+- `evals/m0/runner.py`: baseline B0. Fresh venv and clean HOME per run, runs steps literally, records pass / fail / output_mismatch / timeout / started per step. Smoke-tested on a local fixture only (`tests/fixtures/`).
+- `evals/m0/guides.json`: the 20 guide specs (URLs from the survey). Dry extraction against the live pages worked for 19 of 20 (matplotlib fetch timed out once, transient).
+- `evals/m0/analyze.py`: compares attempt 1 and 2, marks a failure "reproduced" only if the same step fails with the same error signature both times.
+- `.github/workflows/m0.yml`: 40 jobs (20 guides x 2), each on a fresh Ubuntu runner with Python 3.12. Results go to branch `m0-results` as `evals/results/m0/**` and `SUMMARY.md`.
+- Known B0 limits (by design, a human labels failures): placeholders, undefined names and deliberate error demos show up as failures; a few steps need hints (`main.py` for uvicorn/starlette). Windows-only alternatives and other installers are skipped with a recorded reason. A missing install command is recorded as a declared deviation (`DEVIATION_no_install_command_found`), e.g. tokenizers.
+- openpyxl page (tutorial) was chosen by the assistant without a survey; confirm from the fetched page hash.
+
 ## Not yet true
 - All surveyed text is from a summarising fetch tool, not byte-exact. Nothing here is a result.
 - Skips of scipy, fonttools, joblib, jinja2 ("no quickstart page") are not confirmed by us.
 
-## Blocked / needs the builder
-- Linux runner: `gh` CLI is not installed and not logged in. To run guides on GitHub Actions the builder must create a **personal** GitHub repo (user `asmitachakrab`) and give me a way to push to it (install GitHub CLI and run `gh auth login`, or create an empty repo and tell me its URL, then I'll prepare the files for you to push). I will not push or create anything online without a clear go-ahead for that step.
+## Needs the builder
+- Push the new commit (same manual method as before). The push triggers the workflow. When it finishes (about 15 to 40 min), tell me; I read the results from branch `m0-results` with a plain `git fetch` (the repo is public). Also check the Actions tab is enabled for the repo.
 
 ## Next steps (in order)
 1. Survey openpyxl (the 20th guide). Re-confirm the four "no quickstart" skips.

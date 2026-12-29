@@ -1,0 +1,364 @@
+{
+ "version": "m0-0.1",
+ "guides": [
+  {
+   "id": "tiktoken",
+   "package": "tiktoken",
+   "category": "ai_llm",
+   "split": "held-out",
+   "pages": [
+    {
+     "url": "https://raw.githubusercontent.com/openai/tiktoken/main/README.md",
+     "format": "md"
+    }
+   ],
+   "install_pages": [],
+   "hints": {},
+   "notes": ""
+  },
+  {
+   "id": "tokenizers",
+   "package": "tokenizers",
+   "category": "ai_llm",
+   "split": "held-out",
+   "pages": [
+    {
+     "url": "https://huggingface.co/docs/tokenizers/main/en/quicktour.md",
+     "format": "md"
+    }
+   ],
+   "install_pages": [],
+   "hints": {},
+   "notes": ""
+  },
+  {
+   "id": "onnxruntime",
+   "package": "onnxruntime",
+   "category": "ai_llm",
+   "split": "dev",
+   "pages": [
+    {
+     "url": "https://raw.githubusercontent.com/microsoft/onnxruntime/gh-pages/docs/get-started/with-python.md",
+     "format": "md"
+    }
+   ],
+   "install_pages": [],
+   "hints": {},
+   "notes": ""
+  },
+  {
+   "id": "numpy",
+   "package": "numpy",
+   "category": "data",
+   "split": "held-out",
+   "pages": [
+    {
+     "url": "https://numpy.org/doc/stable/user/quickstart.html",
+     "format": "html"
+    }
+   ],
+   "install_pages": [
+    "https://numpy.org/install/"
+   ],
+   "hints": {},
+   "notes": ""
+  },
+  {
+   "id": "pandas",
+   "package": "pandas",
+   "category": "data",
+   "split": "dev",
+   "pages": [
+    {
+     "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/01_table_oriented.html",
+     "format": "html"
+    }
+   ],
+   "install_pages": [
+    "https://pandas.pydata.org/docs/getting_started/install.html"
+   ],
+   "hints": {},
+   "notes": ""
+  },
+  {
+   "id": "sqlalchemy",
+   "package": "SQLAlchemy",
+   "category": "data",
+   "split": "held-out",
+   "pages": [
+    {
+     "url": "https://docs.sqlalchemy.org/en/20/orm/quickstart.html",
+     "format": "html"
+    }
+   ],
+   "install_pages": [
+    "https://docs.sqlalchemy.org/en/20/intro.html"
+   ],
+   "hints": {},
+   "notes": ""
+  },
+  {
+   "id": "pyarrow",
+   "package": "pyarrow",
+   "category": "data",
+   "split": "held-out",
+   "pages": [
+    {
+     "url": "https://arrow.apache.org/docs/python/getstarted.html",
+     "format": "html"
+    }
+   ],
+   "install_pages": [
+    "https://arrow.apache.org/docs/python/install.html"
+   ],
+   "hints": {},
+   "notes": ""
+  },
+  {
+   "id": "openpyxl",
+   "package": "openpyxl",
+   "category": "data",
+   "split": "held-out",
+   "pages": [
+    {
+     "url": "https://openpyxl.readthedocs.io/en/stable/tutorial.html",
+     "format": "html"
+    }
+   ],
+   "install_pages": [
+    "https://openpyxl.readthedocs.io/en/stable/"
+   ],
+   "hints": {},
+   "notes": "20th guide: filler by rule; page chosen by assistant, confirm from fetched hash"
+  },
+  {
+   "id": "requests",
+   "package": "requests",
+   "category": "web_http",
+   "split": "held-out",
+   "pages": [
+    {
+     "url": "https://requests.readthedocs.io/en/latest/user/quickstart/",
+     "format": "html"
+    }
+   ],
+   "install_pages": [
+    "https://requests.readthedocs.io/en/latest/user/install/"
+   ],
+   "hints": {},
+   "notes": ""
+  },
+  {
+   "id": "httpx",
+   "package": "httpx",
+   "category": "web_http",
+   "split": "held-out",
+   "pages": [
+    {
+     "url": "https://www.python-httpx.org/quickstart/",
+     "format": "html"
+    }
+   ],
+   "install_pages": [
+    "https://www.python-httpx.org/"
+   ],
+   "hints": {},
+   "notes": ""
+  },
+  {
+   "id": "starlette",
+   "package": "starlette",
+   "category": "web_http",
+   "split": "held-out",
+   "pages": [
+    {
+     "url": "https://www.starlette.io/",
+     "format": "html"
+    }
+   ],
+   "install_pages": [],
+   "hints": {
+    "file_hints": [
+     {
+      "contains": "from starlette.applications import Starlette",
+      "write_to": "main.py"
+     }
+    ],
+    "long_running": [
+     "uvicorn"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "id": "uvicorn",
+   "package": "uvicorn",
+   "category": "web_http",
+   "split": "held-out",
+   "pages": [
+    {
+     "url": "https://www.uvicorn.dev/",
+     "format": "html"
+    }
+   ],
+   "install_pages": [],
+   "hints": {
+    "file_hints": [
+     {
+      "contains": "async def app(scope",
+      "write_to": "main.py"
+     }
+    ],
+    "long_running": [
+     "uvicorn"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "id": "pydantic",
+   "package": "pydantic",
+   "category": "dev_cli",
+   "split": "dev",
+   "pages": [
+    {
+     "url": "https://pydantic.dev/docs/validation/latest/get-started/",
+     "format": "html"
+    }
+   ],
+   "install_pages": [
+    "https://pydantic.dev/docs/validation/latest/get-started/"
+   ],
+   "hints": {},
+   "notes": ""
+  },
+  {
+   "id": "click",
+   "package": "click",
+   "category": "dev_cli",
+   "split": "dev",
+   "pages": [
+    {
+     "url": "https://click.palletsprojects.com/en/stable/quickstart/",
+     "format": "html"
+    }
+   ],
+   "install_pages": [],
+   "hints": {},
+   "notes": ""
+  },
+  {
+   "id": "pytest",
+   "package": "pytest",
+   "category": "dev_cli",
+   "split": "held-out",
+   "pages": [
+    {
+     "url": "https://docs.pytest.org/en/stable/getting-started.html",
+     "format": "html"
+    }
+   ],
+   "install_pages": [],
+   "hints": {},
+   "notes": ""
+  },
+  {
+   "id": "python-dotenv",
+   "package": "python-dotenv",
+   "category": "dev_cli",
+   "split": "held-out",
+   "pages": [
+    {
+     "url": "https://raw.githubusercontent.com/theskumar/python-dotenv/main/README.md",
+     "format": "md",
+     "section": "Getting Started"
+    }
+   ],
+   "install_pages": [],
+   "hints": {
+    "file_hints": []
+   },
+   "notes": ""
+  },
+  {
+   "id": "pillow",
+   "package": "pillow",
+   "category": "sci_ml",
+   "split": "held-out",
+   "pages": [
+    {
+     "url": "https://pillow.readthedocs.io/en/stable/handbook/tutorial.html",
+     "format": "html"
+    }
+   ],
+   "install_pages": [
+    "https://pillow.readthedocs.io/en/stable/installation/basic-installation.html"
+   ],
+   "hints": {},
+   "notes": ""
+  },
+  {
+   "id": "scikit-learn",
+   "package": "scikit-learn",
+   "category": "sci_ml",
+   "split": "dev",
+   "pages": [
+    {
+     "url": "https://scikit-learn.org/stable/getting_started.html",
+     "format": "html"
+    }
+   ],
+   "install_pages": [
+    "https://scikit-learn.org/stable/install.html"
+   ],
+   "hints": {},
+   "notes": ""
+  },
+  {
+   "id": "matplotlib",
+   "package": "matplotlib",
+   "category": "sci_ml",
+   "split": "held-out",
+   "pages": [
+    {
+     "url": "https://matplotlib.org/stable/users/explain/quick_start.html",
+     "format": "html"
+    }
+   ],
+   "install_pages": [
+    "https://matplotlib.org/stable/install/index.html"
+   ],
+   "hints": {},
+   "notes": ""
+  },
+  {
+   "id": "sympy",
+   "package": "sympy",
+   "category": "sci_ml",
+   "split": "held-out",
+   "pages": [
+    {
+     "url": "https://docs.sympy.org/latest/tutorials/intro-tutorial/preliminaries.html",
+     "format": "html"
+    },
+    {
+     "url": "https://docs.sympy.org/latest/tutorials/intro-tutorial/intro.html",
+     "format": "html"
+    },
+    {
+     "url": "https://docs.sympy.org/latest/tutorials/intro-tutorial/gotchas.html",
+     "format": "html"
+    },
+    {
+     "url": "https://docs.sympy.org/latest/tutorials/intro-tutorial/features.html",
+     "format": "html"
+    }
+   ],
+   "install_pages": [
+    "https://docs.sympy.org/latest/install.html"
+   ],
+   "hints": {},
+   "notes": ""
+  }
+ ]
+}
