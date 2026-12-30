@@ -1,0 +1,2 @@
+[console_scripts]
+qst = qst.cli:app
