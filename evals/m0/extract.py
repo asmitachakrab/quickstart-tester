@@ -376,3 +376,15 @@ def error_signature(step_id: str, exc_type: str, message: str) -> str:
     msg = re.sub(r"([A-Za-z]:)?[\\/][\w .\\/-]+", "<path>", msg)
     msg = re.sub(r"\d+(\.\d+)*", "N", msg)
     return f"{step_id}|{exc_type}|{msg.strip()[:160]}"
+
+
+# -------------------------------------------------------- credentials (round 2)
+CRED_PATTERNS = [r"API_KEY", r"api_key\s*=", r"\bAPI[_ ]?TOKEN\b", r"\blogin\(", r"\bAuthorization\b",
+                 r"\bhf auth login\b", r"\bhuggingface-cli login\b", r"os\.environ\[[^\]]*(KEY|TOKEN|SECRET)", r"getenv\([^)]*(KEY|TOKEN|SECRET)"]
+
+
+def needs_credentials(step: dict, extra: list[str] | None = None) -> bool:
+    """True if the step text matches the fixed marker list (plus any per-guide markers recorded in the spec)."""
+    text = step.get("src") or step.get("cmd") or ""
+    pats = CRED_PATTERNS + [re.escape(x) for x in (extra or [])]
+    return any(re.search(p, text, re.I) for p in pats)

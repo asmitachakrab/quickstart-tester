@@ -289,7 +289,15 @@ def main_run(spec: dict, attempt: int, out_root: Path) -> dict:
                 "signature": None if st == "pass" else X.error_signature("install", "ExitCode", str(r["exit_code"]))})
 
     driver = Driver(py, str(guide_dir), env)
+    stop_cred = bool(spec.get("stop_at_credentials"))
+    cred_hit: str | None = None
     for step in all_steps:
+        if stop_cred and cred_hit is None and X.needs_credentials(step, spec.get("credential_markers")):
+            cred_hit = step["id"]
+            result["credentials_step"] = cred_hit
+        if cred_hit is not None:
+            record(step, "not_tested", {"note": f"needs credentials from {cred_hit}; never counted as pass or fault"})
+            continue
         if step["kind"] == "file":
             p = guide_dir / step["path"]
             p.parent.mkdir(parents=True, exist_ok=True)

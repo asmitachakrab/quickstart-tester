@@ -104,3 +104,11 @@ def test_bare_command_block_is_shell_not_python():
 def test_editable_install_is_skipped():
     assert X.skip_reason_for_command("pip install -e hg+https://example.org/x@3.1#egg=x")
     assert X.skip_reason_for_command("pip install x") is None
+
+
+def test_needs_credentials_markers():
+    assert X.needs_credentials({"src": 'client = X(api_key="abc")'})
+    assert X.needs_credentials({"cmd": "export OPENAI_API_KEY=sk-..."})
+    assert X.needs_credentials({"src": "import os\nos.environ['MY_TOKEN']"})
+    assert not X.needs_credentials({"src": "print('hello')"})
+    assert X.needs_credentials({"src": "x = connect('special-thing')"}, ["special-thing"])
