@@ -1,20 +1,17 @@
-import json
 import sys
-
-from qst.config import Config
-from qst.extract import blocks as B
-from qst.extract.steps import CoverageError, build_script, compile_pages
-from qst.models import Guide, RunMode, RunStatus, StepKind, StepStatus
-from qst.replay import runner, session_driver
-from qst.replay.normalize import normalize, outputs_match
-from qst.replay.signature import error_signature, same_failure
-from qst.sandbox.docker import DockerSandbox
-from qst.sandbox.local import LocalSandbox
 
 import pytest
 
-from qst.sandbox.base import SandboxError
 from qst.config import Limits, NetworkPolicy
+from qst.extract import blocks as B
+from qst.extract.steps import CoverageError, build_script, compile_pages
+from qst.models import Guide, StepKind
+from qst.replay import session_driver
+from qst.replay.normalize import normalize, outputs_match
+from qst.replay.signature import error_signature, same_failure
+from qst.sandbox.base import SandboxError
+from qst.sandbox.docker import DockerSandbox
+from qst.sandbox.local import LocalSandbox
 
 HTML = """<html><pre>pip install toylib</pre><pre>&gt;&gt;&gt; import sys
 &gt;&gt;&gt; sys.version_info &gt;= (3, 8)

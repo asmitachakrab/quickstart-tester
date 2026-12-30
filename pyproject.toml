@@ -28,3 +28,7 @@ pythonpath = ["src", "evals/m0"]
 [tool.ruff]
 line-length = 120
 src = ["src", "tests"]
+
+[tool.ruff.lint]
+# B008: typer idiom. PLW1510: exit codes are checked by hand. UP031: session_driver stays version-agnostic.
+ignore = ["B008", "PLW1510", "UP031", "RUF012", "RUF059", "SIM115"]

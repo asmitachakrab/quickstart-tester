@@ -2,7 +2,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parents[2] / "evals" / "m0"))
-import extract as X  # noqa: E402
+import extract as X
 
 
 def test_html_blocks_skip_copy_button_and_keep_prompts():

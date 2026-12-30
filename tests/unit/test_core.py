@@ -1,4 +1,3 @@
-import time
 
 import pytest
 
@@ -6,7 +5,7 @@ from qst.config import Config, Limits, NetworkPolicy
 from qst.guard import injection, network
 from qst.guard.limits import Budget, BudgetExceeded
 from qst.guard.redact import redact, redact_obj
-from qst.models import Finding, Guide, ReplayScript, Run, Step, StepKind, StepResult, StepStatus, TraceEvent
+from qst.models import Finding, Guide, ReplayScript, Run, Step, StepKind, StepResult, StepStatus
 from qst.store import Store
 from qst.trace.logger import Tracer
 

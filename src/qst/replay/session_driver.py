@@ -20,7 +20,7 @@ MARK = "\x01QST "
 STEP_TIMEOUT = 120
 INSTALL_TIMEOUT = 900
 LONG_RUN_SECONDS = 8
-PIP = re.compile(r"\b(?:python3?\s+-m\s+)?pip3?\s+install\b", re.I)
+PIP = re.compile(r"\b(?:python3?\s+-m\s+)?pip3?\s+install\b", re.IGNORECASE)
 
 DRIVER = r'''
 import sys, json, io, contextlib, traceback

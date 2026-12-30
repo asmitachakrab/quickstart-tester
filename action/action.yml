@@ -1,0 +1,17 @@
+name: Quickstart Tester
+description: Follow your project's getting-started guide in a clean runner and fail if a step breaks (literal replay, no model, no secrets).
+inputs:
+  spec:
+    description: Path to a guides JSON file in your repo
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with: { python-version: "3.12" }
+    - shell: bash
+      run: pip install quickstart-tester || pip install git+https://github.com/asmitachakrab/quickstart-tester
+    - shell: bash
+      env:
+        QST_DISPOSABLE_HOST: "1"
+      run: qst run "${{ inputs.spec }}" --sandbox local --offline --home runs

@@ -1,0 +1,21 @@
+name: qst-watch
+# Weekly literal replay of a saved guide set on a disposable GitHub runner. Reports only what changed. Posts nothing anywhere.
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  watch:
+    runs-on: ubuntu-24.04
+    env:
+      QST_DISPOSABLE_HOST: "1"      # the runner is thrown away after the job; LocalSandbox is allowed only because of this
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install .
+      - run: qst watch evals/m0/guides_r2.json --sandbox local --state runs/watch-state.json --digest runs/watch-digest.md
+      - uses: actions/upload-artifact@v4
+        with: { name: qst-watch, path: runs/watch-digest.md }

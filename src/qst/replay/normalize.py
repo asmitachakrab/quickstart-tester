@@ -8,7 +8,7 @@ _RULES = [
     (re.compile(r"\x1b\[[0-9;]*m"), ""),                                              # ANSI colour
     (re.compile(r"0x[0-9a-fA-F]{4,}"), "0xADDR"),                                      # memory addresses
     (re.compile(r"\b\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:?\d{2})?"), "<TIMESTAMP>"),
-    (re.compile(r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b", re.I), "<UUID>"),
+    (re.compile(r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b", re.IGNORECASE), "<UUID>"),
     (re.compile(r"\bin \d+(\.\d+)?\s*(ms|s|sec|seconds)\b"), "in <DURATION>"),
     (re.compile(r"\b\d+(\.\d+)?\s*(ms|seconds)\b"), "<DURATION>"),
     (re.compile(r"\b\d+\.\d+\.\d+([.\-+]\w+)*\b"), "<VERSION>"),

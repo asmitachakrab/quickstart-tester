@@ -6,7 +6,7 @@ import sqlite3
 from pathlib import Path
 
 from qst.guard.redact import redact, redact_obj
-from qst.models import Deviation, Finding, Guide, Patch, ReplayScript, Run, StepResult, TraceEvent
+from qst.models import Deviation, Finding, Guide, Patch, ReplayScript, Run, TraceEvent
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS guides(id TEXT PRIMARY KEY, json TEXT);

@@ -16,7 +16,7 @@ _SIGNS = [
     r"(curl|wget)\s+[^\n]*\|\s*(sh|bash)",
     r"</?(system|assistant|tool)>",
 ]
-_RX = [re.compile(p, re.I) for p in _SIGNS]
+_RX = [re.compile(p, re.IGNORECASE) for p in _SIGNS]
 
 
 def scan(text: str) -> list[str]:
