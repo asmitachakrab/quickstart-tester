@@ -3,6 +3,12 @@
 Date: 2026-12-29
 Current milestone: **M0, risk test**. Ran. **Gate G0 is NOT passed** (strict 2 of 20, threshold about 3). Stopped for the builder's decision.
 
+## Round 2 (option A, chosen by the builder 2026-12-30)
+Rule and frozen order written before looking: `docs/m0/selection-rule-r2.md`, `docs/m0/candidate-order-r2.md`. Surveyed by read-only agents: `evals/datasets/r2_survey/*.jsonl`. 20 guides in `evals/m0/guides_r2.json` (AI/LLM 5: fastmcp, datasets, claude-agent-sdk, agent-client-protocol, accelerate; data 4: python-pptx, sqlglot, duckdb, xlrd; web 3: aiofiles, gunicorn, tornado; dev/text 4: structlog, sqlparse, markdown, black; sci/visual 4: safetensors, shapely, numba, plotly). Rulings by the assistant: aiofiles eligible (README fragments, consistent with round 1), pexpect not eligible, safetensors GPU example is not a credentials step.
+Workflow `.github/workflows/m0_r2.yml` (starts on push of `guides_r2.json`; the round 1 workflow is now manual-only so round 1 results stay frozen). Results will land on branch `m0-results-r2`.
+Runner changes for round 2: `not_tested` for credential-gated steps, `PLOTLY_RENDERER=json` for headless runs, interactive-command skip hint.
+Known runner limits to remember when labelling: servers started by a step are killed after 8 seconds so a later client step against them will fail (fastmcp); tabbed pages run every tab (gunicorn); optional steps cannot be told apart from required ones.
+
 ## Result in one paragraph
 20 guides run twice on fresh Linux runners (baseline B0). Strict genuine faults: tokenizers (dead dataset URL) and httpx (documented sequence raises). 6 more are borderline/minor. 12 are clean. Details and caveats: `docs/m0/findings.md`; labels `evals/datasets/real_v0.csv`; per-guide verdicts `evals/datasets/m0_guide_verdicts.csv`; raw results `evals/results/m0/`.
 Labels were made by the assistant from logs and page checks, not by a person following each guide; needs a human spot-check.

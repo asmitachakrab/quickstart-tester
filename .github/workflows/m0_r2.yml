@@ -1,0 +1,70 @@
+name: m0-round2-literal-runs
+# Runs every M0 guide twice, each in its own fresh Ubuntu runner (fresh environment = brief rule 6.3).
+# Round 2. Results are committed to the branch m0-results-r2; nothing is posted anywhere else.
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ['evals/m0/guides_r2.json', '.github/workflows/m0_r2.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - id: m
+        run: echo "matrix=$(python evals/m0/runner.py --spec evals/m0/guides_r2.json --list-matrix)" >> "$GITHUB_OUTPUT"
+
+  run:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Run guide literally
+        run: python evals/m0/runner.py --spec evals/m0/guides_r2.json --guide "${{ matrix.guide }}" --attempt "${{ matrix.attempt }}" --out out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m0r2-${{ matrix.guide }}-a${{ matrix.attempt }}
+          path: out/
+          retention-days: 14
+
+  collect:
+    needs: run
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: m0r2-*
+          path: all
+          merge-multiple: true
+      - name: Summarise
+        run: |
+          mkdir -p evals/results/m0r2
+          for d in all/*/; do n=$(basename "$d"); mkdir -p "evals/results/m0r2/$n"; cp "$d/result.json" "evals/results/m0r2/$n/" 2>/dev/null || true; done
+          python evals/m0/analyze.py evals/results/m0r2 evals/results/m0r2/SUMMARY.md
+      - name: Publish results branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B m0-results-r2
+          git add -f evals/results/m0r2
+          git commit -m "M0 round 2 literal-run results (automated)"
+          git push -f origin m0-results-r2

@@ -328,6 +328,8 @@ def extract_steps(blocks: list[str], page: str, hints: dict | None = None) -> tu
             made = False
             for c in parse_shell(text):
                 why = skip_reason_for_command(c["cmd"])
+                if not why and any(k in c["cmd"] for k in hints.get("skip_cmd_contains", [])):
+                    why = "interactive command that needs a terminal prompt (spec hint)"
                 if why:
                     skipped.append({**base, "cmd": c["cmd"], "reason": why})
                 else:

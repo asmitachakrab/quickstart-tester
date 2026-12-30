@@ -271,7 +271,7 @@ def main_run(spec: dict, attempt: int, out_root: Path) -> dict:
     py = str(bindir / ("python.exe" if os.name == "nt" else "python"))
     env = dict(os.environ)
     env.update({"VIRTUAL_ENV": str(venv), "PATH": str(bindir) + os.pathsep + env.get("PATH", ""),
-                "HOME": str(home), "USERPROFILE": str(home), "MPLBACKEND": "Agg", "PYTHONUNBUFFERED": "1",
+                "HOME": str(home), "USERPROFILE": str(home), "MPLBACKEND": "Agg", "PLOTLY_RENDERER": "json", "PYTHONUNBUFFERED": "1",
                 "PIP_DISABLE_PIP_VERSION_CHECK": "1"})
     env.pop("PYTHONHOME", None)
     long_running = spec.get("hints", {}).get("long_running", [])

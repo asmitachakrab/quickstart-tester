@@ -1,0 +1,371 @@
+{
+ "version": "m0r2-0.1",
+ "guides": [
+  {
+   "id": "fastmcp",
+   "package": "fastmcp",
+   "category": "ai_llm",
+   "split": "dev",
+   "pages": [
+    {
+     "url": "https://gofastmcp.com/getting-started/quickstart",
+     "format": "html"
+    }
+   ],
+   "install_pages": [
+    "https://gofastmcp.com/getting-started/installation"
+   ],
+   "hints": {
+    "file_hints": [
+     {
+      "contains": "FastMCP(",
+      "write_to": "my_server.py"
+     }
+    ],
+    "long_running": [
+     "fastmcp run",
+     "python my_server",
+     "python server"
+    ]
+   },
+   "notes": "Running the server blocks; runner uses a timeout | survey: Quickstart: steps 1 to 6 need no key; the last step (managed deployment) needs a GitHub sign-in",
+   "stop_at_credentials": true,
+   "credential_markers": [
+    "fastmcp deploy"
+   ],
+   "first_credentials_step_survey": "Deploy: sign in to FastMCP Gateway with GitHub"
+  },
+  {
+   "id": "datasets",
+   "package": "datasets",
+   "category": "ai_llm",
+   "split": "dev",
+   "pages": [
+    {
+     "url": "https://huggingface.co/docs/datasets/quickstart",
+     "format": "html"
+    }
+   ],
+   "install_pages": [],
+   "hints": {},
+   "notes": "Audio/Vision/NLP parallel sections; needs torch or tensorflow; downloads from the Hub; REPL style; PT/TF tab marker rendered inline | survey: Quickstart; public Hub datasets without an account"
+  },
+  {
+   "id": "claude-agent-sdk",
+   "package": "claude-agent-sdk",
+   "category": "ai_llm",
+   "split": "dev",
+   "pages": [
+    {
+     "url": "https://code.claude.com/docs/en/agent-sdk/quickstart",
+     "format": "html"
+    }
+   ],
+   "install_pages": [],
+   "hints": {},
+   "notes": "Tabs for TypeScript and Python, uv and pip; Windows tab PowerShell. Steps after the key are not tested. Threshold count is by command groups and could be 2 to 3 | survey: Quickstart: 3 commands (mkdir/cd, venv, pip install) run before the API key step; just meets the threshold",
+   "stop_at_credentials": true,
+   "credential_markers": [],
+   "first_credentials_step_survey": "export ANTHROPIC_API_KEY=your-api-key"
+  },
+  {
+   "id": "agent-client-protocol",
+   "package": "agent-client-protocol",
+   "category": "ai_llm",
+   "split": "held-out",
+   "pages": [
+    {
+     "url": "https://agentclientprotocol.github.io/python-sdk/quickstart/",
+     "format": "html"
+    }
+   ],
+   "install_pages": [],
+   "hints": {},
+   "notes": "Step 2 runs examples/echo_agent.py which the page does not say how to obtain; step 3 optional editor client | survey: Quickstart; install and echo agent need no key"
+  },
+  {
+   "id": "accelerate",
+   "package": "accelerate",
+   "category": "ai_llm",
+   "split": "dev",
+   "pages": [
+    {
+     "url": "https://huggingface.co/docs/accelerate/quicktour",
+     "format": "html"
+    }
+   ],
+   "install_pages": [
+    "https://huggingface.co/docs/accelerate/basic_tutorials/install"
+   ],
+   "hints": {
+    "skip_cmd_contains": [
+     "accelerate config"
+    ]
+   },
+   "notes": "accelerate config is interactive; accelerate launch needs a user script; big-model examples need a large Hub download | survey: Quicktour; no account; borderline because mostly diffs and fragments (agent). Treated as a separate project from datasets"
+  },
+  {
+   "id": "python-pptx",
+   "package": "python-pptx",
+   "category": "data",
+   "split": "dev",
+   "pages": [
+    {
+     "url": "https://python-pptx.readthedocs.io/en/latest/user/quickstart.html",
+     "format": "html"
+    }
+   ],
+   "install_pages": [
+    "https://python-pptx.readthedocs.io/en/latest/user/install.html"
+   ],
+   "hints": {},
+   "notes": "Needs a local image (monty-truth.png) for add_picture; path_to_presentation undefined in the extract-text example; install page mentions Python 2.7/3.3+ (possibly outdated). Agent-reported, not checked by us. | survey: Getting Started page with local runnable examples; no account"
+  },
+  {
+   "id": "sqlglot",
+   "package": "sqlglot",
+   "category": "data",
+   "split": "held-out",
+   "pages": [
+    {
+     "url": "https://raw.githubusercontent.com/tobymao/sqlglot/main/README.md",
+     "format": "md"
+    }
+   ],
+   "install_pages": [],
+   "hints": {},
+   "notes": "No separate quickstart page found; raw URL inferred, not verified by the agent. sqlglot.com is pdoc API docs, not opened. | survey: README Install plus runnable examples; no external dependency"
+  },
+  {
+   "id": "duckdb",
+   "package": "duckdb",
+   "category": "data",
+   "split": "held-out",
+   "pages": [
+    {
+     "url": "https://duckdb.org/docs/2.0/clients/python/overview.html",
+     "format": "html"
+    }
+   ],
+   "install_pages": [
+    "https://duckdb.org/docs/2.0/installation.html?environment=python"
+   ],
+   "hints": {},
+   "notes": "Agent unsure which page counts as the guide (no page titled quickstart; stable URL is a redirect stub). Some examples use pandas/polars/pyarrow extra installs. Needs a human check of the page choice. | survey: Python client overview with pip install and runnable examples; no account or server"
+  },
+  {
+   "id": "xlrd",
+   "package": "xlrd",
+   "category": "data",
+   "split": "dev",
+   "pages": [
+    {
+     "url": "https://xlrd.readthedocs.io/en/latest/",
+     "format": "html",
+     "section": "Quick start"
+    }
+   ],
+   "install_pages": [],
+   "hints": {},
+   "notes": "Script needs a user-supplied .xls (placeholder myfile.xls); only about 2 steps run without a sample file. Reads .xls only. Eligible because the rule's step-count test is only about credentials. | survey: Docs home has a Quick start section with pip install and a script"
+  },
+  {
+   "id": "aiofiles",
+   "package": "aiofiles",
+   "category": "web_async",
+   "split": "dev",
+   "pages": [
+    {
+     "url": "https://raw.githubusercontent.com/Tinche/aiofiles/main/README.md",
+     "format": "md"
+    }
+   ],
+   "install_pages": [],
+   "hints": {},
+   "notes": "Usage examples have no imports and no entry point, assume an existing file. Whole README used (Features, Installation, Usage, Tempfile, Pathlib, Writing tests). | survey: ASSISTANT RULING: README has Installation + Usage code examples (fragments). Agent said borderline. Ruled eligible for consistency with round 1 (python-dotenv, click fragments were accepted)"
+  },
+  {
+   "id": "gunicorn",
+   "package": "gunicorn",
+   "category": "web_async",
+   "split": "dev",
+   "pages": [
+    {
+     "url": "https://gunicorn.org/quickstart/",
+     "format": "html"
+    }
+   ],
+   "install_pages": [
+    "https://gunicorn.org/install/"
+   ],
+   "hints": {
+    "file_hints": [
+     {
+      "contains": "Flask(__name__)",
+      "write_to": "app.py"
+     },
+     {
+      "contains": "FastAPI()",
+      "write_to": "app.py"
+     },
+     {
+      "contains": "def app(environ",
+      "write_to": "app.py"
+     }
+    ],
+    "long_running": [
+     "gunicorn"
+    ]
+   },
+   "notes": "Tabbed (Flask, FastAPI, Django, Plain WSGI); Flask/FastAPI examples need those frameworks installed, page does not say; Django needs a project; install page URL from nav, not fetched. Docs moved from docs.gunicorn.org. | survey: Page titled Quickstart under Getting Started"
+  },
+  {
+   "id": "tornado",
+   "package": "tornado",
+   "category": "web_async",
+   "split": "held-out",
+   "pages": [
+    {
+     "url": "https://www.tornadoweb.org/en/stable/index.html",
+     "format": "html"
+    }
+   ],
+   "install_pages": [],
+   "hints": {
+    "file_hints": [
+     {
+      "contains": "tornado.web.Application",
+      "write_to": "app.py"
+     }
+    ]
+   },
+   "notes": "In the page, Hello, world comes before Installation. Server stays running. | survey: Docs home has Hello, world and Installation (third fallback)"
+  },
+  {
+   "id": "structlog",
+   "package": "structlog",
+   "category": "dev_text",
+   "split": "held-out",
+   "pages": [
+    {
+     "url": "https://www.structlog.org/en/stable/getting-started.html",
+     "format": "html"
+    }
+   ],
+   "install_pages": [],
+   "hints": {},
+   "notes": ">>> doctests; Rich and Colorama optional extras. | survey: Getting Started page, install on same page"
+  },
+  {
+   "id": "sqlparse",
+   "package": "sqlparse",
+   "category": "dev_text",
+   "split": "held-out",
+   "pages": [
+    {
+     "url": "https://sqlparse.readthedocs.io/en/latest/intro.html",
+     "format": "html"
+    }
+   ],
+   "install_pages": [],
+   "hints": {},
+   "notes": "Install is in the preceding Download & Installation section of the same page. parse() reprs print memory addresses (output will differ). Python 3.10+. | survey: Getting Started section of the Introduction page"
+  },
+  {
+   "id": "markdown",
+   "package": "markdown",
+   "category": "dev_text",
+   "split": "held-out",
+   "pages": [
+    {
+     "url": "https://raw.githubusercontent.com/Python-Markdown/markdown/master/README.md",
+     "format": "md"
+    }
+   ],
+   "install_pages": [
+    "https://python-markdown.github.io/install/"
+   ],
+   "hints": {},
+   "notes": "Short (about 2 steps); example uses undefined your_text_string. | survey: Fallback to README (no Getting Started nav): pip install and a markdown.markdown() example"
+  },
+  {
+   "id": "black",
+   "package": "black",
+   "category": "dev_text",
+   "split": "held-out",
+   "pages": [
+    {
+     "url": "https://black.readthedocs.io/en/stable/getting_started.html",
+     "format": "html"
+    }
+   ],
+   "install_pages": [],
+   "hints": {},
+   "notes": "Install on the same page; also lists pipx, jupyter extra, standalone binaries; Python 3.11+. Docs say 26.12.0. | survey: Getting Started page, first page of the User Guide nav"
+  },
+  {
+   "id": "safetensors",
+   "package": "safetensors",
+   "category": "sci_viz",
+   "split": "dev",
+   "pages": [
+    {
+     "url": "https://huggingface.co/docs/safetensors/index",
+     "format": "html"
+    }
+   ],
+   "install_pages": [],
+   "hints": {},
+   "notes": "Save example needs torch (not installed by the guide). Load reads a file that only exists after the save step. Sidebar not seen by the agent. Agent-reported. | survey: Docs home is the guide: pip install plus save/load examples | decision: a GPU device=0 example is not treated as a credentials step (r2 rule covers accounts, keys, paid services); a failure there is labelled ENV_FAULT by a human"
+  },
+  {
+   "id": "shapely",
+   "package": "shapely",
+   "category": "sci_viz",
+   "split": "dev",
+   "pages": [
+    {
+     "url": "https://shapely.readthedocs.io/en/stable/",
+     "format": "html"
+    }
+   ],
+   "install_pages": [
+    "https://shapely.readthedocs.io/en/stable/installation.html"
+   ],
+   "hints": {},
+   "notes": "No quickstart page found (sidebar not visible to the agent). Uses numpy. | survey: Docs home has install and a runnable Usage section"
+  },
+  {
+   "id": "numba",
+   "package": "numba",
+   "category": "sci_viz",
+   "split": "dev",
+   "pages": [
+    {
+     "url": "https://numba.readthedocs.io/en/stable/user/5minguide.html",
+     "format": "html"
+    }
+   ],
+   "install_pages": [
+    "https://numba.readthedocs.io/en/stable/user/installing.html"
+   ],
+   "hints": {},
+   "notes": "Install page URL is a guess, not fetched. CUDA mentioned as optional. Needs numpy. | survey: First page of the User Manual: A ~5 minute guide to Numba"
+  },
+  {
+   "id": "plotly",
+   "package": "plotly",
+   "category": "sci_viz",
+   "split": "dev",
+   "pages": [
+    {
+     "url": "https://plotly.com/python/getting-started/",
+     "format": "html"
+    }
+   ],
+   "install_pages": [],
+   "hints": {},
+   "notes": "Plotly Express example needs a dataframe library; fig.show() needs a browser/renderer (headless env issue); optional Dash, notebook and static-image (kaleido + Chrome) parts. | survey: Getting Started with Plotly in Python"
+  }
+ ]
+}

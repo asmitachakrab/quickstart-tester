@@ -3,9 +3,6 @@ name: m0-literal-runs
 # Results are committed to the branch m0-results; nothing is posted anywhere else.
 on:
   workflow_dispatch: {}
-  push:
-    branches: [main]
-    paths: ['evals/m0/**', '.github/workflows/m0.yml']
 
 permissions:
   contents: write
