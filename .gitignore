@@ -4,7 +4,7 @@
 *.pptx
 .venv/
 __pycache__/
-demo_out/
+/demo_out/
 evals/datasets/raw/
-runs/
-site/
+/runs/
+/site/

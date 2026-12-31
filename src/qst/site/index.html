@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quickstart Tester: does your getting-started guide actually work?</title>
+<meta name="description" content="Follows a Python library's getting-started guide in a clean sandbox, like a new user, and reports exactly where it breaks.">
+<style>
+:root{--bg:#fff;--fg:#0f172a;--mut:#64748b;--line:#e2e8f0;--soft:#f8fafc;--acc:#4f46e5;--acc2:#7c3aed;--ok:#059669;--warn:#d97706;--bad:#dc2626;--code:#0f172a;--codefg:#e2e8f0;--r:14px}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--fg:#e8ecf5;--mut:#94a3b8;--line:#1e2742;--soft:#111831;--acc:#818cf8;--acc2:#a78bfa;--ok:#34d399;--warn:#fbbf24;--bad:#f87171;--code:#050814;--codefg:#dbe4ff}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 Inter,ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;letter-spacing:-.02em;color:var(--fg);display:flex;align-items:center;gap:8px}
+.logo i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:inline-block}
+nav a.l{margin-left:22px;color:var(--mut);font-size:14px}nav a.l:hover{color:var(--fg);text-decoration:none}
+.hero{padding:88px 0 56px;text-align:center}
+.pill{display:inline-block;font-size:13px;color:var(--mut);border:1px solid var(--line);padding:4px 14px;border-radius:99px;background:var(--soft)}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.08;letter-spacing:-.035em;margin:22px auto 18px;max-width:800px}
+h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:19px;color:var(--mut);max-width:640px;margin:0 auto 30px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{padding:11px 22px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid var(--line);color:var(--fg);background:var(--bg)}
+.btn.p{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border-color:transparent}.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.note{max-width:720px;margin:34px auto 0;font-size:14px;color:var(--mut);border:1px dashed var(--line);border-radius:10px;padding:10px 16px;background:var(--soft)}
+section{padding:64px 0;border-top:1px solid var(--line)}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+h2{font-size:clamp(26px,4vw,36px);letter-spacing:-.025em;margin:8px 0 14px;line-height:1.15}
+.lead{color:var(--mut);max-width:680px;font-size:17px;margin:0 0 30px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:20px;background:var(--bg);transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(79,70,229,.10)}
+.card h3{margin:10px 0 6px;font-size:17px;letter-spacing:-.01em}.card p{margin:0;color:var(--mut);font-size:15px}
+.num{width:30px;height:30px;border-radius:9px;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--acc)}
+.stats .big{font-size:38px;font-weight:800;letter-spacing:-.03em}.stats .lab{color:var(--mut);font-size:14px}.stats .sm{font-size:13px;color:var(--mut)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 12px}
+input,select{font:inherit;font-size:14px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tw{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 16px;border-bottom:1px solid var(--line);font-size:15px}tr:last-child td{border-bottom:0}
+th{background:var(--soft);font-size:13px;color:var(--mut)}th button{all:unset;cursor:pointer;font-weight:700}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;background:color-mix(in srgb,currentColor 12%,transparent)}
+.strict_fault,.confirmed{color:var(--bad)}.borderline_fault,.reproduced,.suspected{color:var(--warn)}.clean,.not_a_guide_fault{color:var(--ok)}
+.mut{color:var(--mut);font-size:14px}
+details{border:1px solid var(--line);border-radius:var(--r);padding:12px 18px;margin:10px 0;background:var(--bg)}summary{cursor:pointer;font-weight:600}
+pre{background:var(--code);color:var(--codefg);padding:16px;border-radius:12px;overflow:auto;white-space:pre-wrap;font:13.5px/1.55 ui-monospace,Consolas,monospace;margin:10px 0}
+.cmd{position:relative}.cmd button{position:absolute;top:10px;right:10px;font-size:12px;padding:4px 10px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;cursor:pointer}
+.two{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start}
+.trust li{margin:8px 0}footer{padding:36px 0;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="#top"><i></i>Quickstart Tester</a>
+<div><a class="l" href="#what">What it does</a><a class="l" href="#how">How it works</a><a class="l" href="#results">Results</a><a class="l" href="#use">Use it</a></div></div></nav>
+
+<header class="hero wrap" id="top">
+<span class="pill">Early stage, open source</span>
+<h1>Does your getting-started guide <span>actually work?</span></h1>
+<p class="sub">Quickstart Tester follows a Python library's quickstart exactly as a brand-new user would, in a clean sandbox, and tells you where they would get stuck.</p>
+<div class="btns"><a class="btn p" href="#use">Try it</a><a class="btn" href="#results">See the results</a></div>
+<p class="note" id="status"></p>
+</header>
+
+<section id="what"><div class="wrap">
+<div class="eyebrow">What it is</div><h2>Docs rot. New users pay for it.</h2>
+<p class="lead">A library changes, its guide doesn't, and the first command a newcomer copies fails. Nobody notices until someone gives up. This tool notices first.</p>
+<div class="grid">
+<div class="card"><div class="num">1</div><h3>Runs the guide for real</h3><p>Every command and code block, in order, in a fresh environment. No cached packages, no hidden setup.</p></div>
+<div class="card"><div class="num">2</div><h3>Finds what breaks</h3><p>Records the exact step, the guide text, and the error, so a maintainer can see it at a glance.</p></div>
+<div class="card"><div class="num">3</div><h3>Says whose fault it is</h3><p>Guide, library, environment, missing credentials, or flaky. A failed step is not automatically a guide bug.</p></div>
+<div class="card"><div class="num">4</div><h3>Proves the fix</h3><p>Proposes a correction, then reruns the corrected guide in a fresh sandbox. Only a passing rerun counts.</p></div>
+</div></div></section>
+
+<section id="how"><div class="wrap">
+<div class="eyebrow">How it works</div><h2>Evidence first, opinions last</h2>
+<p class="lead">Ordinary code decides what is a pass and what is a fault. A model helps explain and propose fixes, but it never gets to declare success.</p>
+<div class="grid">
+<div class="card"><div class="num">1</div><h3>Fetch</h3><p>Reads the guide politely: robots.txt, rate limits, a plain user agent.</p></div>
+<div class="card"><div class="num">2</div><h3>Replay</h3><p>Runs the extracted steps literally in a throwaway sandbox.</p></div>
+<div class="card"><div class="num">3</div><h3>Reproduce</h3><p>Fails the same way twice in separate sandboxes, or it is not called a fault.</p></div>
+<div class="card"><div class="num">4</div><h3>Classify</h3><p>Quotes from the logs are checked in code. Invented evidence is downgraded to "unsure".</p></div>
+<div class="card"><div class="num">5</div><h3>Fix and verify</h3><p>Fixes are screened for cheating, then verified by rerunning, not by trust.</p></div>
+<div class="card"><div class="num">6</div><h3>Human review</h3><p>Only Confirmed, human-approved findings can become a draft. Nothing is ever posted automatically.</p></div>
+</div></div></section>
+
+<section id="results"><div class="wrap stats">
+<div class="eyebrow">Results so far</div><h2>Do real quickstarts break?</h2>
+<p class="lead">The first risk test ran 20 popular guides twice each. Small sample, wide uncertainty, and reported as it came out.</p>
+<div class="grid" id="cards"></div>
+<p class="mut" id="m0note"></p>
+<div class="tools">
+<input id="q" type="search" placeholder="Search a guide" aria-label="Search guides">
+<select id="fv" aria-label="Filter by verdict"><option value="">All verdicts</option></select>
+<select id="fr" aria-label="Filter by round"><option value="">All rounds</option></select>
+</div>
+<div class="tw"><table id="tbl"><thead><tr>
+<th><button data-k="guide">Guide</button></th><th><button data-k="round">Round</button></th><th><button data-k="category">Category</button></th><th><button data-k="verdict">Verdict</button></th>
+</tr></thead><tbody></tbody></table></div>
+<p class="mut" id="count"></p>
+</div></section>
+
+<section id="findings-s"><div class="wrap">
+<div class="eyebrow">What a finding looks like</div><h2>Every claim comes with its evidence</h2>
+<p class="lead">The exact guide text, the error quoted from the logs, the confidence level and how it was verified.</p>
+<div class="tools"><select id="fc" aria-label="Filter by confidence"><option value="">All confidence levels</option></select>
+<select id="fk" aria-label="Filter by class"><option value="">All classes</option></select></div>
+<div id="findings"></div>
+</div></section>
+
+<section id="use"><div class="wrap">
+<div class="eyebrow">Use it</div><h2>Get started in a minute</h2>
+<p class="lead">Python 3.11+. Guide runs belong in Docker or a throwaway CI runner, never on a machine with personal or work data.</p>
+<div class="two"><div>
+<h3>See the outputs, no risk</h3>
+<div class="cmd"><pre>pip install -e .[dev]
+qst site --demo --out site</pre><button type="button" data-copy>Copy</button></div>
+<p class="mut">The demo uses a fake sandbox and a fake model. It runs nothing on your machine.</p>
+<h3>Check a guide</h3>
+<div class="cmd"><pre>qst run evals/m0/guides_r2.json \
+  --guide sqlparse --sandbox docker</pre><button type="button" data-copy>Copy</button></div>
+<div class="cmd"><pre>qst report sqlparse
+qst review sqlparse</pre><button type="button" data-copy>Copy</button></div>
+</div><div>
+<h3>Rules it will not break</h3>
+<ul class="trust">
+<li>An unscored check is never reported as a pass.</li>
+<li>Fetched text and program output are data, never instructions.</li>
+<li>A fix must pass in a fresh sandbox before a finding is Confirmed.</li>
+<li>No secrets in the sandbox; allow-listed network only.</li>
+<li>It cannot post, comment or email. Drafts are files for a person.</li>
+<li>Numbers are shown as "x of N" with an interval, from saved runs only.</li>
+</ul></div></div>
+</div></section>
+
+<footer><div class="wrap">Quickstart Tester. Open source, read-only page, nothing here posts anywhere. See <a href="https://github.com/asmitachakrab/quickstart-tester">the repository</a> for the status page and threat model.</div></footer>
+
+<script type="application/json" id="data">__DATA__</script>
+<script>
+"use strict";
+// All text from guides and logs is UNTRUSTED. It is only ever inserted with textContent, never as HTML.
+const D = JSON.parse(document.getElementById("data").textContent);
+const $ = id => document.getElementById(id);
+function el(tag, cls, text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function tag(v){return el("span","tag "+(v.startsWith("clean")?"clean":v),v.replace(/_/g," "))}
+$("status").textContent = D.status;
+let sortKey="guide", sortDir=1;
+
+(D.cards||[]).forEach(c=>{const d=el("div","card");d.append(el("div","lab",c.label),el("div","big",c.value),el("div","sm",c.sub||""));$("cards").append(d)});
+$("m0note").textContent = D.m0_note||"";
+function fill(sel, vals){[...new Set(vals)].filter(Boolean).sort().forEach(v=>{const o=el("option","",v.replace(/_/g," "));o.value=v;sel.append(o)})}
+fill($("fv"), D.guides.map(g=>g.verdict)); fill($("fr"), D.guides.map(g=>g.round));
+
+function drawTable(){
+  const q=$("q").value.toLowerCase(), v=$("fv").value, r=$("fr").value;
+  const rows=D.guides.filter(g=>(!q||g.guide.toLowerCase().includes(q))&&(!v||g.verdict===v)&&(!r||g.round===r))
+    .sort((a,b)=>String(a[sortKey]).localeCompare(String(b[sortKey]))*sortDir);
+  const tb=document.querySelector("#tbl tbody"); tb.replaceChildren();
+  rows.forEach(g=>{const tr=el("tr");[el("td","",g.guide),el("td","",g.round),el("td","",g.category||""),el("td")].forEach(t=>tr.append(t));tr.lastChild.append(tag(g.verdict));tb.append(tr)});
+  $("count").textContent = rows.length+" of "+D.guides.length+" guides shown";
+}
+["q","fv","fr"].forEach(i=>$(i).addEventListener("input",drawTable));
+document.querySelectorAll("th button").forEach(b=>b.addEventListener("click",()=>{sortDir=(sortKey===b.dataset.k)?-sortDir:1;sortKey=b.dataset.k;drawTable()}));
+
+fill($("fc"), D.findings.map(f=>f.confidence)); fill($("fk"), D.findings.map(f=>f.failure_class));
+function drawFindings(){
+  const c=$("fc").value,k=$("fk").value, box=$("findings"); box.replaceChildren();
+  const rows=D.findings.filter(f=>(!c||f.confidence===c)&&(!k||f.failure_class===k));
+  if(!D.findings.length){box.append(el("p","mut","No tool findings yet. The full tool has not been run against real guides: see the note at the top. Build with --demo to preview one."));return}
+  rows.forEach((f,i)=>{
+    const d=el("details"); if(i===0)d.open=true; const s=el("summary"); s.append(document.createTextNode(f.guide_id+" · "+f.step_id+"  "), tag(f.confidence), document.createTextNode("  "+f.failure_class+(f.sub_type?" / "+f.sub_type:"")));
+    d.append(s, el("p","mut",f.confidence_label||""), el("p","", "Cause: "+(f.cause||"not determined")), el("div","mut","Guide text"), el("pre","",f.quote||""));
+    if((f.evidence_refs||[]).length){d.append(el("div","mut","Quoted from the logs"), el("pre","",f.evidence_refs.join("\n")))}
+    (f.patches||[]).forEach(p=>{d.append(el("div","mut","Proposed fix, attempt "+p.attempt_number+(p.verified?" (verified in a fresh sandbox)":" (did not verify)")), el("pre","",p.diff||p.suggested_text||""))});
+    box.append(d);
+  });
+  if(!rows.length) box.append(el("p","mut","No findings match these filters."));
+}
+["fc","fk"].forEach(i=>$(i).addEventListener("input",drawFindings));
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>{
+  const t=b.previousElementSibling.textContent; (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent="Copied"},()=>{b.textContent="Select and copy"});
+  setTimeout(()=>{b.textContent="Copy"},1500)}));
+drawTable(); drawFindings();
+</script>
+</body>
+</html>
