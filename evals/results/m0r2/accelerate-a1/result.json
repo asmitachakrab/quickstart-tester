@@ -1,0 +1,243 @@
+{
+ "guide": "accelerate",
+ "attempt": 1,
+ "started_at": "2026-12-31T06:03:43.908082+00:00",
+ "python": "3.12.16",
+ "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+ "spec": {
+  "id": "accelerate",
+  "package": "accelerate",
+  "category": "ai_llm",
+  "split": "dev",
+  "pages": [
+   {
+    "url": "https://huggingface.co/docs/accelerate/quicktour",
+    "format": "html"
+   }
+  ],
+  "install_pages": [
+   "https://huggingface.co/docs/accelerate/basic_tutorials/install"
+  ],
+  "hints": {
+   "skip_cmd_contains": [
+    "accelerate config"
+   ]
+  },
+  "notes": "accelerate config is interactive; accelerate launch needs a user script; big-model examples need a large Hub download | survey: Quicktour; no account; borderline because mostly diffs and fragments (agent). Treated as a separate project from datasets"
+ },
+ "pages": [
+  {
+   "url": "https://huggingface.co/docs/accelerate/quicktour",
+   "sha256": "e1afcad5fd516880243ddc8ab3fa2edf52e2630db7432421b911ebc33894b0a3",
+   "bytes": 163211,
+   "file": "guide0.html"
+  },
+  {
+   "url": "https://huggingface.co/docs/accelerate/basic_tutorials/install",
+   "sha256": "71104f8f91adb1b4d77a0b30386b7cab84b510dfee250751f95ef1e5dac42102",
+   "bytes": 141538,
+   "file": "install0.html"
+  }
+ ],
+ "steps": [
+  {
+   "id": "install",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pip install accelerate",
+   "want": "",
+   "exit_code": 0,
+   "output": "Collecting accelerate\n  Downloading accelerate-1.16.0-py3-none-any.whl.metadata (19 kB)\nCollecting numpy>=1.17 (from accelerate)\n  Downloading numpy-2.6.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.8 kB)\nCollecting packaging>=20.0 (from accelerate)\n  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)\nCollecting psutil (from accelerate)\n  Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata (22 kB)\nCollecting pyyaml (from accelerate)\n  Downloading pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)\nCollecting torch>=2.6.0 (from accelerate)\n  Downloading torch-2.16.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (29 kB)\nCollecting huggingface_hub>=0.21.0 (from accelerate)\n  Downloading huggingface_hub-2.9.0-py3-none-any.whl.metadata (16 kB)\nCollecting safetensors>=0.4.3 (from accelerate)\n  Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)\nCollecting click<9.0.0,>=8.4.2 (from huggingface_hub>=0.21.0->accelerate)\n  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)\nCollecting filelock>=3.10.0 (from huggingface_hub>=0.21.0->accelerate)\n  Downloading filelock-4.7.0-py3-none-any.whl.metadata (2.3 kB)\nCollecting fsspec>=2023.5.0 (from huggingface_hub>=0.21.0->accelerate)\n  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)\nCollecting hf-xet<2.0.0,>=1.8.0 (from huggingface_hub>=0.21.0->accelerate)\n  Downloading hf_xet-1.8.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)\nCollecting httpx2<3,>=2.0.0 (from huggingface_hub>=0.21.0->accelerate)\n  Downloading httpx2-2.18.4-py3-none-any.whl.metadata (11 kB)\nCollecting tqdm>=4.42.1 (from huggingface_hub>=0.21.0->accelerate)\n  Downloading tqdm-4.70.2-py3-none-any.whl.metadata (57 kB)\nCollecting typing-extensions>=4.1.0 (from huggingface_hub>=0.21.0->accelerate)\n  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)\nCollecting setuptools>=77.0.3 (from torch>=2.6.0->accelerate)\n  Downloading setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)\nCollecting sympy>=1.13.3 (from torch>=2.6.0->accelerate)\n  Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)\nCollecting networkx>=2.5.1 (from torch>=2.6.0->accelerate)\n  Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)\nCollecting jinja2 (from torch>=2.6.0->accelerate)\n  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)\nCollecting cuda-toolkit==13.2.2 (from cuda-toolkit[cudart,cufft,cufile,cupti,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == \"Linux\"->torch>=2.6.0->accelerate)\n  Downloading cuda_toolkit-13.2.2-py2.py3-none-any.whl.metadata (20 kB)\nCollecting nvidia-cublas==13.4.3.11 (from torch>=2.6.0->accelerate)\n  Downloading nvidia_cublas-13.4.3.11-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)\nCollecting nvidia-cusolver==12.2.0.11 (from torch>=2.6.0-\n...[8798 chars cut]...\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 2.1/2.1 MB 380.0 MB/s eta 0:00:00\nDownloading setuptools-84.2.1-py3-none-any.whl (876 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 876.3/876.3 kB 252.0 MB/s eta 0:00:00\nDownloading sympy-1.14.0-py3-none-any.whl (6.3 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 6.3/6.3 MB 317.3 MB/s eta 0:00:00\nDownloading tqdm-4.70.2-py3-none-any.whl (80 kB)\nDownloading triton-3.9.0-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (285.7 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 285.7/285.7 MB 105.4 MB/s eta 0:00:00\nDownloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)\nDownloading jinja2-3.1.6-py3-none-any.whl (134 kB)\nDownloading anyio-4.17.0-py3-none-any.whl (134 kB)\nDownloading cuda_pathfinder-1.10.2-py3-none-any.whl (65 kB)\nDownloading idna-3.22-py3-none-any.whl (70 kB)\nDownloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)\nDownloading mpmath-1.3.0-py3-none-any.whl (536 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 536.2/536.2 kB 115.9 MB/s eta 0:00:00\nDownloading nvidia_nvjitlink-13.5.79-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (47.3 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 47.3/47.3 MB 265.3 MB/s eta 0:00:00\nDownloading truststore-0.10.5-py3-none-any.whl (19 kB)\nDownloading nvidia_cuda_cccl-13.3.5.0.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.1 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 4.1/4.1 MB 399.1 MB/s eta 0:00:00\nDownloading h11-0.16.0-py3-none-any.whl (37 kB)\nInstalling collected packages: nvidia-nvjitlink, nvidia-cusparselt-cu13, mpmath, cuda-toolkit, typing-extensions, truststore, triton, tqdm, sympy, setuptools, safetensors, pyyaml, psutil, packaging, nvidia-nvtx, nvidia-nccl-cu13, nvidia-cusparse, nvidia-cufile, nvidia-cufft, nvidia-cuda-runtime, nvidia-cuda-nvrtc, nvidia-cuda-cupti, nvidia-cuda-cccl, numpy, networkx, MarkupSafe, idna, hf-xet, h11, fsspec, filelock, cuda-pathfinder, click, nvidia-nvshmem-cu13, nvidia-cublas, jinja2, httpcore2, cuda-bindings, anyio, nvidia-cusolver, nvidia-cudnn-cu13, httpx2, torch, huggingface_hub, accelerate\nSuccessfully installed MarkupSafe-3.0.4 accelerate-1.16.0 anyio-4.17.0 click-8.5.1 cuda-bindings-13.5.1 cuda-pathfinder-1.10.2 cuda-toolkit-13.2.2 filelock-4.7.0 fsspec-2026.9.0 h11-0.16.0 hf-xet-1.8.2 httpcore2-2.18.4 httpx2-2.18.4 huggingface_hub-2.9.0 idna-3.22 jinja2-3.1.6 mpmath-1.3.0 networkx-3.7 numpy-2.6.0 nvidia-cublas-13.4.3.11 nvidia-cuda-cccl-13.3.5.0.6 nvidia-cuda-cupti-13.2.86 nvidia-cuda-nvrtc-13.2.86 nvidia-cuda-runtime-13.2.86 nvidia-cudnn-cu13-9.28.1.4 nvidia-cufft-12.2.0.57 nvidia-cufile-1.17.1.22 nvidia-cusolver-12.2.0.11 nvidia-cusparse-12.7.10.12 nvidia-cusparselt-cu13-0.8.1.post1 nvidia-nccl-cu13-2.32.3 nvidia-nvjitlink-13.5.79 nvidia-nvshmem-cu13-3.8.0 nvidia-nvtx-13.2.86 packaging-26.4 psutil-7.2.2 pyyaml-6.0.5 safetensors-0.8.0 setuptools-84.2.1 sympy-1.14.0 torch-2.16.0 tqdm-4.70.2 triton-3.9.0 truststore-0.10.5 typing-extensions-4.16.0\n",
+   "duration": 62.06184983253479,
+   "signature": null
+  },
+  {
+   "id": "g0#0",
+   "kind": "shell",
+   "status": "pass",
+   "src": "accelerate test",
+   "want": "",
+   "exit_code": 0,
+   "output": "\nRunning:  accelerate-launch /tmp/qst-accelerate-bzz2wot2/venv/lib/python3.12/site-packages/accelerate/test_utils/scripts/test_script.py\nstdout: **Initialization**\nstdout: Testing, testing. 1, 2, 3.\nstdout: Distributed environment: DistributedType.NO\nstdout: Num processes: 1\nstdout: Process index: 0\nstdout: Local process index: 0\nstdout: Device: cpu\nstdout: \nstdout: Mixed precision type: no\nstdout: \nstdout: \nstdout: **Test process execution**\nstdout: \nstdout: **Test split between processes as a list**\nstdout: \nstdout: **Test split between processes as a tuple**\nstdout: \nstdout: **Test split between processes as a dict**\nstdout: \nstdout: **Test split between processes as a tensor**\nstdout: \nstdout: **Test split between processes evenly**\nstdout: \nstdout: **Test split between processes as a datasets.Dataset**\nstdout: Skipped because Hugging Face datasets is not available\nstdout: \nstdout: **Test random number generator synchronization**\nstdout: All rng are properly synched.\nstdout: \nstdout: **DataLoader integration test**\nstdout: Non-shuffled dataloader passing.\nstdout: Shuffled dataloader passing.\nstdout: Non-shuffled central dataloader passing.\nstdout: Shuffled central dataloader passing.\nstdout: \nstdout: **Training integration test**\nstdout: Model dtype: torch.float32, torch.float32. Input dtype: torch.float32\nstdout: Model dtype: torch.float32, torch.float32. Input dtype: torch.float32\nstdout: Training yielded the same results on one CPU or distributed setup with no batch split.\nstdout: Model dtype: torch.float32, torch.float32. Input dtype: torch.float32\nstdout: Training yielded the same results on one CPU or distributed setup with batch split.\nstdout: BF16 training check.\nstdout: Model dtype: torch.float32, torch.float32. Input dtype: torch.float32\nstdout: FP16 training check.\nstdout: Model dtype: torch.float32, torch.float32. Input dtype: torch.float32\nstdout: Model dtype: torch.float32, torch.float32. Input dtype: torch.float32\nstdout: Model dtype: torch.float32, torch.float32. Input dtype: torch.float32\nstdout: Training yielded the same results on one CPU or distributed setup with no batch split.\nstdout: Model dtype: torch.float32, torch.float32. Input dtype: torch.float32\nstdout: Training yielded the same results on one CPU or distributed setup with batch split.\nstdout: BF16 training check.\nstdout: Model dtype: torch.float32, torch.float32. Input dtype: torch.float32\nstdout: FP16 training check.\nstdout: Model dtype: torch.float32, torch.float32. Input dtype: torch.float32\nstdout: \nstdout: **Breakpoint trigger test**\nTest is a success! You are ready for your distributed training!\nstderr: The following values were not passed to `accelerate launch` and had defaults used instead:\nstderr: \t`--num_processes` was set to a value of `1`\nstderr: \t`--num_machines` was set to a value of `1`\nstderr: \t`--mixed_precision` was set to a value of `'no'`\nstderr: \t`--dynamo_backend` was set to a value of `'no'`\nstderr: To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.\n",
+   "note": null,
+   "duration": 6.116344451904297,
+   "signature": null
+  },
+  {
+   "id": "g0#1",
+   "kind": "shell",
+   "status": "fail",
+   "src": "accelerate launch path_to_script.py --args_for_the_script",
+   "want": "",
+   "exit_code": 1,
+   "output": "The following values were not passed to `accelerate launch` and had defaults used instead:\n\t`--num_processes` was set to a value of `1`\n\t`--num_machines` was set to a value of `1`\n\t`--mixed_precision` was set to a value of `'no'`\n\t`--dynamo_backend` was set to a value of `'no'`\nTo avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.\n/tmp/qst-accelerate-bzz2wot2/venv/bin/python: can't open file '/tmp/qst-accelerate-bzz2wot2/guide/path_to_script.py': [Errno 2] No such file or directory\nRuntimeError: /tmp/qst-accelerate-bzz2wot2/venv/bin/python: can't open file '/tmp/qst-accelerate-bzz2wot2/guide/path_to_script.py': [Errno 2] No such file or directory\n\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/tmp/qst-accelerate-bzz2wot2/venv/bin/accelerate\", line 8, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/tmp/qst-accelerate-bzz2wot2/venv/lib/python3.12/site-packages/accelerate/commands/accelerate_cli.py\", line 50, in main\n    args.func(args)\n  File \"/tmp/qst-accelerate-bzz2wot2/venv/lib/python3.12/site-packages/accelerate/commands/launch.py\", line 1440, in launch_command\n    simple_launcher(args)\n  File \"/tmp/qst-accelerate-bzz2wot2/venv/lib/python3.12/site-packages/accelerate/commands/launch.py\", line 1058, in simple_launcher\n    _run_subprocess(cmd, current_env, args.quiet)\n  File \"/tmp/qst-accelerate-bzz2wot2/venv/lib/python3.12/site-packages/accelerate/commands/launch.py\", line 1049, in _run_subprocess\n    raise subprocess.CalledProcessError(\nsubprocess.CalledProcessError: Command '['/tmp/qst-accelerate-bzz2wot2/venv/bin/python', 'path_to_script.py', '--args_for_the_script']' returned non-zero exit status 2.\n",
+   "note": "exit 1",
+   "duration": 1.4400978088378906,
+   "signature": "g0#1|fail|subprocess.CalledProcessError: Command '['<path>', 'path_to_script.py', '--args_for_the_script']' returned non-zero exit status N."
+  },
+  {
+   "id": "g0#2",
+   "kind": "python",
+   "status": "fail",
+   "src": "+ from accelerate import Accelerator\n+ accelerator = Accelerator()\n\n+ device = accelerator.device\n+ model, optimizer, training_dataloader, scheduler = accelerator.prepare(\n+     model, optimizer, training_dataloader, scheduler\n+ )\n\n  for batch in training_dataloader:\n      optimizer.zero_grad()\n      inputs, targets = batch\n-     inputs = inputs.to(device)\n-     targets = targets.to(device)\n      outputs = model(inputs)\n      loss = loss_function(outputs, targets)\n+     accelerator.backward(loss)\n      optimizer.step()\n      scheduler.step()\n",
+   "want": "",
+   "output": "",
+   "note": "SyntaxError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-accelerate-bzz2wot2/_driver.py\", line 10, in <module>\n    code = compile(req[\"src\"], \"<guide>\", req[\"mode\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<guide>\", line 1\n    + from accelerate import Accelerator\n      ^^^^\nSyntaxError: invalid syntax\n",
+   "signature": "g0#2|SyntaxError|invalid syntax (<guide>, line N)"
+  },
+  {
+   "id": "g0#3",
+   "kind": "python",
+   "status": "pass",
+   "src": "from accelerate import Accelerator\n\naccelerator = Accelerator()\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#4",
+   "kind": "python",
+   "status": "pass",
+   "src": "device = accelerator.device\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#5",
+   "kind": "python",
+   "status": "fail",
+   "src": "model, optimizer, train_dataloader, lr_scheduler = accelerator.prepare(\n    model, optimizer, train_dataloader, lr_scheduler\n)\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-accelerate-bzz2wot2/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 2, in <module>\nNameError: name 'model' is not defined\n",
+   "signature": "g0#5|NameError|name 'model' is not defined"
+  },
+  {
+   "id": "g0#6",
+   "kind": "python",
+   "status": "fail",
+   "src": "accelerator.backward(loss)\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-accelerate-bzz2wot2/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'loss' is not defined\n",
+   "signature": "g0#6|NameError|name 'loss' is not defined"
+  },
+  {
+   "id": "g0#7",
+   "kind": "python",
+   "status": "fail",
+   "src": "validation_dataloader = accelerator.prepare(validation_dataloader)\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-accelerate-bzz2wot2/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'validation_dataloader' is not defined\n",
+   "signature": "g0#7|NameError|name 'validation_dataloader' is not defined"
+  },
+  {
+   "id": "g0#8",
+   "kind": "python",
+   "status": "fail",
+   "src": "for inputs, targets in validation_dataloader:\n    predictions = model(inputs)\n    # Gather all predictions and targets\n    all_predictions, all_targets = accelerator.gather_for_metrics((predictions, targets))\n    # Example of use with a *Datasets.Metric*\n    metric.add_batch(all_predictions, all_targets)\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-accelerate-bzz2wot2/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'validation_dataloader' is not defined\n",
+   "signature": "g0#8|NameError|name 'validation_dataloader' is not defined"
+  },
+  {
+   "id": "g0#9",
+   "kind": "python",
+   "status": "fail",
+   "src": "from accelerate import init_empty_weights\nfrom transformers import AutoConfig, AutoModelForCausalLM\n\nconfig = AutoConfig.from_pretrained(\"mistralai/Mixtral-8x7B-Instruct-v0.1\")\nwith init_empty_weights():\n    model = AutoModelForCausalLM.from_config(config)\n",
+   "want": "",
+   "output": "",
+   "note": "ModuleNotFoundError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-accelerate-bzz2wot2/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 2, in <module>\nModuleNotFoundError: No module named 'transformers'\n",
+   "signature": "g0#9|ModuleNotFoundError|No module named 'transformers'"
+  },
+  {
+   "id": "g0#10",
+   "kind": "python",
+   "status": "fail",
+   "src": "from accelerate import load_checkpoint_and_dispatch\n\nmodel_checkpoint = \"your-local-model-folder\"\nmodel = load_checkpoint_and_dispatch(\n    model, checkpoint=model_checkpoint, device_map=\"auto\", no_split_module_classes=['Block']\n)\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-accelerate-bzz2wot2/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 5, in <module>\nNameError: name 'model' is not defined\n",
+   "signature": "g0#10|NameError|name 'model' is not defined"
+  }
+ ],
+ "skipped": [
+  {
+   "page": "g0",
+   "block": 0,
+   "cmd": "accelerate config",
+   "reason": "interactive command that needs a terminal prompt (spec hint)"
+  }
+ ],
+ "install": {
+  "source": "install_page",
+  "cmd": "pip install accelerate"
+ },
+ "status": "ok",
+ "notes": [],
+ "block_counts": {
+  "g0": 12
+ },
+ "pip_freeze": [
+  "accelerate==1.16.0",
+  "anyio==4.17.0",
+  "click==8.5.1",
+  "cuda-bindings==13.5.1",
+  "cuda-pathfinder==1.10.2",
+  "cuda-toolkit==13.2.2",
+  "filelock==4.7.0",
+  "fsspec==2026.9.0",
+  "h11==0.16.0",
+  "hf-xet==1.8.2",
+  "httpcore2==2.18.4",
+  "httpx2==2.18.4",
+  "huggingface_hub==2.9.0",
+  "idna==3.22",
+  "Jinja2==3.1.6",
+  "MarkupSafe==3.0.4",
+  "mpmath==1.3.0",
+  "networkx==3.7",
+  "numpy==2.6.0",
+  "nvidia-cublas==13.4.3.11",
+  "nvidia-cuda-cccl==13.3.5.0.6",
+  "nvidia-cuda-cupti==13.2.86",
+  "nvidia-cuda-nvrtc==13.2.86",
+  "nvidia-cuda-runtime==13.2.86",
+  "nvidia-cudnn-cu13==9.28.1.4",
+  "nvidia-cufft==12.2.0.57",
+  "nvidia-cufile==1.17.1.22",
+  "nvidia-cusolver==12.2.0.11",
+  "nvidia-cusparse==12.7.10.12",
+  "nvidia-cusparselt-cu13==0.8.1.post1",
+  "nvidia-nccl-cu13==2.32.3",
+  "nvidia-nvjitlink==13.5.79",
+  "nvidia-nvshmem-cu13==3.8.0",
+  "nvidia-nvtx==13.2.86",
+  "packaging==26.4",
+  "psutil==7.2.2",
+  "PyYAML==6.0.5",
+  "safetensors==0.8.0",
+  "setuptools==84.2.1",
+  "sympy==1.14.0",
+  "torch==2.16.0",
+  "tqdm==4.70.2",
+  "triton==3.9.0",
+  "truststore==0.10.5",
+  "typing_extensions==4.16.0"
+ ],
+ "ended_at": "2026-12-31T06:04:58.182410+00:00"
+}

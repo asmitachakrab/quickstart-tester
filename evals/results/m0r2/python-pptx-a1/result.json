@@ -1,0 +1,146 @@
+{
+ "guide": "python-pptx",
+ "attempt": 1,
+ "started_at": "2026-12-31T06:03:57.629658+00:00",
+ "python": "3.12.16",
+ "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+ "spec": {
+  "id": "python-pptx",
+  "package": "python-pptx",
+  "category": "data",
+  "split": "dev",
+  "pages": [
+   {
+    "url": "https://python-pptx.readthedocs.io/en/latest/user/quickstart.html",
+    "format": "html"
+   }
+  ],
+  "install_pages": [
+   "https://python-pptx.readthedocs.io/en/latest/user/install.html"
+  ],
+  "hints": {},
+  "notes": "Needs a local image (monty-truth.png) for add_picture; path_to_presentation undefined in the extract-text example; install page mentions Python 2.7/3.3+ (possibly outdated). Agent-reported, not checked by us. | survey: Getting Started page with local runnable examples; no account"
+ },
+ "pages": [
+  {
+   "url": "https://python-pptx.readthedocs.io/en/latest/user/quickstart.html",
+   "sha256": "0c0bb8624c762c2aaf25df27ca6654381135a39eddd64fb52fd832fd86e436e4",
+   "bytes": 33923,
+   "file": "guide0.html"
+  },
+  {
+   "url": "https://python-pptx.readthedocs.io/en/latest/user/install.html",
+   "sha256": "700877d44ac8156292a1f16221e43ec0f1f56aa21530865eb6e3e8f0a2299e55",
+   "bytes": 7983,
+   "file": "install0.html"
+  }
+ ],
+ "steps": [
+  {
+   "id": "install",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pip install python-pptx",
+   "want": "",
+   "exit_code": 0,
+   "output": "Collecting python-pptx\n  Downloading python_pptx-1.0.2-py3-none-any.whl.metadata (2.5 kB)\nCollecting Pillow>=3.3.2 (from python-pptx)\n  Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)\nCollecting XlsxWriter>=0.5.7 (from python-pptx)\n  Downloading xlsxwriter-3.3.7-py3-none-any.whl.metadata (3.2 kB)\nCollecting lxml>=3.1.0 (from python-pptx)\n  Downloading lxml-6.2.1-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (4.6 kB)\nCollecting typing-extensions>=4.9.0 (from python-pptx)\n  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)\nDownloading python_pptx-1.0.2-py3-none-any.whl (472 kB)\nDownloading lxml-6.2.1-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (5.3 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 5.3/5.3 MB 190.0 MB/s eta 0:00:00\nDownloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 7.1/7.1 MB 332.6 MB/s eta 0:00:00\nDownloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)\nDownloading xlsxwriter-3.3.7-py3-none-any.whl (194 kB)\nInstalling collected packages: XlsxWriter, typing-extensions, Pillow, lxml, python-pptx\nSuccessfully installed Pillow-13.0.0 XlsxWriter-3.3.7 lxml-6.2.1 python-pptx-1.0.2 typing-extensions-4.16.0\n",
+   "duration": 1.441748857498169,
+   "signature": null
+  },
+  {
+   "id": "g0#0",
+   "kind": "python",
+   "status": "pass",
+   "src": "from pptx import Presentation\n\nprs = Presentation()\ntitle_slide_layout = prs.slide_layouts[0]\nslide = prs.slides.add_slide(title_slide_layout)\ntitle = slide.shapes.title\nsubtitle = slide.placeholders[1]\n\ntitle.text = \"Hello, World!\"\nsubtitle.text = \"python-pptx was here!\"\n\nprs.save('test.pptx')\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#1",
+   "kind": "python",
+   "status": "pass",
+   "src": "from pptx import Presentation\n\nprs = Presentation()\nbullet_slide_layout = prs.slide_layouts[1]\n\nslide = prs.slides.add_slide(bullet_slide_layout)\nshapes = slide.shapes\n\ntitle_shape = shapes.title\nbody_shape = shapes.placeholders[1]\n\ntitle_shape.text = 'Adding a Bullet Slide'\n\ntf = body_shape.text_frame\ntf.text = 'Find the bullet slide layout'\n\np = tf.add_paragraph()\np.text = 'Use _TextFrame.text for first bullet'\np.level = 1\n\np = tf.add_paragraph()\np.text = 'Use _TextFrame.add_paragraph() for subsequent bullets'\np.level = 2\n\nprs.save('test.pptx')\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#2",
+   "kind": "python",
+   "status": "pass",
+   "src": "from pptx import Presentation\nfrom pptx.util import Inches, Pt\n\nprs = Presentation()\nblank_slide_layout = prs.slide_layouts[6]\nslide = prs.slides.add_slide(blank_slide_layout)\n\nleft = top = width = height = Inches(1)\ntxBox = slide.shapes.add_textbox(left, top, width, height)\ntf = txBox.text_frame\n\ntf.text = \"This is text inside a textbox\"\n\np = tf.add_paragraph()\np.text = \"This is a second paragraph that's bold\"\np.font.bold = True\n\np = tf.add_paragraph()\np.text = \"This is a third paragraph that's big\"\np.font.size = Pt(40)\n\nprs.save('test.pptx')\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#3",
+   "kind": "python",
+   "status": "fail",
+   "src": "from pptx import Presentation\nfrom pptx.util import Inches\n\nimg_path = 'monty-truth.png'\n\nprs = Presentation()\nblank_slide_layout = prs.slide_layouts[6]\nslide = prs.slides.add_slide(blank_slide_layout)\n\nleft = top = Inches(1)\npic = slide.shapes.add_picture(img_path, left, top)\n\nleft = Inches(5)\nheight = Inches(5.5)\npic = slide.shapes.add_picture(img_path, left, top, height=height)\n\nprs.save('test.pptx')\n",
+   "want": "",
+   "output": "",
+   "note": "FileNotFoundError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-python-pptx-hgk6_bg7/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 11, in <module>\n  File \"/tmp/qst-python-pptx-hgk6_bg7/venv/lib/python3.12/site-packages/pptx/shapes/shapetree.py\", line 370, in add_picture\n    image_part, rId = self.part.get_or_add_image_part(image_file)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/qst-python-pptx-hgk6_bg7/venv/lib/python3.12/site-packages/pptx/parts/slide.py\", line 50, in get_or_add_image_part\n    image_part = self._package.get_or_add_image_part(image_file)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/qst-python-pptx-hgk6_bg7/venv/lib/python3.12/site-packages/pptx/package.py\", line 38, in get_or_add_image_part\n    return self._image_parts.get_or_add_image_part(image_file)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/qst-python-pptx-hgk6_bg7/venv/lib/python3.12/site-packages/pptx/package.py\", line 153, in get_or_add_image_part\n    image = Image.from_file(image_file)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/qst-python-pptx-hgk6_bg7/venv/lib/python3.12/site-packages/pptx/parts/image.py\", line 163, in from_file\n    with open(image_file, \"rb\") as f:\n         ^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'monty-truth.png'\n",
+   "signature": "g0#3|FileNotFoundError|[Errno N] No such file or directory: 'monty-truth.png'"
+  },
+  {
+   "id": "g0#4",
+   "kind": "python",
+   "status": "pass",
+   "src": "from pptx import Presentation\nfrom pptx.enum.shapes import MSO_SHAPE\nfrom pptx.util import Inches\n\nprs = Presentation()\ntitle_only_slide_layout = prs.slide_layouts[5]\nslide = prs.slides.add_slide(title_only_slide_layout)\nshapes = slide.shapes\n\nshapes.title.text = 'Adding an AutoShape'\n\nleft = Inches(0.93)  # 0.93\" centers this overall set of shapes\ntop = Inches(3.0)\nwidth = Inches(1.75)\nheight = Inches(1.0)\n\nshape = shapes.add_shape(MSO_SHAPE.PENTAGON, left, top, width, height)\nshape.text = 'Step 1'\n\nleft = left + width - Inches(0.4)\nwidth = Inches(2.0)  # chevrons need more width for visual balance\n\nfor n in range(2, 6):\n    shape = shapes.add_shape(MSO_SHAPE.CHEVRON, left, top, width, height)\n    shape.text = 'Step %d' % n\n    left = left + width - Inches(0.4)\n\nprs.save('test.pptx')\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#5",
+   "kind": "python",
+   "status": "pass",
+   "src": "from pptx import Presentation\nfrom pptx.util import Inches\n\nprs = Presentation()\ntitle_only_slide_layout = prs.slide_layouts[5]\nslide = prs.slides.add_slide(title_only_slide_layout)\nshapes = slide.shapes\n\nshapes.title.text = 'Adding a Table'\n\nrows = cols = 2\nleft = top = Inches(2.0)\nwidth = Inches(6.0)\nheight = Inches(0.8)\n\ntable = shapes.add_table(rows, cols, left, top, width, height).table\n\n# set column widths\ntable.columns[0].width = Inches(2.0)\ntable.columns[1].width = Inches(4.0)\n\n# write column headings\ntable.cell(0, 0).text = 'Foo'\ntable.cell(0, 1).text = 'Bar'\n\n# write body cells\ntable.cell(1, 0).text = 'Baz'\ntable.cell(1, 1).text = 'Qux'\n\nprs.save('test.pptx')\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#6",
+   "kind": "python",
+   "status": "fail",
+   "src": "from pptx import Presentation\n\nprs = Presentation(path_to_presentation)\n\n# text_runs will be populated with a list of strings,\n# one for each text run in presentation\ntext_runs = []\n\nfor slide in prs.slides:\n    for shape in slide.shapes:\n        if not shape.has_text_frame:\n            continue\n        for paragraph in shape.text_frame.paragraphs:\n            for run in paragraph.runs:\n                text_runs.append(run.text)\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-python-pptx-hgk6_bg7/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 3, in <module>\nNameError: name 'path_to_presentation' is not defined\n",
+   "signature": "g0#6|NameError|name 'path_to_presentation' is not defined"
+  }
+ ],
+ "skipped": [],
+ "install": {
+  "source": "install_page",
+  "cmd": "pip install python-pptx"
+ },
+ "status": "ok",
+ "notes": [],
+ "block_counts": {
+  "g0": 7
+ },
+ "pip_freeze": [
+  "lxml==6.2.1",
+  "pillow==13.0.0",
+  "python-pptx==1.0.2",
+  "typing_extensions==4.16.0",
+  "xlsxwriter==3.3.7"
+ ],
+ "ended_at": "2026-12-31T06:04:02.597415+00:00"
+}

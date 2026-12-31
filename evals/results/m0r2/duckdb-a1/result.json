@@ -1,0 +1,279 @@
+{
+ "guide": "duckdb",
+ "attempt": 1,
+ "started_at": "2026-12-31T06:03:37.934917+00:00",
+ "python": "3.12.16",
+ "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+ "spec": {
+  "id": "duckdb",
+  "package": "duckdb",
+  "category": "data",
+  "split": "held-out",
+  "pages": [
+   {
+    "url": "https://duckdb.org/docs/2.0/clients/python/overview.html",
+    "format": "html"
+   }
+  ],
+  "install_pages": [
+   "https://duckdb.org/docs/2.0/installation.html?environment=python"
+  ],
+  "hints": {},
+  "notes": "Agent unsure which page counts as the guide (no page titled quickstart; stable URL is a redirect stub). Some examples use pandas/polars/pyarrow extra installs. Needs a human check of the page choice. | survey: Python client overview with pip install and runnable examples; no account or server"
+ },
+ "pages": [
+  {
+   "url": "https://duckdb.org/docs/2.0/clients/python/overview.html",
+   "sha256": "e87b8b20edf3da6f645520275fc209b2edf3791db9fa6eb6c16b343dd5dc5081",
+   "bytes": 375685,
+   "file": "guide0.html"
+  },
+  {
+   "url": "https://duckdb.org/docs/2.0/installation.html?environment=python",
+   "sha256": "e23c7bb34d494c1d4421040e0c170b63820e87a1c7c532b69a66a08f2795ba66",
+   "bytes": 385442,
+   "file": "install0.html"
+  }
+ ],
+ "steps": [
+  {
+   "id": "install",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pip install --upgrade duckdb",
+   "want": "",
+   "exit_code": 0,
+   "output": "Collecting duckdb\n  Downloading duckdb-2.0.1-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (4.1 kB)\nDownloading duckdb-2.0.1-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (24.9 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 24.9/24.9 MB 113.5 MB/s eta 0:00:00\nInstalling collected packages: duckdb\nSuccessfully installed duckdb-2.0.1\n",
+   "duration": 1.3624498844146729,
+   "signature": null
+  },
+  {
+   "id": "g0#0",
+   "kind": "python",
+   "status": "pass",
+   "src": "import duckdb\n\nduckdb.sql(\"SELECT 42\").show()\n",
+   "want": "",
+   "output": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502  42   \u2502\n\u2502 int32 \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502    42 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#1",
+   "kind": "python",
+   "status": "pass",
+   "src": "import duckdb\n\nr1 = duckdb.sql(\"SELECT 42 AS i\")\nduckdb.sql(\"SELECT i * 2 AS k FROM r1\").show()\n",
+   "want": "",
+   "output": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502   k   \u2502\n\u2502 int32 \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502    84 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#2",
+   "kind": "python",
+   "status": "fail",
+   "src": "import duckdb\n\nduckdb.read_csv(\"example.csv\")                # read a CSV file into a Relation\nduckdb.read_parquet(\"example.parquet\")        # read a Parquet file into a Relation\nduckdb.read_json(\"example.json\")              # read a JSON file into a Relation\n\nduckdb.sql(\"SELECT * FROM 'example.csv'\")     # directly query a CSV file\nduckdb.sql(\"SELECT * FROM 'example.parquet'\") # directly query a Parquet file\nduckdb.sql(\"SELECT * FROM 'example.json'\")    # directly query a JSON file\n",
+   "want": "",
+   "output": "",
+   "note": "IOException",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-duckdb-e95yv4r6/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 3, in <module>\n  File \"/tmp/qst-duckdb-e95yv4r6/venv/lib/python3.12/site-packages/duckdb/_relation.py\", line 4503, in module_read_csv\n    return read_csv(_connection(con), source, **kwargs)  # type: ignore[arg-type]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/qst-duckdb-e95yv4r6/venv/lib/python3.12/site-packages/duckdb/_relation.py\", line 4139, in read_csv\n    return _reader(con, \"read_csv\", \"SUBQUERY_RELATION\", files, options)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/qst-duckdb-e95yv4r6/venv/lib/python3.12/site-packages/duckdb/_relation.py\", line 3823, in _reader\n    rel = DuckDBPyRelation._make(con, step, alias=_unnamed(), handles=files[1])\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/qst-duckdb-e95yv4r6/venv/lib/python3.12/site-packages/duckdb/_relation.py\", line 1637, in _make\n    rel._schema = schema if schema is not None else _ask(rel)\n                                                    ^^^^^^^^^\n  File \"/tmp/qst-duckdb-e95yv4r6/venv/lib/python3.12/site-packages/duckdb/_relation.py\", line 1516, in _ask\n    signature = _bind_with_stand_ins(\n                ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/qst-duckdb-e95yv4r6/venv/lib/python3.12/site-packages/duckdb/_relation.py\", line 1465, in _bind_with_stand_ins\n    return _seam.bind(node._con, statement, capture=capture, values=values)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/qst-duckdb-e95yv4r6/venv/lib/python3.12/site-packages/duckdb/_seam.py\", line 83, in bind\n    names, types, parameters, return_type, deferred, captured, writes = con._bind(\n                                                                        ^^^^^^^^^^\n_duckdb.IOException: IO Error: No files found that match the pattern \"example.csv\"\n",
+   "signature": "g0#2|IOException|IO Error: No files found that match the pattern \"example.csv\""
+  },
+  {
+   "id": "g0#3",
+   "kind": "python",
+   "status": "fail",
+   "src": "import duckdb\nimport pandas as pd\n\npandas_df = pd.DataFrame({\"a\": [42]})\nduckdb.sql(\"SELECT * FROM pandas_df\")\n",
+   "want": "",
+   "output": "",
+   "note": "ModuleNotFoundError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-duckdb-e95yv4r6/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 2, in <module>\nModuleNotFoundError: No module named 'pandas'\n",
+   "signature": "g0#3|ModuleNotFoundError|No module named 'pandas'"
+  },
+  {
+   "id": "g0#4",
+   "kind": "python",
+   "status": "fail",
+   "src": "import duckdb\nimport polars as pl\n\npolars_df = pl.DataFrame({\"a\": [42]})\nduckdb.sql(\"SELECT * FROM polars_df\")\n",
+   "want": "",
+   "output": "",
+   "note": "ModuleNotFoundError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-duckdb-e95yv4r6/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 2, in <module>\nModuleNotFoundError: No module named 'polars'\n",
+   "signature": "g0#4|ModuleNotFoundError|No module named 'polars'"
+  },
+  {
+   "id": "g0#5",
+   "kind": "python",
+   "status": "fail",
+   "src": "import duckdb\nimport pyarrow as pa\n\narrow_table = pa.Table.from_pydict({\"a\": [42]})\nduckdb.sql(\"SELECT * FROM arrow_table\")\n",
+   "want": "",
+   "output": "",
+   "note": "ModuleNotFoundError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-duckdb-e95yv4r6/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 2, in <module>\nModuleNotFoundError: No module named 'pyarrow'\n",
+   "signature": "g0#5|ModuleNotFoundError|No module named 'pyarrow'"
+  },
+  {
+   "id": "g0#6",
+   "kind": "python",
+   "status": "fail",
+   "src": "import duckdb\n\nduckdb.sql(\"SELECT 42\").fetchall()        # Python objects\nduckdb.sql(\"SELECT 42\").df()              # Pandas DataFrame\nduckdb.sql(\"SELECT 42\").pl()              # Polars DataFrame\nduckdb.sql(\"SELECT 42\").to_arrow_table()  # Arrow Table\nduckdb.sql(\"SELECT 42\").to_arrow_reader() # Arrow RecordBatchReader\nduckdb.sql(\"SELECT 42\").fetchnumpy()      # NumPy Arrays\n",
+   "want": "",
+   "output": "",
+   "note": "ModuleNotFoundError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-duckdb-e95yv4r6/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 4, in <module>\n  File \"/tmp/qst-duckdb-e95yv4r6/venv/lib/python3.12/site-packages/duckdb/_relation.py\", line 3011, in guarded\n    return function(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/qst-duckdb-e95yv4r6/venv/lib/python3.12/site-packages/duckdb/_relation.py\", line 2507, in df\n    return self._submit().df(date_as_object=date_as_object)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'numpy'\n",
+   "signature": "g0#6|ModuleNotFoundError|No module named 'numpy'"
+  },
+  {
+   "id": "g0#7",
+   "kind": "python",
+   "status": "pass",
+   "src": "import duckdb\n\nduckdb.sql(\"SELECT 42\").write_parquet(\"out.parquet\")  # Write to a Parquet file\nduckdb.sql(\"SELECT 42\").write_csv(\"out.csv\")          # Write to a CSV file\nduckdb.execute(\"COPY (SELECT 42) TO 'out.parquet'\")   # Copy to a Parquet file\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#8",
+   "kind": "python",
+   "status": "pass",
+   "src": "import duckdb\n\ncon = duckdb.connect()\ncon.sql(\"SELECT 42 AS x\").show()\n",
+   "want": "",
+   "output": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502   x   \u2502\n\u2502 int32 \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502    42 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#9",
+   "kind": "python",
+   "status": "pass",
+   "src": "import duckdb\n\n# create a connection to a file called 'file.db'\ncon = duckdb.connect(\"file.db\")\n# create a table and load data into it\ncon.execute(\"CREATE TABLE test (i INTEGER)\")\ncon.execute(\"INSERT INTO test VALUES (42)\")\n# query the table\ncon.table(\"test\").show()\n# explicitly close the connection\ncon.close()\n# Note: connections also closed implicitly when they go out of scope\n",
+   "want": "",
+   "output": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502   i   \u2502\n\u2502 int32 \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502    42 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#10",
+   "kind": "python",
+   "status": "pass",
+   "src": "import duckdb\n\nwith duckdb.connect(\"file.db\") as con:\n    con.execute(\"INSERT INTO test VALUES (43)\")\n    con.table(\"test\").show()\n    # the context manager closes the connection automatically\n",
+   "want": "",
+   "output": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502   i   \u2502\n\u2502 int32 \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502    42 \u2502\n\u2502    43 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#11",
+   "kind": "python",
+   "status": "pass",
+   "src": "import duckdb\n\ncon = duckdb.connect(config={\"threads\": 1})\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#12",
+   "kind": "python",
+   "status": "pass",
+   "src": "con = duckdb.connect(config={\"threads\": 4, \"async_threads\": 4})\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#13",
+   "kind": "python",
+   "status": "pass",
+   "src": "con = duckdb.connect(\"compatible.db\", config={\"storage_compatibility_version\": \"v1.5.0\"})\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#14",
+   "kind": "python",
+   "status": "pass",
+   "src": "import threading\n\nimport duckdb\n\ncon = duckdb.connect()\ncon.execute(\"CREATE TABLE numbers AS SELECT range AS n FROM range(1000)\")\n\n\ndef count_even(cursor, results):\n    results.append(cursor.sql(\"SELECT count(*) FROM numbers WHERE n % 2 = 0\").fetchall())\n\n\nresults = []\nthreads = [threading.Thread(target=count_even, args=(con.cursor(), results)) for _ in range(4)]\nfor thread in threads:\n    thread.start()\nfor thread in threads:\n    thread.join()\nprint(results)\n",
+   "want": "",
+   "output": "[[(500,)], [(500,)], [(500,)], [(500,)]]\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#15",
+   "kind": "python",
+   "status": "pass",
+   "src": "[[(500,)], [(500,)], [(500,)], [(500,)]]\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#16",
+   "kind": "python",
+   "status": "pass",
+   "src": "import duckdb\n\ncon = duckdb.connect()\ncon.install_extension(\"h3\", repository=\"community\")\ncon.load_extension(\"h3\")\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#17",
+   "kind": "python",
+   "status": "pass",
+   "src": "con = duckdb.connect(config={\"allow_unsigned_extensions\": \"true\"})\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  }
+ ],
+ "skipped": [
+  {
+   "page": "g0",
+   "block": 4,
+   "reason": "directory-tree illustration, not a command"
+  },
+  {
+   "page": "g0",
+   "block": 6,
+   "reason": "directory-tree illustration, not a command"
+  },
+  {
+   "page": "g0",
+   "block": 8,
+   "reason": "directory-tree illustration, not a command"
+  }
+ ],
+ "install": {
+  "source": "install_page",
+  "cmd": "pip install --upgrade duckdb"
+ },
+ "status": "ok",
+ "notes": [],
+ "block_counts": {
+  "g0": 21
+ },
+ "pip_freeze": [
+  "duckdb==2.0.1"
+ ],
+ "ended_at": "2026-12-31T06:03:42.583344+00:00"
+}

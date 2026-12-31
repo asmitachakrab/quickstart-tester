@@ -1,0 +1,97 @@
+{
+ "guide": "black",
+ "attempt": 2,
+ "started_at": "2026-12-31T06:04:08.086082+00:00",
+ "python": "3.12.16",
+ "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+ "spec": {
+  "id": "black",
+  "package": "black",
+  "category": "dev_text",
+  "split": "held-out",
+  "pages": [
+   {
+    "url": "https://black.readthedocs.io/en/stable/getting_started.html",
+    "format": "html"
+   }
+  ],
+  "install_pages": [],
+  "hints": {},
+  "notes": "Install on the same page; also lists pipx, jupyter extra, standalone binaries; Python 3.11+. Docs say 26.12.0. | survey: Getting Started page, first page of the User Guide nav"
+ },
+ "pages": [
+  {
+   "url": "https://black.readthedocs.io/en/stable/getting_started.html",
+   "sha256": "4677e5a02017c43ed0dd0c95b204867fab8424bdcabf56472a710046ed2d83df",
+   "bytes": 24730,
+   "file": "guide0.html"
+  }
+ ],
+ "steps": [
+  {
+   "id": "install",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pip install black",
+   "want": "",
+   "exit_code": 0,
+   "output": "Collecting black\n  Downloading black-26.12.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (124 kB)\nCollecting click>=8.0.0 (from black)\n  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)\nCollecting mypy-extensions>=0.4.3 (from black)\n  Downloading mypy_extensions-1.2.0-py3-none-any.whl.metadata (1.1 kB)\nCollecting packaging>=22.0 (from black)\n  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)\nCollecting pathspec>=1.0.0 (from black)\n  Downloading pathspec-1.1.1-py3-none-any.whl.metadata (14 kB)\nCollecting platformdirs>=2 (from black)\n  Downloading platformdirs-4.16.0-py3-none-any.whl.metadata (5.7 kB)\nCollecting pytokens~=0.4.0 (from black)\n  Downloading pytokens-0.4.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)\nDownloading black-26.12.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (2.1 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 2.1/2.1 MB 26.4 MB/s eta 0:00:00\nDownloading click-8.5.1-py3-none-any.whl (126 kB)\nDownloading mypy_extensions-1.2.0-py3-none-any.whl (5.1 kB)\nDownloading packaging-26.4-py3-none-any.whl (140 kB)\nDownloading pathspec-1.1.1-py3-none-any.whl (57 kB)\nDownloading platformdirs-4.16.0-py3-none-any.whl (95 kB)\nDownloading pytokens-0.4.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (269 kB)\nInstalling collected packages: pytokens, platformdirs, pathspec, packaging, mypy-extensions, click, black\nSuccessfully installed black-26.12.0 click-8.5.1 mypy-extensions-1.2.0 packaging-26.4 pathspec-1.1.1 platformdirs-4.16.0 pytokens-0.4.1\n",
+   "duration": 1.345271348953247,
+   "signature": null
+  },
+  {
+   "id": "g0#0",
+   "kind": "python",
+   "status": "fail",
+   "src": "black --code \"x =   {  'a':1,'b':2 }\"\n",
+   "want": "",
+   "output": "",
+   "note": "SyntaxError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-black-gtbqrlj4/_driver.py\", line 10, in <module>\n    code = compile(req[\"src\"], \"<guide>\", req[\"mode\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<guide>\", line 1\n    black --code \"x =   {  'a':1,'b':2 }\"\n                 ^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: invalid syntax\n",
+   "signature": "g0#0|SyntaxError|invalid syntax (<guide>, line N)"
+  },
+  {
+   "id": "g0#1",
+   "kind": "python",
+   "status": "fail",
+   "src": "black {source_file_or_directory}...\n",
+   "want": "",
+   "output": "",
+   "note": "SyntaxError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-black-gtbqrlj4/_driver.py\", line 10, in <module>\n    code = compile(req[\"src\"], \"<guide>\", req[\"mode\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<guide>\", line 1\n    black {source_file_or_directory}...\n          ^\nSyntaxError: invalid syntax\n",
+   "signature": "g0#1|SyntaxError|invalid syntax (<guide>, line N)"
+  },
+  {
+   "id": "g0#2",
+   "kind": "shell",
+   "status": "fail",
+   "src": "python -m black {source_file_or_directory}...",
+   "want": "",
+   "exit_code": 2,
+   "output": "Usage: python -m black [OPTIONS] SRC ...\nTry 'python -m black --help' for help.\n\nError: Invalid value for 'SRC ...': Path '{source_file_or_directory}...' does not exist.\n",
+   "note": "exit 2",
+   "duration": 0.14199304580688477,
+   "signature": "g0#2|fail|Error: Invalid value for 'SRC ...': Path '{source_file_or_directory}...' does not exist."
+  }
+ ],
+ "skipped": [],
+ "install": {
+  "source": "DEVIATION_no_install_command_found",
+  "cmd": "pip install black"
+ },
+ "status": "ok",
+ "notes": [],
+ "block_counts": {
+  "g0": 3
+ },
+ "pip_freeze": [
+  "black==26.12.0",
+  "click==8.5.1",
+  "mypy_extensions==1.2.0",
+  "packaging==26.4",
+  "pathspec==1.1.1",
+  "platformdirs==4.16.0",
+  "pytokens==0.4.1"
+ ],
+ "ended_at": "2026-12-31T06:04:12.675066+00:00"
+}

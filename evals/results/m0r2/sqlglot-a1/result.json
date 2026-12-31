@@ -1,0 +1,428 @@
+{
+ "guide": "sqlglot",
+ "attempt": 1,
+ "started_at": "2026-12-31T06:03:38.777863+00:00",
+ "python": "3.12.16",
+ "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+ "spec": {
+  "id": "sqlglot",
+  "package": "sqlglot",
+  "category": "data",
+  "split": "held-out",
+  "pages": [
+   {
+    "url": "https://raw.githubusercontent.com/tobymao/sqlglot/main/README.md",
+    "format": "md"
+   }
+  ],
+  "install_pages": [],
+  "hints": {},
+  "notes": "No separate quickstart page found; raw URL inferred, not verified by the agent. sqlglot.com is pdoc API docs, not opened. | survey: README Install plus runnable examples; no external dependency"
+ },
+ "pages": [
+  {
+   "url": "https://raw.githubusercontent.com/tobymao/sqlglot/main/README.md",
+   "sha256": "269c60310040e9a133a7183ccc3ecb01a1854c373a7a30459efd359d9e3c480b",
+   "bytes": 25224,
+   "file": "guide0.md"
+  }
+ ],
+ "steps": [
+  {
+   "id": "g0#0",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pip3 install sqlglot",
+   "want": "",
+   "exit_code": 0,
+   "output": "Collecting sqlglot\n  Downloading sqlglot-30.41.0-py3-none-any.whl.metadata (26 kB)\nDownloading sqlglot-30.41.0-py3-none-any.whl (900 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 900.6/900.6 kB 19.8 MB/s eta 0:00:00\nInstalling collected packages: sqlglot\nSuccessfully installed sqlglot-30.41.0\n",
+   "note": null,
+   "duration": 1.3018274307250977,
+   "signature": null
+  },
+  {
+   "id": "g0#1",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pip3 install \"sqlglot[c]\"",
+   "want": "",
+   "exit_code": 0,
+   "output": "Requirement already satisfied: sqlglot[c] in /tmp/qst-sqlglot-apxc6ou1/venv/lib/python3.12/site-packages (30.41.0)\nCollecting sqlglotc==30.41.0 (from sqlglot[c])\n  Downloading sqlglotc-30.41.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (515 bytes)\nDownloading sqlglotc-30.41.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (19.5 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 19.5/19.5 MB 87.4 MB/s eta 0:00:00\nInstalling collected packages: sqlglotc\nSuccessfully installed sqlglotc-30.41.0\n",
+   "note": null,
+   "duration": 1.059966802597046,
+   "signature": null
+  },
+  {
+   "id": "g0#2",
+   "kind": "shell",
+   "status": "fail",
+   "src": "make install",
+   "want": "",
+   "exit_code": 2,
+   "output": "make: *** No rule to make target 'install'.  Stop.\n",
+   "note": "exit 2",
+   "duration": 0.003987789154052734,
+   "signature": "g0#2|fail|make: *** No rule to make target 'install'.  Stop."
+  },
+  {
+   "id": "g0#3",
+   "kind": "shell",
+   "status": "fail",
+   "src": "make install-dev",
+   "want": "",
+   "exit_code": 2,
+   "output": "make: *** No rule to make target 'install-dev'.  Stop.\n",
+   "note": "exit 2",
+   "duration": 0.0025801658630371094,
+   "signature": "g0#3|fail|make: *** No rule to make target 'install-dev'.  Stop."
+  },
+  {
+   "id": "g0#4",
+   "kind": "python",
+   "status": "pass",
+   "src": "import sqlglot\nsqlglot.transpile(\"SELECT EPOCH_MS(1618088028295)\", read=\"duckdb\", write=\"hive\")[0]\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#5",
+   "kind": "python",
+   "status": "pass",
+   "src": "import sqlglot\nsqlglot.transpile(\"SELECT STRFTIME(x, '%y-%-m-%S')\", read=\"duckdb\", write=\"hive\")[0]\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#6",
+   "kind": "python",
+   "status": "pass",
+   "src": "import sqlglot\n\n# Spark SQL requires backticks (`) for delimited identifiers and uses `FLOAT` over `REAL`\nsql = \"\"\"WITH baz AS (SELECT a, c FROM foo WHERE a = 1) SELECT f.a, b.b, baz.c, CAST(\"b\".\"a\" AS REAL) d FROM foo f JOIN bar b ON f.a = b.a LEFT JOIN baz ON f.a = baz.a\"\"\"\n\n# Translates the query into Spark SQL, formats it, and delimits all of its identifiers\nprint(sqlglot.transpile(sql, write=\"spark\", identify=True, pretty=True)[0])\n",
+   "want": "",
+   "output": "WITH `baz` AS (\n  SELECT\n    `a`,\n    `c`\n  FROM `foo`\n  WHERE\n    `a` = 1\n)\nSELECT\n  `f`.`a`,\n  `b`.`b`,\n  `baz`.`c`,\n  CAST(`b`.`a` AS FLOAT) AS `d`\nFROM `foo` AS `f`\nJOIN `bar` AS `b`\n  ON `f`.`a` = `b`.`a`\nLEFT JOIN `baz`\n  ON `f`.`a` = `baz`.`a`\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#7",
+   "kind": "python",
+   "status": "pass",
+   "src": "sql = \"\"\"\n/* multi\n   line\n   comment\n*/\nSELECT\n  tbl.cola /* comment 1 */ + tbl.colb /* comment 2 */,\n  CAST(x AS SIGNED), # comment 3\n  y               -- comment 4\nFROM\n  bar /* comment 5 */,\n  tbl #          comment 6\n\"\"\"\n\n# Note: MySQL-specific comments (`#`) are converted into standard syntax\nprint(sqlglot.transpile(sql, read='mysql', pretty=True)[0])\n",
+   "want": "",
+   "output": "/* multi\n   line\n   comment\n*/\nSELECT\n  tbl.cola /* comment 1 */ + tbl.colb /* comment 2 */,\n  CAST(x AS SIGNED), /* comment 3 */\n  y /* comment 4 */\nFROM bar /* comment 5 */, tbl /*          comment 6 */\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#8",
+   "kind": "python",
+   "status": "pass",
+   "src": "from sqlglot import parse_one, exp\n\n# print all column references (a and b)\nfor column in parse_one(\"SELECT a, b + 1 AS c FROM d\").find_all(exp.Column):\n    print(column.alias_or_name)\n\n# find all projections in select statements (a and c)\nfor select in parse_one(\"SELECT a, b + 1 AS c FROM d\").find_all(exp.Select):\n    for projection in select.expressions:\n        print(projection.alias_or_name)\n\n# find all tables (x, y, z)\nfor table in parse_one(\"SELECT * FROM x JOIN y JOIN z\").find_all(exp.Table):\n    print(table.name)\n",
+   "want": "",
+   "output": "a\nb\na\nc\nx\ny\nz\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#9",
+   "kind": "python",
+   "status": "fail",
+   "src": "import sqlglot\nsqlglot.transpile(\"SELECT foo FROM (SELECT baz FROM t\")\n",
+   "want": "",
+   "output": "",
+   "note": "ParseError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-sqlglot-apxc6ou1/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 2, in <module>\n  File \"/tmp/qst-sqlglot-apxc6ou1/venv/lib/python3.12/site-packages/sqlglot/__init__.py\", line 209, in transpile\n    for expression in parse(sql, read, **parse_opts)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/qst-sqlglot-apxc6ou1/venv/lib/python3.12/site-packages/sqlglot/__init__.py\", line 113, in parse\n    return Dialect.get_or_raise(read or dialect).parse(sql, **opts)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/qst-sqlglot-apxc6ou1/venv/lib/python3.12/site-packages/sqlglot/dialects/dialect.py\", line 1405, in parse\n    return self.parser(**opts).parse(self.tokenize(sql), sql)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/project/sqlglot/parser.py\", line 2333, in parse\n  File \"/project/sqlglot/parser.py\", line 2479, in _parse\n  File \"/project/sqlglot/parser.py\", line 2423, in _parse_batch_statements\n  File \"/project/sqlglot/parser.py\", line 2693, in _parse_statement\n  File \"/project/sqlglot/parser.py\", line 4362, in _parse_select\n  File \"/project/sqlglot/parser.py\", line 4500, in _parse_select_query\n  File \"/project/sqlglot/parser.py\", line 4897, in _parse_from\n  File \"/project/sqlglot/parser.py\", line 5525, in _parse_table\n  File \"/project/sqlglot/parser.py\", line 4362, in _parse_select\n  File \"/project/sqlglot/parser.py\", line 4528, in _parse_select_query\n  File \"/project/sqlglot/parser.py\", line 10723, in _match_r_paren\n  File \"/project/sqlglot/parser.py\", line 2290, in raise_error\nsqlglot.errors.ParseError: Expecting ). Line 1, Col: 34.\n  SELECT foo FROM (SELECT baz FROM \u001b[4mt\u001b[0m\n",
+   "signature": "g0#9|ParseError|Expecting ). Line N, Col: N."
+  },
+  {
+   "id": "g0#10",
+   "kind": "python",
+   "status": "fail",
+   "src": "sqlglot.errors.ParseError: Expecting ). Line 1, Col: 34.\n  SELECT foo FROM (SELECT baz FROM t\n                                   ~\n",
+   "want": "",
+   "output": "",
+   "note": "SyntaxError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-sqlglot-apxc6ou1/_driver.py\", line 10, in <module>\n    code = compile(req[\"src\"], \"<guide>\", req[\"mode\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<guide>\", line 1\n    sqlglot.errors.ParseError: Expecting ). Line 1, Col: 34.\n                                         ^\nSyntaxError: unmatched ')'\n",
+   "signature": "g0#10|SyntaxError|unmatched ')' (<guide>, line N)"
+  },
+  {
+   "id": "g0#11",
+   "kind": "python",
+   "status": "pass",
+   "src": "import sqlglot.errors\ntry:\n    sqlglot.transpile(\"SELECT foo FROM (SELECT baz FROM t\")\nexcept sqlglot.errors.ParseError as e:\n    print(e.errors)\n",
+   "want": "",
+   "output": "[{'description': 'Expecting )', 'line': 1, 'col': 34, 'start_context': 'SELECT foo FROM (SELECT baz FROM ', 'highlight': 't', 'end_context': '', 'into_expression': None}]\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#12",
+   "kind": "python",
+   "status": "pass",
+   "src": "[{\n  'description': 'Expecting )',\n  'line': 1,\n  'col': 34,\n  'start_context': 'SELECT foo FROM (SELECT baz FROM ',\n  'highlight': 't',\n  'end_context': '',\n  'into_expression': None\n}]\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#13",
+   "kind": "python",
+   "status": "pass",
+   "src": "import sqlglot\nsqlglot.transpile(\"SELECT APPROX_DISTINCT(a, 0.1) FROM foo\", read=\"presto\", write=\"hive\")\n",
+   "want": "",
+   "output": "Argument 'accuracy' is not supported for expression 'ApproxDistinct' when targeting Hive.\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#14",
+   "kind": "python",
+   "status": "fail",
+   "src": "import sqlglot\nsqlglot.transpile(\"SELECT APPROX_DISTINCT(a, 0.1) FROM foo\", read=\"presto\", write=\"hive\", unsupported_level=sqlglot.ErrorLevel.RAISE)\n",
+   "want": "",
+   "output": "",
+   "note": "UnsupportedError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-sqlglot-apxc6ou1/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 2, in <module>\n  File \"/tmp/qst-sqlglot-apxc6ou1/venv/lib/python3.12/site-packages/sqlglot/__init__.py\", line 208, in transpile\n    write.generate(expression, copy=False, **opts) if expression else \"\"\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/qst-sqlglot-apxc6ou1/venv/lib/python3.12/site-packages/sqlglot/dialects/dialect.py\", line 1415, in generate\n    return self.generator(**opts).generate(expression, copy=copy)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/project/sqlglot/generator.py\", line 1063, in generate\nsqlglot.errors.UnsupportedError: Argument 'accuracy' is not supported for expression 'ApproxDistinct' when targeting Hive.\n",
+   "signature": "g0#14|UnsupportedError|Argument 'accuracy' is not supported for expression 'ApproxDistinct' when targeting Hive."
+  },
+  {
+   "id": "g0#15",
+   "kind": "python",
+   "status": "fail",
+   "src": "sqlglot.errors.UnsupportedError: Argument 'accuracy' is not supported for expression 'ApproxDistinct' when targeting Hive.\n",
+   "want": "",
+   "output": "",
+   "note": "SyntaxError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-sqlglot-apxc6ou1/_driver.py\", line 10, in <module>\n    code = compile(req[\"src\"], \"<guide>\", req[\"mode\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<guide>\", line 1\n    sqlglot.errors.UnsupportedError: Argument 'accuracy' is not supported for expression 'ApproxDistinct' when targeting Hive.\n                                              ^^^^^^^^^^\nSyntaxError: invalid syntax\n",
+   "signature": "g0#15|SyntaxError|invalid syntax (<guide>, line N)"
+  },
+  {
+   "id": "g0#16",
+   "kind": "python",
+   "status": "pass",
+   "src": "sqlglot.transpile(\n    \"SELECT MD5(b) AS digest FROM t\",\n    read=\"spark\",\n    write=\"trino\",\n    schema={\"t\": {\"b\": \"BINARY\"}},\n)\n# ['SELECT LOWER(TO_HEX(MD5(b))) AS digest FROM t']\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#17",
+   "kind": "python",
+   "status": "pass",
+   "src": "from sqlglot import select, condition\n\nwhere = condition(\"x=1\").and_(\"y=1\")\nselect(\"*\").from_(\"y\").where(where).sql()\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#18",
+   "kind": "python",
+   "status": "pass",
+   "src": "from sqlglot import parse_one\nparse_one(\"SELECT x FROM y\").from_(\"z\").sql()\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#19",
+   "kind": "python",
+   "status": "pass",
+   "src": "from sqlglot import exp, parse_one\n\nexpression_tree = parse_one(\"SELECT a FROM x\")\n\ndef transformer(node):\n    if isinstance(node, exp.Column) and node.name == \"a\":\n        return parse_one(\"FUN(a)\")\n    return node\n\ntransformed_tree = expression_tree.transform(transformer)\ntransformed_tree.sql()\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#20",
+   "kind": "python",
+   "status": "pass",
+   "src": "import sqlglot\nfrom sqlglot.optimizer import optimize\n\nprint(\n    optimize(\n        sqlglot.parse_one(\"\"\"\n            SELECT A OR (B OR (C AND D))\n            FROM x\n            WHERE Z = date '2021-01-01' + INTERVAL '1' month OR 1 = 0\n        \"\"\"),\n        schema={\"x\": {\"A\": \"INT\", \"B\": \"INT\", \"C\": \"INT\", \"D\": \"INT\", \"Z\": \"STRING\"}}\n    ).sql(pretty=True)\n)\n",
+   "want": "",
+   "output": "SELECT\n  (\n    \"x\".\"a\" <> 0 OR \"x\".\"b\" <> 0 OR \"x\".\"c\" <> 0\n  )\n  AND (\n    \"x\".\"a\" <> 0 OR \"x\".\"b\" <> 0 OR \"x\".\"d\" <> 0\n  ) AS \"_col_0\"\nFROM \"x\" AS \"x\"\nWHERE\n  CAST(\"x\".\"z\" AS DATE) = CAST('2021-01-01' AS DATE) + INTERVAL '1' MONTH\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#21",
+   "kind": "python",
+   "status": "pass",
+   "src": "from sqlglot import parse_one\nprint(repr(parse_one(\"SELECT a + 1 AS z\")))\n",
+   "want": "",
+   "output": "Select(\n  expressions=[\n    Alias(\n      this=Add(\n        this=Column(\n          this=Identifier(this=a, quoted=False)),\n        expression=Literal(this=1, is_string=False)),\n      alias=Identifier(this=z, quoted=False))])\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#22",
+   "kind": "python",
+   "status": "fail",
+   "src": "Select(\n  expressions=[\n    Alias(\n      this=Add(\n        this=Column(\n          this=Identifier(this=a, quoted=False)),\n        expression=Literal(this=1, is_string=False)),\n      alias=Identifier(this=z, quoted=False))])\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-sqlglot-apxc6ou1/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'Select' is not defined. Did you mean: 'select'?\n",
+   "signature": "g0#22|NameError|name 'Select' is not defined"
+  },
+  {
+   "id": "g0#23",
+   "kind": "python",
+   "status": "pass",
+   "src": "from sqlglot import diff, parse_one\ndiff(parse_one(\"SELECT a + b, c, d\"), parse_one(\"SELECT c, a - b, d\"))\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#24",
+   "kind": "python",
+   "status": "fail",
+   "src": "[\n  Remove(expression=Add(\n    this=Column(\n      this=Identifier(this=a, quoted=False)),\n    expression=Column(\n      this=Identifier(this=b, quoted=False)))),\n  Insert(expression=Sub(\n    this=Column(\n      this=Identifier(this=a, quoted=False)),\n    expression=Column(\n      this=Identifier(this=b, quoted=False)))),\n  Keep(\n    source=Column(this=Identifier(this=a, quoted=False)),\n    target=Column(this=Identifier(this=a, quoted=False))),\n  ...\n]\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-sqlglot-apxc6ou1/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 2, in <module>\nNameError: name 'Remove' is not defined\n",
+   "signature": "g0#24|NameError|name 'Remove' is not defined"
+  },
+  {
+   "id": "g0#25",
+   "kind": "python",
+   "status": "pass",
+   "src": "from sqlglot import exp\nfrom sqlglot.dialects.dialect import Dialect\nfrom sqlglot.generator import Generator\nfrom sqlglot.tokens import Tokenizer, TokenType\n\n\nclass Custom(Dialect):\n    class Tokenizer(Tokenizer):\n        QUOTES = [\"'\", '\"']\n        IDENTIFIERS = [\"`\"]\n\n        KEYWORDS = {\n            **Tokenizer.KEYWORDS,\n            \"INT64\": TokenType.BIGINT,\n            \"FLOAT64\": TokenType.DOUBLE,\n        }\n\n    class Generator(Generator):\n        TRANSFORMS = {exp.Array: lambda self, e: f\"[{self.expressions(e)}]\"}\n\n        TYPE_MAPPING = {\n            exp.DataType.Type.TINYINT: \"INT64\",\n            exp.DataType.Type.SMALLINT: \"INT64\",\n            exp.DataType.Type.INT: \"INT64\",\n            exp.DataType.Type.BIGINT: \"INT64\",\n            exp.DataType.Type.DECIMAL: \"NUMERIC\",\n            exp.DataType.Type.FLOAT: \"FLOAT64\",\n            exp.DataType.Type.DOUBLE: \"FLOAT64\",\n            exp.DataType.Type.BOOLEAN: \"BOOL\",\n            exp.DataType.Type.TEXT: \"STRING\",\n        }\n\nprint(Dialect[\"custom\"])\n",
+   "want": "",
+   "output": "<class '__main__.Custom'>\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#26",
+   "kind": "python",
+   "status": "fail",
+   "src": "<class '__main__.Custom'>\n",
+   "want": "",
+   "output": "",
+   "note": "SyntaxError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-sqlglot-apxc6ou1/_driver.py\", line 10, in <module>\n    code = compile(req[\"src\"], \"<guide>\", req[\"mode\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<guide>\", line 1\n    <class '__main__.Custom'>\n    ^\nSyntaxError: invalid syntax\n",
+   "signature": "g0#26|SyntaxError|invalid syntax (<guide>, line N)"
+  },
+  {
+   "id": "g0#27",
+   "kind": "python",
+   "status": "pass",
+   "src": "from sqlglot.executor import execute\n\ntables = {\n    \"sushi\": [\n        {\"id\": 1, \"price\": 1.0},\n        {\"id\": 2, \"price\": 2.0},\n        {\"id\": 3, \"price\": 3.0},\n    ],\n    \"order_items\": [\n        {\"sushi_id\": 1, \"order_id\": 1},\n        {\"sushi_id\": 1, \"order_id\": 1},\n        {\"sushi_id\": 2, \"order_id\": 1},\n        {\"sushi_id\": 3, \"order_id\": 2},\n    ],\n    \"orders\": [\n        {\"id\": 1, \"user_id\": 1},\n        {\"id\": 2, \"user_id\": 2},\n    ],\n}\n\nexecute(\n    \"\"\"\n    SELECT\n      o.user_id,\n      SUM(s.price) AS price\n    FROM orders o\n    JOIN order_items i\n      ON o.id = i.order_id\n    JOIN sushi s\n      ON i.sushi_id = s.id\n    GROUP BY o.user_id\n    \"\"\",\n    tables=tables\n)\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#28",
+   "kind": "python",
+   "status": "fail",
+   "src": "user_id price\n      1   4.0\n      2   3.0\n",
+   "want": "",
+   "output": "",
+   "note": "SyntaxError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-sqlglot-apxc6ou1/_driver.py\", line 10, in <module>\n    code = compile(req[\"src\"], \"<guide>\", req[\"mode\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<guide>\", line 1\n    user_id price\n            ^^^^^\nSyntaxError: invalid syntax\n",
+   "signature": "g0#28|SyntaxError|invalid syntax (<guide>, line N)"
+  },
+  {
+   "id": "g0#29",
+   "kind": "shell",
+   "status": "fail",
+   "src": "make docs-serve",
+   "want": "",
+   "exit_code": 2,
+   "output": "make: *** No rule to make target 'docs-serve'.  Stop.\n",
+   "note": "exit 2",
+   "duration": 0.0036737918853759766,
+   "signature": "g0#29|fail|make: *** No rule to make target 'docs-serve'.  Stop."
+  },
+  {
+   "id": "g0#30",
+   "kind": "python",
+   "status": "fail",
+   "src": "make style   # Format, lint, and type-check\nmake unit    # Only unit tests (pure Python)\nmake test    # Unit and integration tests (pure Python)\nmake unitc   # Only unit tests (mypyc compiled)\nmake testc   # Unit and integration tests (mypyc compiled)\nmake check   # Full test suite, formatting, linting, and type checks\nmake clean   # Remove compiled C artifacts (.so files, build dirs)\n",
+   "want": "",
+   "output": "",
+   "note": "SyntaxError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-sqlglot-apxc6ou1/_driver.py\", line 10, in <module>\n    code = compile(req[\"src\"], \"<guide>\", req[\"mode\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<guide>\", line 1\n    make style   # Format, lint, and type-check\n         ^^^^^\nSyntaxError: invalid syntax\n",
+   "signature": "g0#30|SyntaxError|invalid syntax (<guide>, line N)"
+  },
+  {
+   "id": "g0#31",
+   "kind": "python",
+   "status": "fail",
+   "src": "make bench            # Run parsing, transpilation, and optimization benchmarks\nmake bench-parse      # Run parsing benchmark\nmake bench-transpile  # Run transpilation benchmark\nmake bench-optimize   # Run optimization benchmark\n",
+   "want": "",
+   "output": "",
+   "note": "SyntaxError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-sqlglot-apxc6ou1/_driver.py\", line 10, in <module>\n    code = compile(req[\"src\"], \"<guide>\", req[\"mode\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<guide>\", line 1\n    make bench            # Run parsing, transpilation, and optimization benchmarks\n         ^^^^^\nSyntaxError: invalid syntax\n",
+   "signature": "g0#31|SyntaxError|invalid syntax (<guide>, line N)"
+  },
+  {
+   "id": "g0#32",
+   "kind": "python",
+   "status": "fail",
+   "src": "from setuptools import setup\n\nsetup(\n    name=\"mydb-sqlglot-dialect\",\n    entry_points={\n        \"sqlglot.dialects\": [\n            \"mydb = my_package.dialect:MyDB\",\n        ],\n    },\n)\n",
+   "want": "",
+   "output": "",
+   "note": "ModuleNotFoundError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-sqlglot-apxc6ou1/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nModuleNotFoundError: No module named 'setuptools'\n",
+   "signature": "g0#32|ModuleNotFoundError|No module named 'setuptools'"
+  },
+  {
+   "id": "g0#33",
+   "kind": "python",
+   "status": "fail",
+   "src": "from sqlglot import transpile\ntranspile(\"SELECT * FROM t\", read=\"mydb\", write=\"postgres\")\n",
+   "want": "",
+   "output": "",
+   "note": "ValueError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-sqlglot-apxc6ou1/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 2, in <module>\n  File \"/tmp/qst-sqlglot-apxc6ou1/venv/lib/python3.12/site-packages/sqlglot/__init__.py\", line 209, in transpile\n    for expression in parse(sql, read, **parse_opts)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/qst-sqlglot-apxc6ou1/venv/lib/python3.12/site-packages/sqlglot/__init__.py\", line 113, in parse\n    return Dialect.get_or_raise(read or dialect).parse(sql, **opts)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/qst-sqlglot-apxc6ou1/venv/lib/python3.12/site-packages/sqlglot/dialects/dialect.py\", line 1197, in get_or_raise\n    suggest_closest_match_and_fail(\"dialect\", dialect_name, all_dialects)\n  File \"/project/sqlglot/helper.py\", line 65, in suggest_closest_match_and_fail\nValueError: Unknown dialect 'mydb'.\n",
+   "signature": "g0#33|ValueError|Unknown dialect 'mydb'."
+  }
+ ],
+ "skipped": [],
+ "install": {
+  "source": "guide",
+  "cmd": "pip3 install sqlglot",
+  "step": "g0#0",
+  "order_issue": false
+ },
+ "status": "ok",
+ "notes": [],
+ "block_counts": {
+  "g0": 33
+ },
+ "pip_freeze": [
+  "sqlglot==30.41.0",
+  "sqlglotc==30.41.0"
+ ],
+ "ended_at": "2026-12-31T06:03:44.096114+00:00"
+}

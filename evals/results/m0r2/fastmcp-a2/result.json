@@ -1,0 +1,222 @@
+{
+ "guide": "fastmcp",
+ "attempt": 2,
+ "started_at": "2026-12-31T06:03:49.673405+00:00",
+ "python": "3.12.16",
+ "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+ "spec": {
+  "id": "fastmcp",
+  "package": "fastmcp",
+  "category": "ai_llm",
+  "split": "dev",
+  "pages": [
+   {
+    "url": "https://gofastmcp.com/getting-started/quickstart",
+    "format": "html"
+   }
+  ],
+  "install_pages": [
+   "https://gofastmcp.com/getting-started/installation"
+  ],
+  "hints": {
+   "file_hints": [
+    {
+     "contains": "FastMCP(",
+     "write_to": "my_server.py"
+    }
+   ],
+   "long_running": [
+    "fastmcp run",
+    "python my_server",
+    "python server"
+   ]
+  },
+  "notes": "Running the server blocks; runner uses a timeout | survey: Quickstart: steps 1 to 6 need no key; the last step (managed deployment) needs a GitHub sign-in",
+  "stop_at_credentials": true,
+  "credential_markers": [
+   "fastmcp deploy"
+  ],
+  "first_credentials_step_survey": "Deploy: sign in to FastMCP Gateway with GitHub"
+ },
+ "pages": [
+  {
+   "url": "https://gofastmcp.com/getting-started/quickstart",
+   "sha256": "70826f1358fda9a5e629a9798284aa0c0b5524e4aa033c9d59561d0d4d4a97cd",
+   "bytes": 436626,
+   "file": "guide0.html"
+  },
+  {
+   "url": "https://gofastmcp.com/getting-started/installation",
+   "sha256": "de00c0da3714209ca05b76a43b8fd87ce26c9d5018ccfafd798f820a30ee0e14",
+   "bytes": 391241,
+   "file": "install0.html"
+  }
+ ],
+ "steps": [
+  {
+   "id": "install",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pip install fastmcp",
+   "want": "",
+   "exit_code": 0,
+   "output": "Collecting fastmcp\n  Downloading fastmcp-4.2.12-py3-none-any.whl.metadata (9.6 kB)\nCollecting fastmcp-slim==4.2.12 (from fastmcp-slim[client,server]==4.2.12->fastmcp)\n  Downloading fastmcp_slim-4.2.12-py3-none-any.whl.metadata (11 kB)\nCollecting mcp-types<3.0.0,>=2.0.0 (from fastmcp-slim==4.2.12->fastmcp-slim[client,server]==4.2.12->fastmcp)\n  Downloading mcp_types-2.4.1-py3-none-any.whl.metadata (2.0 kB)\nCollecting platformdirs>=4.0.0 (from fastmcp-slim==4.2.12->fastmcp-slim[client,server]==4.2.12->fastmcp)\n  Downloading platformdirs-4.16.0-py3-none-any.whl.metadata (5.7 kB)\nCollecting pydantic-settings>=2.0.0 (from fastmcp-slim==4.2.12->fastmcp-slim[client,server]==4.2.12->fastmcp)\n  Downloading pydantic_settings-2.16.4-py3-none-any.whl.metadata (4.0 kB)\nCollecting pydantic>=2.12.0 (from fastmcp-slim==4.2.12->fastmcp-slim[client,server]==4.2.12->fastmcp)\n  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)\nCollecting python-dotenv>=1.1.0 (from fastmcp-slim==4.2.12->fastmcp-slim[client,server]==4.2.12->fastmcp)\n  Downloading python_dotenv-1.2.5-py3-none-any.whl.metadata (33 kB)\nCollecting rich>=13.9.4 (from fastmcp-slim==4.2.12->fastmcp-slim[client,server]==4.2.12->fastmcp)\n  Downloading rich-15.0.0-py3-none-any.whl.metadata (18 kB)\nCollecting typing-extensions>=4.0.0 (from fastmcp-slim==4.2.12->fastmcp-slim[client,server]==4.2.12->fastmcp)\n  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)\nCollecting email-validator>=2.0.0 (from fastmcp-slim[client,server]==4.2.12->fastmcp)\n  Downloading email_validator-2.4.0-py3-none-any.whl.metadata (26 kB)\nCollecting exceptiongroup>=1.2.2 (from fastmcp-slim[client,server]==4.2.12->fastmcp)\n  Downloading exceptiongroup-1.3.2-py3-none-any.whl.metadata (7.1 kB)\nCollecting httpx2>=2.5.0 (from fastmcp-slim[client,server]==4.2.12->fastmcp)\n  Downloading httpx2-2.18.4-py3-none-any.whl.metadata (11 kB)\nCollecting mcp<3.0.0,>=2.3.0 (from fastmcp-slim[client,server]==4.2.12->fastmcp)\n  Downloading mcp-2.4.1-py3-none-any.whl.metadata (9.4 kB)\nCollecting opentelemetry-api>=1.45.2 (from fastmcp-slim[client,server]==4.2.12->fastmcp)\n  Downloading opentelemetry_api-1.46.2-py3-none-any.whl.metadata (1.5 kB)\nCollecting packaging>=24.0 (from fastmcp-slim[client,server]==4.2.12->fastmcp)\n  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)\nCollecting py-key-value-aio<0.6.0,>=0.4.6 (from py-key-value-aio[filetree,memory]<0.6.0,>=0.4.6; extra == \"client\"->fastmcp-slim[client,server]==4.2.12->fastmcp)\n  Downloading py_key_value_aio-0.5.0-py3-none-any.whl.metadata (16 kB)\nCollecting pyyaml<7.0,>=6.0 (from fastmcp-slim[client,server]==4.2.12->fastmcp)\n  Downloading pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)\nCollecting starlette>=1.0.1 (from fastmcp-slim[client,server]==4.2.12->fastmcp)\n  Downloading starlette-1.11.2-py3-none-any.whl.metadata (6.8 kB)\nCollecting truststore>=0.10.5 (from fastmcp-slim[client,server]==4.2.\n...[10521 chars cut]...\nspython-2.9.2-py3-none-any.whl (360 kB)\nDownloading docstring_parser-0.18.0-py3-none-any.whl (22 kB)\nDownloading h11-0.16.0-py3-none-any.whl (37 kB)\nDownloading idna-3.22-py3-none-any.whl (70 kB)\nDownloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)\nDownloading markdown_it_py-4.4.0-py3-none-any.whl (100 kB)\nDownloading pathable-0.6.0-py3-none-any.whl (18 kB)\nDownloading pygments-2.21.1-py3-none-any.whl (1.3 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 1.3/1.3 MB 122.3 MB/s eta 0:00:00\nDownloading pyjwt-2.15.1-py3-none-any.whl (33 kB)\nDownloading referencing-0.37.0-py3-none-any.whl (26 kB)\nDownloading rich_rst-2.2.0-py3-none-any.whl (279 kB)\nDownloading rpds_py-2026.12.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (370 kB)\nDownloading sse_starlette-5.0.1-py3-none-any.whl (26 kB)\nDownloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)\nDownloading caio-1.0.1-cp312-cp312-manylinux_2_34_x86_64.whl (382 kB)\nDownloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)\nDownloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)\nDownloading pycparser-3.12-py3-none-any.whl (62 kB)\nInstalling collected packages: pyperclip, websockets, uncalled-for, typing-extensions, truststore, rpds-py, pyyaml, python-multipart, python-dotenv, pyjwt, pygments, pycparser, platformdirs, pathable, packaging, mdurl, jsonref, idna, h11, griffelib, docstring-parser, dnspython, click, certifi, caio, cachetools, beartype, attrs, annotated-types, uvicorn, typing-inspection, referencing, pydantic-core, py-key-value-aio, opentelemetry-api, markdown-it-py, httpcore2, exceptiongroup, email-validator, cffi, anyio, aiofile, watchfiles, starlette, rich, pydantic, jsonschema-specifications, jsonschema-path, httpx2, cryptography, sse-starlette, rich-rst, pydantic-settings, openapi-pydantic, mcp-types, jsonschema, joserfc, mcp, fastmcp-slim, cyclopts, fastmcp\nSuccessfully installed aiofile-3.14.0 annotated-types-0.9.0 anyio-4.17.0 attrs-26.1.0 beartype-0.23.1 cachetools-8.0.5 caio-1.0.1 certifi-2026.11.20 cffi-2.1.1 click-8.5.1 cryptography-51.0.1 cyclopts-5.10.0 dnspython-2.9.2 docstring-parser-0.18.0 email-validator-2.4.0 exceptiongroup-1.3.2 fastmcp-4.2.12 fastmcp-slim-4.2.12 griffelib-2.5.0 h11-0.16.0 httpcore2-2.18.4 httpx2-2.18.4 idna-3.22 joserfc-1.8.0 jsonref-1.1.0 jsonschema-4.26.0 jsonschema-path-0.5.0 jsonschema-specifications-2025.9.1 markdown-it-py-4.4.0 mcp-2.4.1 mcp-types-2.4.1 mdurl-0.1.2 openapi-pydantic-0.6.0 opentelemetry-api-1.46.2 packaging-26.4 pathable-0.6.0 platformdirs-4.16.0 py-key-value-aio-0.5.0 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pydantic-settings-2.16.4 pygments-2.21.1 pyjwt-2.15.1 pyperclip-1.11.0 python-dotenv-1.2.5 python-multipart-0.0.37 pyyaml-6.0.5 referencing-0.37.0 rich-15.0.0 rich-rst-2.2.0 rpds-py-2026.12.2 sse-starlette-5.0.1 starlette-1.11.2 truststore-0.10.5 typing-extensions-4.16.0 typing-inspection-0.4.5 uncalled-for-0.8.0 uvicorn-0.58.0 watchfiles-1.3.0 websockets-17.4\n",
+   "duration": 8.054171562194824,
+   "signature": null
+  },
+  {
+   "id": "g0#0",
+   "kind": "file",
+   "status": "pass",
+   "src": "from fastmcp import FastMCP\n\nmcp = FastMCP(\"My MCP Server\")\n",
+   "want": "",
+   "note": "wrote my_server.py",
+   "via_hint": true
+  },
+  {
+   "id": "g0#1",
+   "kind": "file",
+   "status": "pass",
+   "src": "from fastmcp import FastMCP\n\nmcp = FastMCP(\"My MCP Server\")\n\n@mcp.tool\ndef greet(name: str) -> str:\n    return f\"Hello, {name}!\"\n",
+   "want": "",
+   "note": "wrote my_server.py",
+   "via_hint": true
+  },
+  {
+   "id": "g0#2",
+   "kind": "file",
+   "status": "pass",
+   "src": "from fastmcp import FastMCP\n\nmcp = FastMCP(\"My MCP Server\")\n\n@mcp.tool\ndef greet(name: str) -> str:\n    return f\"Hello, {name}!\"\n\nif __name__ == \"__main__\":\n    mcp.run()\n",
+   "want": "",
+   "note": "wrote my_server.py",
+   "via_hint": true
+  },
+  {
+   "id": "g0#3",
+   "kind": "file",
+   "status": "pass",
+   "src": "from fastmcp import FastMCP\n\nmcp = FastMCP(\"My MCP Server\")\n\n@mcp.tool\ndef greet(name: str) -> str:\n    return f\"Hello, {name}!\"\n\nif __name__ == \"__main__\":\n    mcp.run(transport=\"http\", port=8000)\n",
+   "want": "",
+   "note": "wrote my_server.py",
+   "via_hint": true
+  },
+  {
+   "id": "g0#4",
+   "kind": "shell",
+   "status": "pass",
+   "src": "fastmcp run my_server.py:mcp",
+   "want": "",
+   "exit_code": 0,
+   "output": "\n\n\u256d\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502                                                                              \u2502\n\u2502                                                                              \u2502\n\u2502                         \u2584\u2580\u2580 \u2584\u2580\u2588 \u2588\u2580\u2580 \u2580\u2588\u2580 \u2588\u2580\u2584\u2580\u2588 \u2588\u2580\u2580 \u2588\u2580\u2588                        \u2502\n\u2502                         \u2588\u2580  \u2588\u2580\u2588 \u2584\u2584\u2588  \u2588  \u2588 \u2580 \u2588 \u2588\u2584\u2584 \u2588\u2580\u2580                        \u2502\n\u2502                                                                              \u2502\n\u2502                                                                              \u2502\n\u2502                                                                              \u2502\n\u2502                                FastMCP 4.2.12                                \u2502\n\u2502                            https://gofastmcp.com                             \u2502\n\u2502                                                                              \u2502\n\u2502                  \ud83d\udda5  Server:      My MCP Server, 4.2.12                       \u2502\n\u2502                  \ud83d\ude80 Deploy free: https://horizon.prefect.io                  \u2502\n\u2502                                                                              \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n\n\n[12/31/26 06:04:02] INFO     Starting MCP server 'My MCP        transport.py:320\n                             Server' with transport 'stdio'                     \n",
+   "note": null,
+   "duration": 1.6829502582550049,
+   "signature": null
+  },
+  {
+   "id": "g0#5",
+   "kind": "shell",
+   "status": "started",
+   "src": "fastmcp run my_server.py:mcp --transport http --port 8000",
+   "want": "",
+   "exit_code": null,
+   "output": "\n\n\u256d\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502                                                                              \u2502\n\u2502                                                                              \u2502\n\u2502                         \u2584\u2580\u2580 \u2584\u2580\u2588 \u2588\u2580\u2580 \u2580\u2588\u2580 \u2588\u2580\u2584\u2580\u2588 \u2588\u2580\u2580 \u2588\u2580\u2588                        \u2502\n\u2502                         \u2588\u2580  \u2588\u2580\u2588 \u2584\u2584\u2588  \u2588  \u2588 \u2580 \u2588 \u2588\u2584\u2584 \u2588\u2580\u2580                        \u2502\n\u2502                                                                              \u2502\n\u2502                                                                              \u2502\n\u2502                                                                              \u2502\n\u2502                                FastMCP 4.2.12                                \u2502\n\u2502                            https://gofastmcp.com                             \u2502\n\u2502                                                                              \u2502\n\u2502                  \ud83d\udda5  Server:      My MCP Server, 4.2.12                       \u2502\n\u2502                  \ud83d\ude80 Deploy free: https://horizon.prefect.io                  \u2502\n\u2502                                                                              \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n\n\n[12/31/26 06:04:03] INFO     Starting MCP server 'My MCP        transport.py:445\n                             Server' with transport 'http' on                   \n                             http://127.0.0.1:8000/mcp                          \nINFO:     Started server process [2137]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\nINFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\nINFO:     Shutting down\nINFO:     Waiting for application shutdown.\nINFO:     Application shutdown complete.\nINFO:     Finished server process [2137]\n",
+   "note": null,
+   "duration": 8.187614679336548,
+   "signature": null
+  },
+  {
+   "id": "g0#6",
+   "kind": "python",
+   "status": "fail",
+   "src": "import asyncio\nfrom fastmcp import Client\n\nclient = Client(\"http://localhost:8000/mcp\")\n\nasync def call_tool(name: str):\n    async with client:\n        result = await client.call_tool(\"greet\", {\"name\": name})\n        print(result)\n\nasyncio.run(call_tool(\"Ford\"))\n",
+   "want": "",
+   "output": "",
+   "note": "RuntimeError",
+   "traceback": "e = await client.send(request, stream=True, follow_redirects=False)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/qst-fastmcp-61iuak3y/venv/lib/python3.12/site-packages/httpx2/_client.py\", line 1827, in send\n    response = await self._send_handling_auth(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/qst-fastmcp-61iuak3y/venv/lib/python3.12/site-packages/httpx2/_client.py\", line 1855, in _send_handling_auth\n    response = await self._send_handling_redirects(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/qst-fastmcp-61iuak3y/venv/lib/python3.12/site-packages/httpx2/_client.py\", line 1890, in _send_handling_redirects\n    response = await self._send_single_request(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/qst-fastmcp-61iuak3y/venv/lib/python3.12/site-packages/httpx2/_client.py\", line 1924, in _send_single_request\n    response = await transport.handle_async_request(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/qst-fastmcp-61iuak3y/venv/lib/python3.12/site-packages/httpx2/_transports/default.py\", line 392, in handle_async_request\n    with map_httpcore_exceptions():\n         ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/contextlib.py\", line 158, in __exit__\n    self.gen.throw(value)\n  File \"/tmp/qst-fastmcp-61iuak3y/venv/lib/python3.12/site-packages/httpx2/_transports/default.py\", line 112, in map_httpcore_exceptions\n    raise mapped_exc(message) from exc\nhttpx2.ConnectError: All connection attempts failed\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/tmp/qst-fastmcp-61iuak3y/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 11, in <module>\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py\", line 195, in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py\", line 691, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File \"<guide>\", line 7, in call_tool\n  File \"/tmp/qst-fastmcp-61iuak3y/venv/lib/python3.12/site-packages/fastmcp/client/client.py\", line 1090, in __aenter__\n    session_task = await self._enter_context()\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/qst-fastmcp-61iuak3y/venv/lib/python3.12/site-packages/fastmcp/client/client.py\", line 1083, in _enter_context\n    await self._connect()\n  File \"/tmp/qst-fastmcp-61iuak3y/venv/lib/python3.12/site-packages/fastmcp/client/client.py\", line 1241, in _connect\n    raise failure from exception\nRuntimeError: Client failed to connect: All connection attempts failed\n",
+   "signature": "g0#6|RuntimeError|Client failed to connect: All connection attempts failed"
+  },
+  {
+   "id": "g0#7",
+   "kind": "file",
+   "status": "pass",
+   "src": "from prefab_ui.app import PrefabApp\nfrom prefab_ui.components import Column, Heading, Text, Badge, Row\nfrom fastmcp import FastMCP\n\nmcp = FastMCP(\"My MCP Server\")\n\n\n@mcp.tool(app=True)\ndef greet(name: str) -> PrefabApp:\n    \"\"\"Greet someone with a visual card.\"\"\"\n    with Column(gap=4, css_class=\"p-6\") as view:\n        Heading(f\"Hello, {name}!\")\n        with Row(gap=2, align=\"center\"):\n            Text(\"Status\")\n            Badge(\"Greeted\", variant=\"success\")\n\n    return PrefabApp(view=view)\n",
+   "want": "",
+   "note": "wrote my_server.py",
+   "via_hint": true
+  }
+ ],
+ "skipped": [],
+ "install": {
+  "source": "install_page",
+  "cmd": "pip install fastmcp"
+ },
+ "status": "ok",
+ "notes": [],
+ "block_counts": {
+  "g0": 8
+ },
+ "pip_freeze": [
+  "aiofile==3.14.0",
+  "annotated-types==0.9.0",
+  "anyio==4.17.0",
+  "attrs==26.1.0",
+  "beartype==0.23.1",
+  "cachetools==8.0.5",
+  "caio==1.0.1",
+  "certifi==2026.11.20",
+  "cffi==2.1.1",
+  "click==8.5.1",
+  "cryptography==51.0.1",
+  "cyclopts==5.10.0",
+  "dnspython==2.9.2",
+  "docstring_parser==0.18.0",
+  "email-validator==2.4.0",
+  "exceptiongroup==1.3.2",
+  "fastmcp==4.2.12",
+  "fastmcp-slim==4.2.12",
+  "griffelib==2.5.0",
+  "h11==0.16.0",
+  "httpcore2==2.18.4",
+  "httpx2==2.18.4",
+  "idna==3.22",
+  "joserfc==1.8.0",
+  "jsonref==1.1.0",
+  "jsonschema==4.26.0",
+  "jsonschema-path==0.5.0",
+  "jsonschema-specifications==2025.9.1",
+  "markdown-it-py==4.4.0",
+  "mcp==2.4.1",
+  "mcp-types==2.4.1",
+  "mdurl==0.1.2",
+  "openapi-pydantic==0.6.0",
+  "opentelemetry-api==1.46.2",
+  "packaging==26.4",
+  "pathable==0.6.0",
+  "platformdirs==4.16.0",
+  "py-key-value-aio==0.5.0",
+  "pycparser==3.12",
+  "pydantic==2.14.4",
+  "pydantic-settings==2.16.4",
+  "pydantic_core==2.50.5",
+  "Pygments==2.21.1",
+  "PyJWT==2.15.1",
+  "pyperclip==1.11.0",
+  "python-dotenv==1.2.5",
+  "python-multipart==0.0.37",
+  "PyYAML==6.0.5",
+  "referencing==0.37.0",
+  "rich==15.0.0",
+  "rich-rst==2.2.0",
+  "rpds-py==2026.12.2",
+  "sse-starlette==5.0.1",
+  "starlette==1.11.2",
+  "truststore==0.10.5",
+  "typing-inspection==0.4.5",
+  "typing_extensions==4.16.0",
+  "uncalled-for==0.8.0",
+  "uvicorn==0.58.0",
+  "watchfiles==1.3.0",
+  "websockets==17.4"
+ ],
+ "ended_at": "2026-12-31T06:04:11.875294+00:00"
+}

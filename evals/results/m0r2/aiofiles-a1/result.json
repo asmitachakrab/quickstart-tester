@@ -1,0 +1,148 @@
+{
+ "guide": "aiofiles",
+ "attempt": 1,
+ "started_at": "2026-12-31T06:03:38.583210+00:00",
+ "python": "3.12.16",
+ "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+ "spec": {
+  "id": "aiofiles",
+  "package": "aiofiles",
+  "category": "web_async",
+  "split": "dev",
+  "pages": [
+   {
+    "url": "https://raw.githubusercontent.com/Tinche/aiofiles/main/README.md",
+    "format": "md"
+   }
+  ],
+  "install_pages": [],
+  "hints": {},
+  "notes": "Usage examples have no imports and no entry point, assume an existing file. Whole README used (Features, Installation, Usage, Tempfile, Pathlib, Writing tests). | survey: ASSISTANT RULING: README has Installation + Usage code examples (fragments). Agent said borderline. Ruled eligible for consistency with round 1 (python-dotenv, click fragments were accepted)"
+ },
+ "pages": [
+  {
+   "url": "https://raw.githubusercontent.com/Tinche/aiofiles/main/README.md",
+   "sha256": "90b1b9e1f69c2ca3eed0107d955169836356614603850cfe88b8df74f85efcc8",
+   "bytes": 6753,
+   "file": "guide0.md"
+  }
+ ],
+ "steps": [
+  {
+   "id": "install",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pip install aiofiles",
+   "want": "",
+   "exit_code": 0,
+   "output": "Collecting aiofiles\n  Downloading aiofiles-25.1.0-py3-none-any.whl.metadata (6.3 kB)\nDownloading aiofiles-25.1.0-py3-none-any.whl (14 kB)\nInstalling collected packages: aiofiles\nSuccessfully installed aiofiles-25.1.0\n",
+   "duration": 0.5626926422119141,
+   "signature": null
+  },
+  {
+   "id": "g0#0",
+   "kind": "python",
+   "status": "fail",
+   "src": "async with aiofiles.open('filename', mode='r') as f:\n    contents = await f.read()\nprint(contents)\n'My file contents'\n",
+   "want": "",
+   "output": "",
+   "note": "SyntaxError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-aiofiles-wqdk6_mn/_driver.py\", line 10, in <module>\n    code = compile(req[\"src\"], \"<guide>\", req[\"mode\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<guide>\", line 1\nSyntaxError: 'async with' outside async function\n",
+   "signature": "g0#0|SyntaxError|'async with' outside async function (<guide>, line N)"
+  },
+  {
+   "id": "g0#1",
+   "kind": "python",
+   "status": "fail",
+   "src": "async with aiofiles.open('filename') as f:\n    async for line in f:\n        ...\n",
+   "want": "",
+   "output": "",
+   "note": "SyntaxError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-aiofiles-wqdk6_mn/_driver.py\", line 10, in <module>\n    code = compile(req[\"src\"], \"<guide>\", req[\"mode\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<guide>\", line 1\nSyntaxError: 'async with' outside async function\n",
+   "signature": "g0#1|SyntaxError|'async with' outside async function (<guide>, line N)"
+  },
+  {
+   "id": "g0#2",
+   "kind": "python",
+   "status": "fail",
+   "src": "async with aiofiles.tempfile.TemporaryFile('wb') as f:\n    await f.write(b'Hello, World!')\n",
+   "want": "",
+   "output": "",
+   "note": "SyntaxError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-aiofiles-wqdk6_mn/_driver.py\", line 10, in <module>\n    code = compile(req[\"src\"], \"<guide>\", req[\"mode\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<guide>\", line 1\nSyntaxError: 'async with' outside async function\n",
+   "signature": "g0#2|SyntaxError|'async with' outside async function (<guide>, line N)"
+  },
+  {
+   "id": "g0#3",
+   "kind": "python",
+   "status": "fail",
+   "src": "from aiofiles.pathlib import Path\n\ndata = await Path('filename').read_text()\nasync for path in Path('directory').glob('*.txt'):\n    ...\n",
+   "want": "",
+   "output": "",
+   "note": "SyntaxError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-aiofiles-wqdk6_mn/_driver.py\", line 10, in <module>\n    code = compile(req[\"src\"], \"<guide>\", req[\"mode\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<guide>\", line 3\nSyntaxError: 'await' outside function\n",
+   "signature": "g0#3|SyntaxError|'await' outside function (<guide>, line N)"
+  },
+  {
+   "id": "g0#4",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pip install aiofiles",
+   "want": "",
+   "exit_code": 0,
+   "output": "Requirement already satisfied: aiofiles in /tmp/qst-aiofiles-wqdk6_mn/venv/lib/python3.12/site-packages (25.1.0)\n",
+   "note": null,
+   "duration": 0.38495492935180664,
+   "signature": null
+  },
+  {
+   "id": "g0#5",
+   "kind": "python",
+   "status": "fail",
+   "src": "async with aiofiles.tempfile.NamedTemporaryFile('wb+') as f:\n    await f.write(b'Line1\\n Line2')\n    await f.seek(0)\n    async for line in f:\n        print(line)\n\nasync with aiofiles.tempfile.TemporaryDirectory() as d:\n    filename = os.path.join(d, \"file.ext\")\n",
+   "want": "",
+   "output": "",
+   "note": "SyntaxError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-aiofiles-wqdk6_mn/_driver.py\", line 10, in <module>\n    code = compile(req[\"src\"], \"<guide>\", req[\"mode\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<guide>\", line 1\nSyntaxError: 'async with' outside async function\n",
+   "signature": "g0#5|SyntaxError|'async with' outside async function (<guide>, line N)"
+  },
+  {
+   "id": "g0#6",
+   "kind": "python",
+   "status": "fail",
+   "src": "from aiofiles.pathlib import Path\n\npath = Path('directory') / 'file.txt'\nif await path.exists():\n    contents = await path.read_text()\n\nasync with path.open('rb') as f:\n    header = await f.read(16)\n\nasync for python_file in Path('directory').rglob('*.py'):\n    print(python_file, (await python_file.stat()).st_size)\n",
+   "want": "",
+   "output": "",
+   "note": "SyntaxError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-aiofiles-wqdk6_mn/_driver.py\", line 10, in <module>\n    code = compile(req[\"src\"], \"<guide>\", req[\"mode\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<guide>\", line 4\nSyntaxError: 'await' outside function\n",
+   "signature": "g0#6|SyntaxError|'await' outside function (<guide>, line N)"
+  },
+  {
+   "id": "g0#7",
+   "kind": "python",
+   "status": "fail",
+   "src": "aiofiles.threadpool.wrap.register(mock.MagicMock)(\n    lambda *args, **kwargs: aiofiles.threadpool.AsyncBufferedIOBase(*args, **kwargs)\n)\n\nasync def test_stuff():\n    write_data = 'data'\n    read_file_chunks = [\n        b'file chunks 1',\n        b'file chunks 2',\n        b'file chunks 3',\n        b'',\n    ]\n    file_chunks_iter = iter(read_file_chunks)\n\n    mock_file_stream = mock.MagicMock(\n        read=lambda *args, **kwargs: next(file_chunks_iter)\n    )\n\n    with mock.patch('aiofiles.threadpool.sync_open', return_value=mock_file_stream) as mock_open:\n        async with aiofiles.open('filename', 'w') as f:\n            await f.write(write_data)\n            assert await f.read() == b'file chunks 1'\n\n        mock_file_stream.write.assert_called_once_with(write_data)\n",
+   "want": "",
+   "output": "",
+   "note": "NameError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-aiofiles-wqdk6_mn/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 1, in <module>\nNameError: name 'aiofiles' is not defined\n",
+   "signature": "g0#7|NameError|name 'aiofiles' is not defined"
+  }
+ ],
+ "skipped": [],
+ "install": {
+  "source": "guide",
+  "cmd": "pip install aiofiles",
+  "step": "g0#4",
+  "order_issue": true
+ },
+ "status": "ok",
+ "notes": [],
+ "block_counts": {
+  "g0": 8
+ },
+ "pip_freeze": [
+  "aiofiles==25.1.0"
+ ],
+ "ended_at": "2026-12-31T06:03:42.538436+00:00"
+}

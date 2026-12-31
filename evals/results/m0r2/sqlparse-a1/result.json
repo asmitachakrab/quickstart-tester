@@ -1,0 +1,228 @@
+{
+ "guide": "sqlparse",
+ "attempt": 1,
+ "started_at": "2026-12-31T06:04:01.062901+00:00",
+ "python": "3.12.16",
+ "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+ "spec": {
+  "id": "sqlparse",
+  "package": "sqlparse",
+  "category": "dev_text",
+  "split": "held-out",
+  "pages": [
+   {
+    "url": "https://sqlparse.readthedocs.io/en/latest/intro.html",
+    "format": "html"
+   }
+  ],
+  "install_pages": [],
+  "hints": {},
+  "notes": "Install is in the preceding Download & Installation section of the same page. parse() reprs print memory addresses (output will differ). Python 3.10+. | survey: Getting Started section of the Introduction page"
+ },
+ "pages": [
+  {
+   "url": "https://sqlparse.readthedocs.io/en/latest/intro.html",
+   "sha256": "6294b26d50b77fe19106f4dac057a1274bc5a670b0ce082ccdaf2d14deae629c",
+   "bytes": 25664,
+   "file": "guide0.html"
+  }
+ ],
+ "steps": [
+  {
+   "id": "g0#0",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pip install sqlparse",
+   "want": "",
+   "exit_code": 0,
+   "output": "Collecting sqlparse\n  Downloading sqlparse-0.6.1-py3-none-any.whl.metadata (6.9 kB)\nDownloading sqlparse-0.6.1-py3-none-any.whl (51 kB)\nInstalling collected packages: sqlparse\nSuccessfully installed sqlparse-0.6.1\n",
+   "note": null,
+   "duration": 0.44942164421081543,
+   "signature": null
+  },
+  {
+   "id": "g0#1",
+   "kind": "repl",
+   "status": "pass",
+   "src": "import sqlparse\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#2",
+   "kind": "repl",
+   "status": "pass",
+   "src": "sql = 'select * from foo; select * from bar;'\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#3",
+   "kind": "repl",
+   "status": "pass",
+   "src": "sqlparse.split(sql)\n",
+   "want": "['select * from foo;', 'select * from bar;']\n",
+   "output": "['select * from foo;', 'select * from bar;']\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#4",
+   "kind": "repl",
+   "status": "pass",
+   "src": "sql = 'select * from foo where id in (select id from bar);'\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#5",
+   "kind": "repl",
+   "status": "pass",
+   "src": "print(sqlparse.format(sql, reindent=True, keyword_case='upper'))\n",
+   "want": "SELECT *\nFROM foo\nWHERE id IN\n    (SELECT id\n     FROM bar);\n",
+   "output": "SELECT *\nFROM foo\nWHERE id IN\n    (SELECT id\n     FROM bar);\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#6",
+   "kind": "repl",
+   "status": "pass",
+   "src": "sql = 'select * from \"someschema\".\"mytable\" where id = 1'\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#7",
+   "kind": "repl",
+   "status": "pass",
+   "src": "parsed = sqlparse.parse(sql)\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#8",
+   "kind": "repl",
+   "status": "output_mismatch",
+   "src": "parsed\n",
+   "want": "(<Statement 'select...' at 0x9ad08ec>,)\n",
+   "output": "(<Statement 'select...' at 0x7FCFB1628B50>,)\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#9",
+   "kind": "repl",
+   "status": "pass",
+   "src": "stmt = parsed[0]  # grab the Statement object\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#10",
+   "kind": "repl",
+   "status": "output_mismatch",
+   "src": "stmt.tokens\n",
+   "want": "[<DML 'select' at 0x7f6b8c1b5f40>,\n <Whitespace ' ' at 0x7f6b8c1b5fa0>,\n <Wildcard '*' at 0x7f6b8c1b6000>,\n <Whitespace ' ' at 0x7f6b8c1b6060>,\n <Keyword 'from' at 0x7f6b8c1b60c0>,\n <Whitespace ' ' at 0x7f6b8c1b6120>,\n <Identifier '\"somes...' at 0x7f6b8c1a89d0>,\n <Whitespace ' ' at 0x7f6b8c1b6180>,\n <Where 'where ...' at 0x7f6b8c1a8a40>]\n",
+   "output": "[<DML 'select' at 0x7FCFB17EEA40>, <Whitespace ' ' at 0x7FCFB17EF0A0>, <Wildcard '*' at 0x7FCFB17EF4C0>, <Whitespace ' ' at 0x7FCFB17EF520>, <Keyword 'from' at 0x7FCFB17EF580>, <Whitespace ' ' at 0x7FCFB17EF5E0>, <Identifier '\"somes...' at 0x7FCFB1629250>, <Whitespace ' ' at 0x7FCFB17EF760>, <Where 'where ...' at 0x7FCFB16290D0>]\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#11",
+   "kind": "repl",
+   "status": "pass",
+   "src": "str(stmt)\n",
+   "want": "'select * from \"someschema\".\"mytable\" where id = 1'\n",
+   "output": "'select * from \"someschema\".\"mytable\" where id = 1'\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#12",
+   "kind": "repl",
+   "status": "pass",
+   "src": "str(stmt.tokens[-1])  # or just the WHERE part\n",
+   "want": "'where id = 1'\n",
+   "output": "'where id = 1'\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#13",
+   "kind": "shell",
+   "status": "pass",
+   "src": "git clone https://github.com/andialbrecht/sqlparse.git",
+   "want": "",
+   "exit_code": 0,
+   "output": "Cloning into 'sqlparse'...\n",
+   "note": null,
+   "duration": 0.2231884002685547,
+   "signature": null
+  },
+  {
+   "id": "g0#14",
+   "kind": "shell",
+   "status": "fail",
+   "src": "make test",
+   "want": "",
+   "exit_code": 2,
+   "output": "make: *** No rule to make target 'test'.  Stop.\n",
+   "note": "exit 2",
+   "duration": 0.03797483444213867,
+   "signature": "g0#14|fail|make: *** No rule to make target 'test'.  Stop."
+  },
+  {
+   "id": "g0#15",
+   "kind": "shell",
+   "status": "fail",
+   "src": "make lint",
+   "want": "",
+   "exit_code": 2,
+   "output": "make: *** No rule to make target 'lint'.  Stop.\n",
+   "note": "exit 2",
+   "duration": 0.0020477771759033203,
+   "signature": "g0#15|fail|make: *** No rule to make target 'lint'.  Stop."
+  }
+ ],
+ "skipped": [],
+ "install": {
+  "source": "guide",
+  "cmd": "pip install sqlparse",
+  "step": "g0#0",
+  "order_issue": false
+ },
+ "status": "ok",
+ "notes": [],
+ "block_counts": {
+  "g0": 9
+ },
+ "pip_freeze": [
+  "sqlparse==0.6.1"
+ ],
+ "ended_at": "2026-12-31T06:04:05.086831+00:00"
+}

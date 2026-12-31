@@ -1,0 +1,117 @@
+{
+ "guide": "agent-client-protocol",
+ "attempt": 1,
+ "started_at": "2026-12-31T06:03:37.397208+00:00",
+ "python": "3.12.16",
+ "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+ "spec": {
+  "id": "agent-client-protocol",
+  "package": "agent-client-protocol",
+  "category": "ai_llm",
+  "split": "held-out",
+  "pages": [
+   {
+    "url": "https://agentclientprotocol.github.io/python-sdk/quickstart/",
+    "format": "html"
+   }
+  ],
+  "install_pages": [],
+  "hints": {},
+  "notes": "Step 2 runs examples/echo_agent.py which the page does not say how to obtain; step 3 optional editor client | survey: Quickstart; install and echo agent need no key"
+ },
+ "pages": [
+  {
+   "url": "https://agentclientprotocol.github.io/python-sdk/quickstart/",
+   "sha256": "320c0cf84176fb6ac5ccdf112110bb496f5930d641cc0c360db2a25ad08c0019",
+   "bytes": 34843,
+   "file": "guide0.html"
+  }
+ ],
+ "steps": [
+  {
+   "id": "g0#0",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pip install agent-client-protocol",
+   "want": "",
+   "exit_code": 0,
+   "output": "Collecting agent-client-protocol\n  Downloading agent_client_protocol-1.2.0-py3-none-any.whl.metadata (6.8 kB)\nCollecting pydantic>=2.7 (from agent-client-protocol)\n  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)\nCollecting pydantic-core>=2.18.1 (from agent-client-protocol)\n  Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)\nCollecting annotated-types>=0.6.0 (from pydantic>=2.7->agent-client-protocol)\n  Downloading annotated_types-0.9.0-py3-none-any.whl.metadata (15 kB)\nCollecting typing-extensions>=4.16.0 (from pydantic>=2.7->agent-client-protocol)\n  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)\nCollecting typing-inspection>=0.4.4 (from pydantic>=2.7->agent-client-protocol)\n  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)\nDownloading agent_client_protocol-1.2.0-py3-none-any.whl (158 kB)\nDownloading pydantic-2.14.4-py3-none-any.whl (494 kB)\nDownloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 2.3/2.3 MB 135.9 MB/s eta 0:00:00\nDownloading annotated_types-0.9.0-py3-none-any.whl (13 kB)\nDownloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)\nDownloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)\nInstalling collected packages: typing-extensions, annotated-types, typing-inspection, pydantic-core, pydantic, agent-client-protocol\nSuccessfully installed agent-client-protocol-1.2.0 annotated-types-0.9.0 pydantic-2.14.4 pydantic-core-2.50.5 typing-extensions-4.16.0 typing-inspection-0.4.5\n",
+   "note": null,
+   "duration": 2.0823521614074707,
+   "signature": null
+  },
+  {
+   "id": "g0#1",
+   "kind": "shell",
+   "status": "fail",
+   "src": "python examples/echo_agent.py",
+   "want": "",
+   "exit_code": 2,
+   "output": "python: can't open file '/tmp/qst-agent-client-protocol-vim17dzs/guide/examples/echo_agent.py': [Errno 2] No such file or directory\n",
+   "note": "exit 2",
+   "duration": 0.013121604919433594,
+   "signature": "g0#1|fail|python: can't open file '<path>': [Errno N] No such file or directory"
+  },
+  {
+   "id": "g0#2",
+   "kind": "python",
+   "status": "pass",
+   "src": "{\n  \"agent_servers\": {\n    \"Echo Agent (Python)\": {\n      \"type\": \"custom\",\n      \"command\": \"uv\",\n      \"args\": [\"run\", \"/abs/path/to/python-sdk/examples/echo_agent.py\"]\n    }\n  }\n}\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#3",
+   "kind": "python",
+   "status": "fail",
+   "src": "import asyncio\nimport sys\nfrom pathlib import Path\nfrom typing import Any\n\nfrom acp import PROTOCOL_VERSION, Client, spawn_agent_process\nfrom acp.schema import DeniedOutcome, RequestPermissionResponse, TextContentBlock\n\n\nclass SimpleClient(Client):\n    async def request_permission(\n        self, session_id: str, tool_call: Any, options: list[Any], **kwargs: Any\n    ) -> RequestPermissionResponse:\n        return RequestPermissionResponse(outcome=DeniedOutcome())\n\n    async def session_update(self, session_id: str, update: Any, **kwargs: Any) -> None:\n        print(\"update:\", session_id, update)\n\n\nasync def main() -> None:\n    script = Path(\"examples/echo_agent.py\")\n    async with spawn_agent_process(SimpleClient(), sys.executable, str(script)) as (conn, _proc):\n        await conn.initialize(protocol_version=PROTOCOL_VERSION)\n        session = await conn.new_session(cwd=str(script.resolve().parent), mcp_servers=[])\n        await conn.prompt(session_id=session.session_id, prompt=[TextContentBlock(text=\"Hello from spawn!\")])\n\n\nasyncio.run(main())\n",
+   "want": "",
+   "output": "",
+   "note": "ConnectionError",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-agent-client-protocol-vim17dzs/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 28, in <module>\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py\", line 195, in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py\", line 691, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File \"<guide>\", line 23, in main\n  File \"/tmp/qst-agent-client-protocol-vim17dzs/venv/lib/python3.12/site-packages/acp/client/connection.py\", line 176, in initialize\n    return await request_model(\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/qst-agent-client-protocol-vim17dzs/venv/lib/python3.12/site-packages/acp/utils.py\", line 110, in request_model\n    response = await conn.send_request(method, serialize_params(params))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/qst-agent-client-protocol-vim17dzs/venv/lib/python3.12/site-packages/acp/connection.py\", line 150, in send_request\n    return await future\n           ^^^^^^^^^^^^\nConnectionError: Connection closed\n",
+   "signature": "g0#3|ConnectionError|Connection closed"
+  },
+  {
+   "id": "g0#4",
+   "kind": "python",
+   "status": "fail",
+   "src": "import asyncio\nfrom typing import Any\nfrom uuid import uuid4\n\nfrom acp import PROTOCOL_VERSION, Agent, InitializeResponse, NewSessionResponse, PromptResponse, run_agent\nfrom acp.interfaces import Client\nfrom acp.schema import AgentMessageChunk, TextContentBlock, ToolCallProgress, ToolCallStart\n\n\nclass StatusAgent(Agent):\n    def on_connect(self, conn: Client) -> None:\n        self._conn = conn\n\n    async def initialize(self, protocol_version: int, **kwargs: Any) -> InitializeResponse:\n        return InitializeResponse(protocol_version=PROTOCOL_VERSION)\n\n    async def new_session(self, cwd: str, **kwargs: Any) -> NewSessionResponse:\n        return NewSessionResponse(session_id=uuid4().hex)\n\n    async def prompt(self, session_id: str, prompt: list[Any], **kwargs: Any) -> PromptResponse:\n        await self._conn.session_update(\n            session_id=session_id,\n            update=ToolCallStart(tool_call_id=\"call-1\", title=\"Inspect workspace\", kind=\"read\", status=\"in_progress\"),\n        )\n        await self._conn.session_update(\n            session_id=session_id,\n            update=ToolCallProgress(tool_call_id=\"call-1\", status=\"completed\"),\n        )\n        await self._conn.session_update(\n            session_id=session_id,\n            update=AgentMessageChunk(content=TextContentBlock(text=\"Workspace check complete.\")),\n        )\n        return PromptResponse(stop_reason=\"end_turn\")\n\n\nif __name__ == \"__main__\":\n    asyncio.run(run_agent(StatusAgent()))\n",
+   "want": "",
+   "output": "",
+   "note": "UnsupportedOperation",
+   "traceback": "Traceback (most recent call last):\n  File \"/tmp/qst-agent-client-protocol-vim17dzs/_driver.py\", line 12, in <module>\n    exec(code, G)\n  File \"<guide>\", line 37, in <module>\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py\", line 195, in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py\", line 691, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File \"/tmp/qst-agent-client-protocol-vim17dzs/venv/lib/python3.12/site-packages/acp/core.py\", line 71, in run_agent\n    async with streams as (reader, writer):\n               ^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/contextlib.py\", line 210, in __aenter__\n    return await anext(self.gen)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/qst-agent-client-protocol-vim17dzs/venv/lib/python3.12/site-packages/acp/stdio.py\", line 196, in _owned_stdio_streams\n    {fd: os.get_blocking(fd) for fd in (sys.stdin.fileno(), sys.stdout.fileno())}\n                                                            ^^^^^^^^^^^^^^^^^^^\nio.UnsupportedOperation: fileno\n",
+   "signature": "g0#4|UnsupportedOperation|fileno"
+  }
+ ],
+ "skipped": [
+  {
+   "page": "g0",
+   "block": 0,
+   "cmd": "uv add agent-client-protocol",
+   "reason": "alternative installer or OS package manager (not the pip path)"
+  }
+ ],
+ "install": {
+  "source": "guide",
+  "cmd": "pip install agent-client-protocol",
+  "step": "g0#0",
+  "order_issue": false
+ },
+ "status": "ok",
+ "notes": [],
+ "block_counts": {
+  "g0": 5
+ },
+ "pip_freeze": [
+  "agent-client-protocol==1.2.0",
+  "annotated-types==0.9.0",
+  "pydantic==2.14.4",
+  "pydantic_core==2.50.5",
+  "typing-inspection==0.4.5",
+  "typing_extensions==4.16.0"
+ ],
+ "ended_at": "2026-12-31T06:03:43.442310+00:00"
+}

@@ -1,0 +1,196 @@
+{
+ "guide": "gunicorn",
+ "attempt": 1,
+ "started_at": "2026-12-31T06:03:43.136730+00:00",
+ "python": "3.12.16",
+ "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+ "spec": {
+  "id": "gunicorn",
+  "package": "gunicorn",
+  "category": "web_async",
+  "split": "dev",
+  "pages": [
+   {
+    "url": "https://gunicorn.org/quickstart/",
+    "format": "html"
+   }
+  ],
+  "install_pages": [
+   "https://gunicorn.org/install/"
+  ],
+  "hints": {
+   "file_hints": [
+    {
+     "contains": "Flask(__name__)",
+     "write_to": "app.py"
+    },
+    {
+     "contains": "FastAPI()",
+     "write_to": "app.py"
+    },
+    {
+     "contains": "def app(environ",
+     "write_to": "app.py"
+    }
+   ],
+   "long_running": [
+    "gunicorn"
+   ]
+  },
+  "notes": "Tabbed (Flask, FastAPI, Django, Plain WSGI); Flask/FastAPI examples need those frameworks installed, page does not say; Django needs a project; install page URL from nav, not fetched. Docs moved from docs.gunicorn.org. | survey: Page titled Quickstart under Getting Started"
+ },
+ "pages": [
+  {
+   "url": "https://gunicorn.org/quickstart/",
+   "sha256": "4799c740abbe88f4f9dbf9f40d057af2961ed503baf891d6659e10c5c55aea8d",
+   "bytes": 44970,
+   "file": "guide0.html"
+  },
+  {
+   "url": "https://gunicorn.org/install/",
+   "sha256": "9d39cb4121c7d9ac32b15f868fca926f9b59c063a50ddc71eb28fb8b18b9a76a",
+   "bytes": 47511,
+   "file": "install0.html"
+  }
+ ],
+ "steps": [
+  {
+   "id": "g0#0",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pip install gunicorn",
+   "want": "",
+   "exit_code": 0,
+   "output": "Collecting gunicorn\n  Downloading gunicorn-27.0.1-py3-none-any.whl.metadata (5.6 kB)\nDownloading gunicorn-27.0.1-py3-none-any.whl (263 kB)\nInstalling collected packages: gunicorn\nSuccessfully installed gunicorn-27.0.1\n",
+   "note": null,
+   "duration": 1.5745058059692383,
+   "signature": null
+  },
+  {
+   "id": "g0#1",
+   "kind": "file",
+   "status": "pass",
+   "src": "from flask import Flask\n\napp = Flask(__name__)\n\n@app.route(\"/\")\ndef hello():\n    return \"Hello, World!\"\n",
+   "want": "",
+   "note": "wrote app.py",
+   "via_hint": true
+  },
+  {
+   "id": "g0#2",
+   "kind": "file",
+   "status": "pass",
+   "src": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/\")\ndef hello():\n    return {\"message\": \"Hello, World!\"}\n",
+   "want": "",
+   "note": "wrote app.py",
+   "via_hint": true
+  },
+  {
+   "id": "g0#3",
+   "kind": "file",
+   "status": "pass",
+   "src": "def app(environ, start_response):\n    data = b\"Hello, World!\"\n    start_response(\"200 OK\", [\n        (\"Content-Type\", \"text/plain\"),\n        (\"Content-Length\", str(len(data)))\n    ])\n    return [data]\n",
+   "want": "",
+   "note": "wrote app.py",
+   "via_hint": true
+  },
+  {
+   "id": "g0#4",
+   "kind": "shell",
+   "status": "started",
+   "src": "gunicorn app:app",
+   "want": "",
+   "exit_code": null,
+   "output": "[2026-12-31 06:03:48 +0000] [2167] [INFO] Starting gunicorn 27.0.1\n[2026-12-31 06:03:48 +0000] [2167] [INFO] Listening at: http://127.0.0.1:8000 (2167)\n[2026-12-31 06:03:48 +0000] [2167] [INFO] Using worker: sync\n[2026-12-31 06:03:48 +0000] [2168] [INFO] Booting worker with pid: 2168\n[2026-12-31 06:03:48 +0000] [2167] [INFO] Control socket listening at /run/user/1001/gunicorn.ctl\n[2026-12-31 06:03:56 +0000] [2168] [INFO] Worker exiting (pid: 2168)\n[2026-12-31 06:03:56 +0000] [2167] [INFO] Handling signal: term\n[2026-12-31 06:03:56 +0000] [2167] [INFO] Worker (pid:2168) was sent SIGTERM!\n[2026-12-31 06:03:56 +0000] [2167] [INFO] Shutting down: Master\n",
+   "note": null,
+   "duration": 8.231051921844482,
+   "signature": null
+  },
+  {
+   "id": "g0#5",
+   "kind": "shell",
+   "status": "fail",
+   "src": "gunicorn myproject.wsgi",
+   "want": "",
+   "exit_code": 3,
+   "output": "[2026-12-31 06:03:56 +0000] [2172] [INFO] Starting gunicorn 27.0.1\n[2026-12-31 06:03:56 +0000] [2172] [INFO] Listening at: http://127.0.0.1:8000 (2172)\n[2026-12-31 06:03:56 +0000] [2172] [INFO] Using worker: sync\n[2026-12-31 06:03:56 +0000] [2173] [INFO] Booting worker with pid: 2173\n[2026-12-31 06:03:56 +0000] [2173] [ERROR] Exception in worker process\nTraceback (most recent call last):\n  File \"/tmp/qst-gunicorn-qpa5r86w/venv/lib/python3.12/site-packages/gunicorn/arbiter.py\", line 752, in spawn_worker\n    worker.init_process()\n  File \"/tmp/qst-gunicorn-qpa5r86w/venv/lib/python3.12/site-packages/gunicorn/workers/base.py\", line 138, in init_process\n    self.load_wsgi()\n  File \"/tmp/qst-gunicorn-qpa5r86w/venv/lib/python3.12/site-packages/gunicorn/workers/base.py\", line 150, in load_wsgi\n    self.wsgi = self.app.wsgi()\n                ^^^^^^^^^^^^^^^\n  File \"/tmp/qst-gunicorn-qpa5r86w/venv/lib/python3.12/site-packages/gunicorn/app/base.py\", line 67, in wsgi\n    self.callable = self.load()\n                    ^^^^^^^^^^^\n  File \"/tmp/qst-gunicorn-qpa5r86w/venv/lib/python3.12/site-packages/gunicorn/app/wsgiapp.py\", line 57, in load\n    return self.load_wsgiapp()\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/qst-gunicorn-qpa5r86w/venv/lib/python3.12/site-packages/gunicorn/app/wsgiapp.py\", line 47, in load_wsgiapp\n    return util.import_app(self.app_uri)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/qst-gunicorn-qpa5r86w/venv/lib/python3.12/site-packages/gunicorn/util.py\", line 420, in import_app\n    mod = importlib.import_module(module)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/importlib/__init__.py\", line 90, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1387, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1360, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1310, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"<frozen importlib._bootstrap>\", line 1387, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1360, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1324, in _find_and_load_unlocked\nModuleNotFoundError: No module named 'myproject'\nNo module named 'myproject'\n[2026-12-31 06:03:56 +0000] [2173] [INFO] Worker exiting (pid: 2173)\n[2026-12-31 06:03:56 +0000] [2172] [ERROR] Worker (pid:2173) exited with code 3.\n[2026-12-31 06:03:56 +0000] [2172] [INFO] Control socket listening at /run/user/1001/gunicorn.ctl\n[2026-12-31 06:03:56 +0000] [2172] [ERROR] Shutting down: Master\n[2026-12-31 06:03:56 +0000] [2172] [ERROR] Reason: Worker failed to boot.\n",
+   "note": "exit 3",
+   "duration": 0.18058562278747559,
+   "signature": "g0#5|fail|[N-N-N N:N:N +N] [N] [ERROR] Reason: Worker failed to boot."
+  },
+  {
+   "id": "g0#6",
+   "kind": "shell",
+   "status": "started",
+   "src": "gunicorn app:app --worker-class asgi",
+   "want": "",
+   "exit_code": null,
+   "output": "[2026-12-31 06:03:56 +0000] [2175] [INFO] Starting gunicorn 27.0.1\n[2026-12-31 06:03:56 +0000] [2175] [INFO] Listening at: http://127.0.0.1:8000 (2175)\n[2026-12-31 06:03:56 +0000] [2175] [INFO] Using worker: asgi\n[2026-12-31 06:03:56 +0000] [2176] [INFO] Booting worker with pid: 2176\n[2026-12-31 06:03:56 +0000] [2176] [INFO] ASGI server listening on http://127.0.0.1:8000\n[2026-12-31 06:03:56 +0000] [2175] [INFO] Control socket listening at /run/user/1001/gunicorn.ctl\n[2026-12-31 06:04:04 +0000] [2175] [INFO] Handling signal: term\n[2026-12-31 06:04:04 +0000] [2176] [INFO] Worker shutting down...\n[2026-12-31 06:04:04 +0000] [2176] [INFO] Worker exiting (pid: 2176)\n[2026-12-31 06:04:04 +0000] [2175] [INFO] Shutting down: Master\n",
+   "note": null,
+   "duration": 8.332402229309082,
+   "signature": null
+  },
+  {
+   "id": "g0#7",
+   "kind": "shell",
+   "status": "started",
+   "src": "gunicorn app:app --workers 4",
+   "want": "",
+   "exit_code": null,
+   "output": "[2026-12-31 06:04:04 +0000] [2179] [INFO] Starting gunicorn 27.0.1\n[2026-12-31 06:04:04 +0000] [2179] [INFO] Listening at: http://127.0.0.1:8000 (2179)\n[2026-12-31 06:04:04 +0000] [2179] [INFO] Using worker: sync\n[2026-12-31 06:04:04 +0000] [2180] [INFO] Booting worker with pid: 2180\n[2026-12-31 06:04:04 +0000] [2181] [INFO] Booting worker with pid: 2181\n[2026-12-31 06:04:04 +0000] [2182] [INFO] Booting worker with pid: 2182\n[2026-12-31 06:04:04 +0000] [2183] [INFO] Booting worker with pid: 2183\n[2026-12-31 06:04:05 +0000] [2179] [INFO] Control socket listening at /run/user/1001/gunicorn.ctl\n[2026-12-31 06:04:12 +0000] [2181] [INFO] Worker exiting (pid: 2181)\n[2026-12-31 06:04:12 +0000] [2183] [INFO] Worker exiting (pid: 2183)\n[2026-12-31 06:04:12 +0000] [2182] [INFO] Worker exiting (pid: 2182)\n[2026-12-31 06:04:12 +0000] [2179] [INFO] Handling signal: term\n[2026-12-31 06:04:12 +0000] [2180] [INFO] Worker exiting (pid: 2180)\n[2026-12-31 06:04:12 +0000] [2179] [INFO] Worker (pid:2181) was sent SIGTERM!\n[2026-12-31 06:04:12 +0000] [2179] [INFO] Worker (pid:2182) was sent SIGTERM!\n[2026-12-31 06:04:12 +0000] [2179] [INFO] Worker (pid:2183) was sent SIGTERM!\n[2026-12-31 06:04:13 +0000] [2179] [INFO] Shutting down: Master\n",
+   "note": null,
+   "duration": 8.230554342269897,
+   "signature": null
+  },
+  {
+   "id": "g0#8",
+   "kind": "shell",
+   "status": "started",
+   "src": "gunicorn app:app --bind 0.0.0.0:8080",
+   "want": "",
+   "exit_code": null,
+   "output": "[2026-12-31 06:04:13 +0000] [2185] [INFO] Starting gunicorn 27.0.1\n[2026-12-31 06:04:13 +0000] [2185] [INFO] Listening at: http://0.0.0.0:8080 (2185)\n[2026-12-31 06:04:13 +0000] [2185] [INFO] Using worker: sync\n[2026-12-31 06:04:13 +0000] [2186] [INFO] Booting worker with pid: 2186\n[2026-12-31 06:04:13 +0000] [2185] [INFO] Control socket listening at /run/user/1001/gunicorn.ctl\n[2026-12-31 06:04:21 +0000] [2185] [INFO] Handling signal: term\n[2026-12-31 06:04:21 +0000] [2186] [INFO] Worker exiting (pid: 2186)\n[2026-12-31 06:04:21 +0000] [2185] [INFO] Worker (pid:2186) was sent SIGTERM!\n[2026-12-31 06:04:21 +0000] [2185] [INFO] Shutting down: Master\n",
+   "note": null,
+   "duration": 8.230510950088501,
+   "signature": null
+  },
+  {
+   "id": "g0#9",
+   "kind": "python",
+   "status": "pass",
+   "src": "bind = \"0.0.0.0:8000\"\nworkers = 4\naccesslog = \"-\"\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#10",
+   "kind": "shell",
+   "status": "started",
+   "src": "gunicorn app:app",
+   "want": "",
+   "exit_code": null,
+   "output": "[2026-12-31 06:04:21 +0000] [2189] [INFO] Starting gunicorn 27.0.1\n[2026-12-31 06:04:21 +0000] [2189] [INFO] Listening at: http://127.0.0.1:8000 (2189)\n[2026-12-31 06:04:21 +0000] [2189] [INFO] Using worker: sync\n[2026-12-31 06:04:21 +0000] [2190] [INFO] Booting worker with pid: 2190\n[2026-12-31 06:04:21 +0000] [2189] [INFO] Control socket listening at /run/user/1001/gunicorn.ctl\n[2026-12-31 06:04:29 +0000] [2190] [INFO] Worker exiting (pid: 2190)\n[2026-12-31 06:04:29 +0000] [2189] [INFO] Handling signal: term\n[2026-12-31 06:04:29 +0000] [2189] [INFO] Worker (pid:2190) was sent SIGTERM!\n[2026-12-31 06:04:29 +0000] [2189] [INFO] Shutting down: Master\n",
+   "note": null,
+   "duration": 8.230748891830444,
+   "signature": null
+  }
+ ],
+ "skipped": [],
+ "install": {
+  "source": "guide",
+  "cmd": "pip install gunicorn",
+  "step": "g0#0",
+  "order_issue": false
+ },
+ "status": "ok",
+ "notes": [],
+ "block_counts": {
+  "g0": 11
+ },
+ "pip_freeze": [
+  "gunicorn==27.0.1"
+ ],
+ "ended_at": "2026-12-31T06:04:29.674585+00:00"
+}

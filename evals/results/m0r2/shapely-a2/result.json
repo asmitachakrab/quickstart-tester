@@ -1,0 +1,263 @@
+{
+ "guide": "shapely",
+ "attempt": 2,
+ "started_at": "2026-12-31T06:04:04.342065+00:00",
+ "python": "3.12.16",
+ "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+ "spec": {
+  "id": "shapely",
+  "package": "shapely",
+  "category": "sci_viz",
+  "split": "dev",
+  "pages": [
+   {
+    "url": "https://shapely.readthedocs.io/en/stable/",
+    "format": "html"
+   }
+  ],
+  "install_pages": [
+   "https://shapely.readthedocs.io/en/stable/installation.html"
+  ],
+  "hints": {},
+  "notes": "No quickstart page found (sidebar not visible to the agent). Uses numpy. | survey: Docs home has install and a runnable Usage section"
+ },
+ "pages": [
+  {
+   "url": "https://shapely.readthedocs.io/en/stable/",
+   "sha256": "5128938e098acb67ed4d658d088c6e8ee9be0a247b812bf11824b33817548de9",
+   "bytes": 57981,
+   "file": "guide0.html"
+  },
+  {
+   "url": "https://shapely.readthedocs.io/en/stable/installation.html",
+   "sha256": "d3a6bdd56d6b6165b1ed1d65385e798f787987317c06e34604ac74e8cfba999c",
+   "bytes": 37623,
+   "file": "install0.html"
+  }
+ ],
+ "steps": [
+  {
+   "id": "install",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pip install shapely",
+   "want": "",
+   "exit_code": 0,
+   "output": "Collecting shapely\n  Downloading shapely-2.2.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (6.7 kB)\nCollecting numpy>=1.26 (from shapely)\n  Downloading numpy-2.6.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.8 kB)\nDownloading shapely-2.2.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (2.3 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 2.3/2.3 MB 73.3 MB/s eta 0:00:00\nDownloading numpy-2.6.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.4 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 16.4/16.4 MB 109.5 MB/s eta 0:00:00\nInstalling collected packages: numpy, shapely\nSuccessfully installed numpy-2.6.0 shapely-2.2.0\n",
+   "duration": 2.973397731781006,
+   "signature": null
+  },
+  {
+   "id": "g0#0",
+   "kind": "repl",
+   "status": "pass",
+   "src": "from shapely import Point\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#1",
+   "kind": "repl",
+   "status": "pass",
+   "src": "patch = Point(0.0, 0.0).buffer(10.0)\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#2",
+   "kind": "repl",
+   "status": "pass",
+   "src": "patch\n",
+   "want": "<POLYGON ((10 0, 9.952 -0.98, 9.808 -1.951, 9.569 -2.903, 9.239 -3.827, 8.81...>\n",
+   "output": "<POLYGON ((10 0, 9.952 -0.98, 9.808 -1.951, 9.569 -2.903, 9.239 -3.827, 8.81...>\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#3",
+   "kind": "repl",
+   "status": "pass",
+   "src": "patch.area\n",
+   "want": "313.6548490545941\n",
+   "output": "313.6548490545941\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#4",
+   "kind": "repl",
+   "status": "pass",
+   "src": "import shapely\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#5",
+   "kind": "repl",
+   "status": "pass",
+   "src": "import numpy as np\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#6",
+   "kind": "repl",
+   "status": "pass",
+   "src": "geoms = np.array([Point(0, 0), Point(1, 1), Point(2, 2)])\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#7",
+   "kind": "repl",
+   "status": "pass",
+   "src": "polygon = shapely.box(0, 0, 2, 2)\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#8",
+   "kind": "repl",
+   "status": "pass",
+   "src": "shapely.contains(polygon, geoms)\n",
+   "want": "array([False,  True, False])\n",
+   "output": "array([False,  True, False])\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#9",
+   "kind": "shell",
+   "status": "output_mismatch",
+   "src": "pip install shapely",
+   "want": "# or using conda",
+   "exit_code": 0,
+   "output": "Requirement already satisfied: shapely in /tmp/qst-shapely-wgof_7yp/venv/lib/python3.12/site-packages (2.2.0)\nRequirement already satisfied: numpy>=1.26 in /tmp/qst-shapely-wgof_7yp/venv/lib/python3.12/site-packages (from shapely) (2.6.0)\n",
+   "note": null,
+   "duration": 0.3419482707977295,
+   "signature": null
+  },
+  {
+   "id": "g0#10",
+   "kind": "repl",
+   "status": "pass",
+   "src": "from shapely.wkt import dumps, loads\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#11",
+   "kind": "repl",
+   "status": "pass",
+   "src": "dumps(loads('POINT (0 0)'))\n",
+   "want": "'POINT (0.0000000000000000 0.0000000000000000)'\n",
+   "output": "'POINT (0.0000000000000000 0.0000000000000000)'\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#12",
+   "kind": "repl",
+   "status": "pass",
+   "src": "import json\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#13",
+   "kind": "repl",
+   "status": "pass",
+   "src": "from shapely.geometry import mapping, shape\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#14",
+   "kind": "repl",
+   "status": "pass",
+   "src": "s = shape(json.loads('{\"type\": \"Point\", \"coordinates\": [0.0, 0.0]}'))\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#15",
+   "kind": "repl",
+   "status": "pass",
+   "src": "s\n",
+   "want": "<POINT (0 0)>\n",
+   "output": "<POINT (0 0)>\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#16",
+   "kind": "repl",
+   "status": "pass",
+   "src": "print(json.dumps(mapping(s)))\n",
+   "want": "{\"type\": \"Point\", \"coordinates\": [0.0, 0.0]}\n",
+   "output": "{\"type\": \"Point\", \"coordinates\": [0.0, 0.0]}\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  }
+ ],
+ "skipped": [
+  {
+   "page": "g0",
+   "block": 2,
+   "cmd": "conda install shapely --channel conda-forge",
+   "reason": "alternative installer or OS package manager (not the pip path)"
+  }
+ ],
+ "install": {
+  "source": "guide",
+  "cmd": "pip install shapely",
+  "step": "g0#9",
+  "order_issue": true
+ },
+ "status": "ok",
+ "notes": [],
+ "block_counts": {
+  "g0": 5
+ },
+ "pip_freeze": [
+  "numpy==2.6.0",
+  "shapely==2.2.0"
+ ],
+ "ended_at": "2026-12-31T06:04:10.483598+00:00"
+}

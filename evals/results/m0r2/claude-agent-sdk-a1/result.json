@@ -1,0 +1,312 @@
+{
+ "guide": "claude-agent-sdk",
+ "attempt": 1,
+ "started_at": "2026-12-31T06:03:53.644287+00:00",
+ "python": "3.12.16",
+ "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+ "spec": {
+  "id": "claude-agent-sdk",
+  "package": "claude-agent-sdk",
+  "category": "ai_llm",
+  "split": "dev",
+  "pages": [
+   {
+    "url": "https://code.claude.com/docs/en/agent-sdk/quickstart",
+    "format": "html"
+   }
+  ],
+  "install_pages": [],
+  "hints": {},
+  "notes": "Tabs for TypeScript and Python, uv and pip; Windows tab PowerShell. Steps after the key are not tested. Threshold count is by command groups and could be 2 to 3 | survey: Quickstart: 3 commands (mkdir/cd, venv, pip install) run before the API key step; just meets the threshold",
+  "stop_at_credentials": true,
+  "credential_markers": [],
+  "first_credentials_step_survey": "export ANTHROPIC_API_KEY=your-api-key"
+ },
+ "pages": [
+  {
+   "url": "https://code.claude.com/docs/en/agent-sdk/quickstart",
+   "sha256": "4aeab0f161733aa480d11f335375cc3cda607cce1f70f9b042c65b5213960fc9",
+   "bytes": 500465,
+   "file": "guide0.html"
+  }
+ ],
+ "steps": [
+  {
+   "id": "g0#0",
+   "kind": "shell",
+   "status": "pass",
+   "src": "mkdir my-agent",
+   "want": "",
+   "exit_code": 0,
+   "output": "",
+   "note": null,
+   "duration": 0.0032606124877929688,
+   "signature": null
+  },
+  {
+   "id": "g0#1",
+   "kind": "shell",
+   "status": "pass",
+   "src": "cd my-agent",
+   "want": "",
+   "exit_code": 0,
+   "output": "",
+   "note": null,
+   "duration": 0.0012402534484863281,
+   "signature": null
+  },
+  {
+   "id": "g0#2",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pip install claude-agent-sdk",
+   "want": "",
+   "exit_code": 0,
+   "output": "Collecting claude-agent-sdk\n  Downloading claude_agent_sdk-0.2.205-py3-none-manylinux_2_17_x86_64.whl.metadata (14 kB)\nCollecting anyio>=4.0.0 (from claude-agent-sdk)\n  Downloading anyio-4.17.0-py3-none-any.whl.metadata (4.2 kB)\nCollecting jsonschema>=4.20.0 (from claude-agent-sdk)\n  Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)\nCollecting mcp<3.0.0,>=1.23.0 (from claude-agent-sdk)\n  Downloading mcp-2.4.1-py3-none-any.whl.metadata (9.4 kB)\nCollecting sniffio>=1.0.0 (from claude-agent-sdk)\n  Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)\nCollecting idna>=2.8 (from anyio>=4.0.0->claude-agent-sdk)\n  Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)\nCollecting typing_extensions>=4.16.0 (from anyio>=4.0.0->claude-agent-sdk)\n  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)\nCollecting attrs>=22.2.0 (from jsonschema>=4.20.0->claude-agent-sdk)\n  Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)\nCollecting jsonschema-specifications>=2023.03.6 (from jsonschema>=4.20.0->claude-agent-sdk)\n  Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)\nCollecting referencing>=0.28.4 (from jsonschema>=4.20.0->claude-agent-sdk)\n  Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)\nCollecting rpds-py>=0.25.0 (from jsonschema>=4.20.0->claude-agent-sdk)\n  Downloading rpds_py-2026.12.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.1 kB)\nCollecting httpx2>=2.10.0 (from mcp<3.0.0,>=1.23.0->claude-agent-sdk)\n  Downloading httpx2-2.18.4-py3-none-any.whl.metadata (11 kB)\nCollecting mcp-types==2.4.1 (from mcp<3.0.0,>=1.23.0->claude-agent-sdk)\n  Downloading mcp_types-2.4.1-py3-none-any.whl.metadata (2.0 kB)\nCollecting opentelemetry-api>=1.28.0 (from mcp<3.0.0,>=1.23.0->claude-agent-sdk)\n  Downloading opentelemetry_api-1.46.2-py3-none-any.whl.metadata (1.5 kB)\nCollecting pydantic>=2.12.0 (from mcp<3.0.0,>=1.23.0->claude-agent-sdk)\n  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)\nCollecting pyjwt>=2.10.1 (from pyjwt[crypto]>=2.10.1->mcp<3.0.0,>=1.23.0->claude-agent-sdk)\n  Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)\nCollecting python-multipart>=0.0.9 (from mcp<3.0.0,>=1.23.0->claude-agent-sdk)\n  Downloading python_multipart-0.0.37-py3-none-any.whl.metadata (6.5 kB)\nCollecting sse-starlette>=3.0.0 (from mcp<3.0.0,>=1.23.0->claude-agent-sdk)\n  Downloading sse_starlette-5.0.1-py3-none-any.whl.metadata (26 kB)\nCollecting starlette>=0.27 (from mcp<3.0.0,>=1.23.0->claude-agent-sdk)\n  Downloading starlette-1.11.2-py3-none-any.whl.metadata (6.8 kB)\nCollecting typing-inspection>=0.4.1 (from mcp<3.0.0,>=1.23.0->claude-agent-sdk)\n  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)\nCollecting uvicorn>=0.31.1 (from mcp<3.0.0,>=1.23.0->claude-agent-sdk)\n  Downloading uvicorn-0.58.0-py3-none-any.whl.metadata (6.8 kB)\nCollecting httpcore2==2.18.4 (from httpx2>=2.10.0->mcp<3.0.0,>=1.23.0->claude-agent-sdk)\n  \n...[1476 chars cut]...\n kB)\nDownloading claude_agent_sdk-0.2.205-py3-none-manylinux_2_17_x86_64.whl (158.4 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 158.4/158.4 MB 100.4 MB/s eta 0:00:00\nDownloading anyio-4.17.0-py3-none-any.whl (134 kB)\nDownloading jsonschema-4.26.0-py3-none-any.whl (90 kB)\nDownloading mcp-2.4.1-py3-none-any.whl (515 kB)\nDownloading mcp_types-2.4.1-py3-none-any.whl (69 kB)\nDownloading sniffio-1.3.1-py3-none-any.whl (10 kB)\nDownloading attrs-26.1.0-py3-none-any.whl (67 kB)\nDownloading httpx2-2.18.4-py3-none-any.whl (100 kB)\nDownloading httpcore2-2.18.4-py3-none-any.whl (88 kB)\nDownloading idna-3.22-py3-none-any.whl (70 kB)\nDownloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)\nDownloading opentelemetry_api-1.46.2-py3-none-any.whl (66 kB)\nDownloading pydantic-2.14.4-py3-none-any.whl (494 kB)\nDownloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 2.3/2.3 MB 128.8 MB/s eta 0:00:00\nDownloading pyjwt-2.15.1-py3-none-any.whl (33 kB)\nDownloading python_multipart-0.0.37-py3-none-any.whl (33 kB)\nDownloading referencing-0.37.0-py3-none-any.whl (26 kB)\nDownloading rpds_py-2026.12.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (370 kB)\nDownloading sse_starlette-5.0.1-py3-none-any.whl (26 kB)\nDownloading starlette-1.11.2-py3-none-any.whl (81 kB)\nDownloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)\nDownloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)\nDownloading uvicorn-0.58.0-py3-none-any.whl (89 kB)\nDownloading annotated_types-0.9.0-py3-none-any.whl (13 kB)\nDownloading click-8.5.1-py3-none-any.whl (126 kB)\nDownloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 4.9/4.9 MB 159.2 MB/s eta 0:00:00\nDownloading h11-0.16.0-py3-none-any.whl (37 kB)\nDownloading truststore-0.10.5-py3-none-any.whl (19 kB)\nDownloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)\nDownloading pycparser-3.12-py3-none-any.whl (62 kB)\nInstalling collected packages: typing_extensions, truststore, sniffio, rpds-py, python-multipart, pyjwt, pycparser, idna, h11, click, attrs, annotated-types, uvicorn, typing-inspection, referencing, pydantic-core, opentelemetry-api, httpcore2, cffi, anyio, starlette, pydantic, jsonschema-specifications, httpx2, cryptography, sse-starlette, mcp-types, jsonschema, mcp, claude-agent-sdk\nSuccessfully installed annotated-types-0.9.0 anyio-4.17.0 attrs-26.1.0 cffi-2.1.1 claude-agent-sdk-0.2.205 click-8.5.1 cryptography-51.0.1 h11-0.16.0 httpcore2-2.18.4 httpx2-2.18.4 idna-3.22 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 mcp-2.4.1 mcp-types-2.4.1 opentelemetry-api-1.46.2 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pyjwt-2.15.1 python-multipart-0.0.37 referencing-0.37.0 rpds-py-2026.12.2 sniffio-1.3.1 sse-starlette-5.0.1 starlette-1.11.2 truststore-0.10.5 typing-inspection-0.4.5 typing_extensions-4.16.0 uvicorn-0.58.0\n",
+   "note": null,
+   "duration": 6.240192651748657,
+   "signature": null
+  },
+  {
+   "id": "g0#3",
+   "kind": "shell",
+   "status": "pass",
+   "src": "pip install claude-agent-sdk",
+   "want": "",
+   "exit_code": 0,
+   "output": "Requirement already satisfied: claude-agent-sdk in /tmp/qst-claude-agent-sdk-6z09v6n8/venv/lib/python3.12/site-packages (0.2.205)\nRequirement already satisfied: anyio>=4.0.0 in /tmp/qst-claude-agent-sdk-6z09v6n8/venv/lib/python3.12/site-packages (from claude-agent-sdk) (4.17.0)\nRequirement already satisfied: jsonschema>=4.20.0 in /tmp/qst-claude-agent-sdk-6z09v6n8/venv/lib/python3.12/site-packages (from claude-agent-sdk) (4.26.0)\nRequirement already satisfied: mcp<3.0.0,>=1.23.0 in /tmp/qst-claude-agent-sdk-6z09v6n8/venv/lib/python3.12/site-packages (from claude-agent-sdk) (2.4.1)\nRequirement already satisfied: sniffio>=1.0.0 in /tmp/qst-claude-agent-sdk-6z09v6n8/venv/lib/python3.12/site-packages (from claude-agent-sdk) (1.3.1)\nRequirement already satisfied: idna>=2.8 in /tmp/qst-claude-agent-sdk-6z09v6n8/venv/lib/python3.12/site-packages (from anyio>=4.0.0->claude-agent-sdk) (3.22)\nRequirement already satisfied: typing_extensions>=4.16.0 in /tmp/qst-claude-agent-sdk-6z09v6n8/venv/lib/python3.12/site-packages (from anyio>=4.0.0->claude-agent-sdk) (4.16.0)\nRequirement already satisfied: attrs>=22.2.0 in /tmp/qst-claude-agent-sdk-6z09v6n8/venv/lib/python3.12/site-packages (from jsonschema>=4.20.0->claude-agent-sdk) (26.1.0)\nRequirement already satisfied: jsonschema-specifications>=2023.03.6 in /tmp/qst-claude-agent-sdk-6z09v6n8/venv/lib/python3.12/site-packages (from jsonschema>=4.20.0->claude-agent-sdk) (2025.9.1)\nRequirement already satisfied: referencing>=0.28.4 in /tmp/qst-claude-agent-sdk-6z09v6n8/venv/lib/python3.12/site-packages (from jsonschema>=4.20.0->claude-agent-sdk) (0.37.0)\nRequirement already satisfied: rpds-py>=0.25.0 in /tmp/qst-claude-agent-sdk-6z09v6n8/venv/lib/python3.12/site-packages (from jsonschema>=4.20.0->claude-agent-sdk) (2026.12.2)\nRequirement already satisfied: httpx2>=2.10.0 in /tmp/qst-claude-agent-sdk-6z09v6n8/venv/lib/python3.12/site-packages (from mcp<3.0.0,>=1.23.0->claude-agent-sdk) (2.18.4)\nRequirement already satisfied: mcp-types==2.4.1 in /tmp/qst-claude-agent-sdk-6z09v6n8/venv/lib/python3.12/site-packages (from mcp<3.0.0,>=1.23.0->claude-agent-sdk) (2.4.1)\nRequirement already satisfied: opentelemetry-api>=1.28.0 in /tmp/qst-claude-agent-sdk-6z09v6n8/venv/lib/python3.12/site-packages (from mcp<3.0.0,>=1.23.0->claude-agent-sdk) (1.46.2)\nRequirement already satisfied: pydantic>=2.12.0 in /tmp/qst-claude-agent-sdk-6z09v6n8/venv/lib/python3.12/site-packages (from mcp<3.0.0,>=1.23.0->claude-agent-sdk) (2.14.4)\nRequirement already satisfied: pyjwt>=2.10.1 in /tmp/qst-claude-agent-sdk-6z09v6n8/venv/lib/python3.12/site-packages (from pyjwt[crypto]>=2.10.1->mcp<3.0.0,>=1.23.0->claude-agent-sdk) (2.15.1)\nRequirement already satisfied: python-multipart>=0.0.9 in /tmp/qst-claude-agent-sdk-6z09v6n8/venv/lib/python3.12/site-packages (from mcp<3.0.0,>=1.23.0->claude-agent-sdk) (0.0.37)\nRequirement already satisfied: sse-starlette>=3.0.0 in /tmp/qst-claude-agent-sdk-6z09v6n8/venv/lib/python3.12/site-packages (from mcp<3.0.0,>=1.23.0->claude-agent-sdk) (5.0.1)\nRequirement already satisfied: starlette>=0.27 in /tmp/qst-claude-agent-sdk-6z09v6n8/venv/lib/python3.12/site-packages (from mcp<3.0.0,>=1.23.0->claude-agent-sdk) (1.11.2)\nRequirement already satisfied: typing-inspection>=0.4.1 in /tmp/qst-claude-agent-sdk-6z09v6n8/venv/lib/python3.12/site-packages (from mcp<3.0.0,>=1.23.0->claude-agent-sdk) (0.4.5)\nRequirement already satisfied: uvicorn>=0.31.1 in /tmp/qst-claude-agent-sdk-6z09v6n8/venv/lib/python3.12/site-packages (from mcp<3.0.0,>=1.23.0->claude-agent-sdk) (0.58.0)\nRequirement already satisfied: httpcore2==2.18.4 in /tmp/qst-claude-agent-sdk-6z09v6n8/venv/lib/python3.12/site-packages (from httpx2>=2.10.0->mcp<3.0.0,>=1.23.0->claude-agent-sdk) (2.18.4)\nRequirement already satisfied: truststore>=0.10 in /tmp/qst-claude-agent-sdk-6z09v6n8/venv/lib/python3.12/site-packages (from httpx2>=2.10.0->mcp<3.0.0,>=1.23.0->claude-agent-sdk) (0.10.5)\nRequirement already satisfied: h11>=0.16 in /tmp/qst-claude-agent-sdk-6z09v6n8/venv/lib/python3.12/site-packages (from httpcore2==2.18.4->httpx2>=2.10.0->mcp<3.0.0,>=1.23.0->claude-agent-sdk) (0.16.0)\nRequirement already satisfied: annotated-types>=0.6.0 in /tmp/qst-claude-agent-sdk-6z09v6n8/venv/lib/python3.12/site-packages (from pydantic>=2.12.0->mcp<3.0.0,>=1.23.0->claude-agent-sdk) (0.9.0)\nRequirement already satisfied: pydantic-core==2.50.5 in /tmp/qst-claude-agent-sdk-6z09v6n8/venv/lib/python3.12/site-packages (from pydantic>=2.12.0->mcp<3.0.0,>=1.23.0->claude-agent-sdk) (2.50.5)\nRequirement already satisfied: cryptography>=3.4.0 in /tmp/qst-claude-agent-sdk-6z09v6n8/venv/lib/python3.12/site-packages (from pyjwt[crypto]>=2.10.1->mcp<3.0.0,>=1.23.0->claude-agent-sdk) (51.0.1)\nRequirement already satisfied: click>=7.0 in /tmp/qst-claude-agent-sdk-6z09v6n8/venv/lib/python3.12/site-packages (from uvicorn>=0.31.1->mcp<3.0.0,>=1.23.0->claude-agent-sdk) (8.5.1)\nRequirement already satisfied: cffi>=2.0.0 in /tmp/qst-claude-agent-sdk-6z09v6n8/venv/lib/python3.12/site-packages (from cryptography>=3.4.0->pyjwt[crypto]>=2.10.1->mcp<3.0.0,>=1.23.0->claude-agent-sdk) (2.1.1)\nRequirement already satisfied: pycparser in /tmp/qst-claude-agent-sdk-6z09v6n8/venv/lib/python3.12/site-packages (from cffi>=2.0.0->cryptography>=3.4.0->pyjwt[crypto]>=2.10.1->mcp<3.0.0,>=1.23.0->claude-agent-sdk) (3.12)\n",
+   "note": null,
+   "duration": 0.334197998046875,
+   "signature": null
+  },
+  {
+   "id": "g0#4",
+   "kind": "shell",
+   "status": "not_tested",
+   "src": "export ANTHROPIC_API_KEY=your-api-key",
+   "want": "",
+   "note": "needs credentials from g0#4; never counted as pass or fault"
+  },
+  {
+   "id": "g0#5",
+   "kind": "python",
+   "status": "not_tested",
+   "src": "$env:ANTHROPIC_API_KEY = \"your-api-key\"\n",
+   "want": "",
+   "note": "needs credentials from g0#4; never counted as pass or fault"
+  },
+  {
+   "id": "g0#6",
+   "kind": "python",
+   "status": "not_tested",
+   "src": "def calculate_average(numbers):\n    total = 0\n    for num in numbers:\n        total += num\n    return total / len(numbers)\n\n\ndef get_user_name(user):\n    return user[\"name\"].upper()\n",
+   "want": "",
+   "note": "needs credentials from g0#4; never counted as pass or fault"
+  },
+  {
+   "id": "g0#7",
+   "kind": "python",
+   "status": "not_tested",
+   "src": "import asyncio\nfrom claude_agent_sdk import query, ClaudeAgentOptions, AssistantMessage, ResultMessage\n\n\nasync def main():\n    # Agentic loop: streams messages as Claude works\n    async for message in query(\n        prompt=\"Review utils.py for bugs that would cause crashes. Fix any issues you find.\",\n        options=ClaudeAgentOptions(\n            allowed_tools=[\"Read\", \"Glob\"],  # Auto-approve these tools\n            permission_mode=\"acceptEdits\",  # Auto-approve file edits\n        ),\n    ):\n        # Print human-readable output\n        if isinstance(message, AssistantMessage):\n            for block in message.content:\n                if hasattr(block, \"text\"):\n                    print(block.text)  # Claude's reasoning\n                elif hasattr(block, \"name\"):\n                    print(f\"Tool: {block.name}\")  # Tool being called\n        elif isinstance(message, ResultMessage):\n            print(f\"Done: {message.subtype}\")  # Final result\n\n\nasyncio.run(main())\n",
+   "want": "",
+   "note": "needs credentials from g0#4; never counted as pass or fault"
+  },
+  {
+   "id": "g0#8",
+   "kind": "python",
+   "status": "not_tested",
+   "src": "import { query } from \"@anthropic-ai/claude-agent-sdk\";\n\n// Agentic loop: streams messages as Claude works\nfor await (const message of query({\n  prompt: \"Review utils.py for bugs that would cause crashes. Fix any issues you find.\",\n  options: {\n    allowedTools: [\"Read\", \"Glob\"], // Auto-approve these tools\n    permissionMode: \"acceptEdits\" // Auto-approve file edits\n  }\n})) {\n  // Print human-readable output\n  if (message.type === \"assistant\" && message.message?.content) {\n    for (const block of message.message.content) {\n      if (\"text\" in block) {\n        console.log(block.text); // Claude's reasoning\n      } else if (\"name\" in block) {\n        console.log(`Tool: ${block.name}`); // Tool being called\n      }\n    }\n  } else if (message.type === \"result\") {\n    console.log(`Done: ${message.subtype}`); // Final result\n  }\n}\n",
+   "want": "",
+   "note": "needs credentials from g0#4; never counted as pass or fault"
+  },
+  {
+   "id": "g0#9",
+   "kind": "shell",
+   "status": "not_tested",
+   "src": "npx tsx agent.ts",
+   "want": "",
+   "note": "needs credentials from g0#4; never counted as pass or fault"
+  },
+  {
+   "id": "g0#10",
+   "kind": "shell",
+   "status": "not_tested",
+   "src": "python agent.py",
+   "want": "",
+   "note": "needs credentials from g0#4; never counted as pass or fault"
+  },
+  {
+   "id": "g0#11",
+   "kind": "python",
+   "status": "not_tested",
+   "src": "options = ClaudeAgentOptions(\n    allowed_tools=[\"Read\", \"Glob\", \"WebSearch\"], permission_mode=\"acceptEdits\"\n)\n",
+   "want": "",
+   "note": "needs credentials from g0#4; never counted as pass or fault"
+  },
+  {
+   "id": "g0#12",
+   "kind": "python",
+   "status": "not_tested",
+   "src": "const _ = {\n  options: {\n    allowedTools: [\"Read\", \"Glob\", \"WebSearch\"],\n    permissionMode: \"acceptEdits\"\n  }\n};\n",
+   "want": "",
+   "note": "needs credentials from g0#4; never counted as pass or fault"
+  },
+  {
+   "id": "g0#13",
+   "kind": "python",
+   "status": "not_tested",
+   "src": "options = ClaudeAgentOptions(\n    allowed_tools=[\"Read\", \"Glob\"],\n    permission_mode=\"acceptEdits\",\n    system_prompt=\"You are a senior Python developer. Always follow PEP 8 style guidelines.\",\n)\n",
+   "want": "",
+   "note": "needs credentials from g0#4; never counted as pass or fault"
+  },
+  {
+   "id": "g0#14",
+   "kind": "python",
+   "status": "not_tested",
+   "src": "const _ = {\n  options: {\n    allowedTools: [\"Read\", \"Glob\"],\n    permissionMode: \"acceptEdits\",\n    systemPrompt: \"You are a senior Python developer. Always follow PEP 8 style guidelines.\"\n  }\n};\n",
+   "want": "",
+   "note": "needs credentials from g0#4; never counted as pass or fault"
+  },
+  {
+   "id": "g0#15",
+   "kind": "python",
+   "status": "not_tested",
+   "src": "options = ClaudeAgentOptions(\n    allowed_tools=[\"Read\", \"Glob\", \"Bash\"], permission_mode=\"acceptEdits\"\n)\n",
+   "want": "",
+   "note": "needs credentials from g0#4; never counted as pass or fault"
+  },
+  {
+   "id": "g0#16",
+   "kind": "python",
+   "status": "not_tested",
+   "src": "const _ = {\n  options: {\n    allowedTools: [\"Read\", \"Glob\", \"Bash\"],\n    permissionMode: \"acceptEdits\"\n  }\n};\n",
+   "want": "",
+   "note": "needs credentials from g0#4; never counted as pass or fault"
+  }
+ ],
+ "skipped": [
+  {
+   "page": "g0",
+   "block": 1,
+   "cmd": "npm init -y",
+   "reason": "alternative installer or OS package manager (not the pip path)"
+  },
+  {
+   "page": "g0",
+   "block": 1,
+   "cmd": "npm pkg set type=module",
+   "reason": "alternative installer or OS package manager (not the pip path)"
+  },
+  {
+   "page": "g0",
+   "block": 1,
+   "cmd": "npm install @anthropic-ai/claude-agent-sdk",
+   "reason": "alternative installer or OS package manager (not the pip path)"
+  },
+  {
+   "page": "g0",
+   "block": 1,
+   "cmd": "npm install --save-dev tsx",
+   "reason": "alternative installer or OS package manager (not the pip path)"
+  },
+  {
+   "page": "g0",
+   "block": 2,
+   "cmd": "npm install @anthropic-ai/claude-agent-sdk",
+   "reason": "alternative installer or OS package manager (not the pip path)"
+  },
+  {
+   "page": "g0",
+   "block": 2,
+   "cmd": "npm install --save-dev tsx",
+   "reason": "alternative installer or OS package manager (not the pip path)"
+  },
+  {
+   "page": "g0",
+   "block": 3,
+   "cmd": "uv init",
+   "reason": "alternative installer or OS package manager (not the pip path)"
+  },
+  {
+   "page": "g0",
+   "block": 3,
+   "cmd": "uv add claude-agent-sdk",
+   "reason": "alternative installer or OS package manager (not the pip path)"
+  },
+  {
+   "page": "g0",
+   "block": 4,
+   "cmd": "python3 -m venv .venv",
+   "reason": "runner supplies a fresh venv (allowed newcomer prerequisite)"
+  },
+  {
+   "page": "g0",
+   "block": 4,
+   "cmd": "source .venv/bin/activate",
+   "reason": "runner supplies a fresh venv (allowed newcomer prerequisite)"
+  },
+  {
+   "page": "g0",
+   "block": 5,
+   "cmd": "py -m venv .venv",
+   "reason": "runner supplies a fresh venv (allowed newcomer prerequisite)"
+  },
+  {
+   "page": "g0",
+   "block": 5,
+   "cmd": ".venv\\Scripts\\Activate.ps1",
+   "reason": "runner supplies a fresh venv (allowed newcomer prerequisite)"
+  },
+  {
+   "page": "g0",
+   "block": 12,
+   "cmd": "uv run agent.py",
+   "reason": "alternative installer or OS package manager (not the pip path)"
+  }
+ ],
+ "install": {
+  "source": "guide",
+  "cmd": "pip install claude-agent-sdk",
+  "step": "g0#2",
+  "order_issue": false
+ },
+ "status": "ok",
+ "notes": [],
+ "block_counts": {
+  "g0": 20
+ },
+ "credentials_step": "g0#4",
+ "pip_freeze": [
+  "annotated-types==0.9.0",
+  "anyio==4.17.0",
+  "attrs==26.1.0",
+  "cffi==2.1.1",
+  "claude-agent-sdk==0.2.205",
+  "click==8.5.1",
+  "cryptography==51.0.1",
+  "h11==0.16.0",
+  "httpcore2==2.18.4",
+  "httpx2==2.18.4",
+  "idna==3.22",
+  "jsonschema==4.26.0",
+  "jsonschema-specifications==2025.9.1",
+  "mcp==2.4.1",
+  "mcp-types==2.4.1",
+  "opentelemetry-api==1.46.2",
+  "pycparser==3.12",
+  "pydantic==2.14.4",
+  "pydantic_core==2.50.5",
+  "PyJWT==2.15.1",
+  "python-multipart==0.0.37",
+  "referencing==0.37.0",
+  "rpds-py==2026.12.2",
+  "sniffio==1.3.1",
+  "sse-starlette==5.0.1",
+  "starlette==1.11.2",
+  "truststore==0.10.5",
+  "typing-inspection==0.4.5",
+  "typing_extensions==4.16.0",
+  "uvicorn==0.58.0"
+ ],
+ "ended_at": "2026-12-31T06:04:02.712286+00:00"
+}

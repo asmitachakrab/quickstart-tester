@@ -1,0 +1,280 @@
+{
+ "guide": "structlog",
+ "attempt": 2,
+ "started_at": "2026-12-31T06:03:58.479869+00:00",
+ "python": "3.12.16",
+ "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+ "spec": {
+  "id": "structlog",
+  "package": "structlog",
+  "category": "dev_text",
+  "split": "held-out",
+  "pages": [
+   {
+    "url": "https://www.structlog.org/en/stable/getting-started.html",
+    "format": "html"
+   }
+  ],
+  "install_pages": [],
+  "hints": {},
+  "notes": ">>> doctests; Rich and Colorama optional extras. | survey: Getting Started page, install on same page"
+ },
+ "pages": [
+  {
+   "url": "https://www.structlog.org/en/stable/getting-started.html",
+   "sha256": "0bc7c9dbbf7180a1f20f34e3039059c727a4e1f491ffc44808dd6b9dc2651191",
+   "bytes": 49199,
+   "file": "guide0.html"
+  }
+ ],
+ "steps": [
+  {
+   "id": "g0#0",
+   "kind": "shell",
+   "status": "pass",
+   "src": "python -m pip install structlog",
+   "want": "",
+   "exit_code": 0,
+   "output": "Collecting structlog\n  Downloading structlog-26.1.0-py3-none-any.whl.metadata (9.7 kB)\nDownloading structlog-26.1.0-py3-none-any.whl (73 kB)\nInstalling collected packages: structlog\nSuccessfully installed structlog-26.1.0\n",
+   "note": null,
+   "duration": 0.6243820190429688,
+   "signature": null
+  },
+  {
+   "id": "g0#1",
+   "kind": "repl",
+   "status": "pass",
+   "src": "import structlog\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#2",
+   "kind": "repl",
+   "status": "pass",
+   "src": "log = structlog.get_logger()\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#3",
+   "kind": "repl",
+   "status": "output_mismatch",
+   "src": "log.info(\"hello, %s!\", \"world\", key=\"value!\", more_than_strings=[1, 2, 3])\n",
+   "want": "2022-10-07 10:41:29 [info     ] hello, world!   key=value! more_than_strings=[1, 2, 3]\n",
+   "output": "2026-12-31 06:04:02 [info     ] hello, world!                  key=value! more_than_strings=[1, 2, 3]\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#4",
+   "kind": "python",
+   "status": "pass",
+   "src": "import logging\nimport structlog\n\nstructlog.configure(\n    processors=[\n        structlog.contextvars.merge_contextvars,\n        structlog.processors.add_log_level,\n        structlog.processors.StackInfoRenderer(),\n        structlog.dev.set_exc_info,\n        structlog.processors.TimeStamper(fmt=\"%Y-%m-%d %H:%M:%S\", utc=False),\n        structlog.dev.ConsoleRenderer()\n    ],\n    wrapper_class=structlog.make_filtering_bound_logger(logging.NOTSET),\n    context_class=dict,\n    logger_factory=structlog.PrintLoggerFactory(),\n    cache_logger_on_first_use=False\n)\nlog = structlog.get_logger()\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#5",
+   "kind": "python",
+   "status": "pass",
+   "src": "def view(request):\n    user_agent = request.get(\"HTTP_USER_AGENT\", \"UNKNOWN\")\n    peer_ip = request.client_addr\n    if something:\n        log.info(\"something\", user_agent=user_agent, peer_ip=peer_ip)\n        return \"something\"\n    elif something_else:\n        log.info(\"something_else\", user_agent=user_agent, peer_ip=peer_ip)\n        return \"something_else\"\n    else:\n        log.info(\"else\", user_agent=user_agent, peer_ip=peer_ip)\n        return \"else\"\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#6",
+   "kind": "python",
+   "status": "pass",
+   "src": "def log_closure(event):\n    log.info(event, user_agent=user_agent, peer_ip=peer_ip)\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#7",
+   "kind": "python",
+   "status": "pass",
+   "src": "def view(request):\n    log = log.bind(\n        user_agent=request.get(\"HTTP_USER_AGENT\", \"UNKNOWN\"),\n        peer_ip=request.client_addr,\n    )\n\n    if foo := request.get(\"foo\"):\n        log = log.bind(foo=foo)\n\n    if something:\n        log.info(\"something\")\n        return \"something\"\n    elif something_else:\n        log.info(\"something_else\")\n        return \"something_else\"\n    else:\n        log.info(\"else\")\n        return \"else\"\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#8",
+   "kind": "repl",
+   "status": "pass",
+   "src": "structlog.contextvars.bind_contextvars(peer_ip=\"1.2.3.4\")\n",
+   "want": "",
+   "output": "{'peer_ip': <Token var=<ContextVar name='structlog_peer_ip' default=Ellipsis at 0x7f8f2278fd80> at 0x7f8f22765600>}\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#9",
+   "kind": "repl",
+   "status": "output_mismatch",
+   "src": "structlog.get_logger().info(\"something\")\n",
+   "want": "2022-10-10 10:18:05 [info     ] something    peer_ip=1.2.3.4\n",
+   "output": "\u001b[2m2026-12-31 06:04:02\u001b[0m [\u001b[32m\u001b[1minfo     \u001b[0m] \u001b[1msomething                     \u001b[0m \u001b[36mpeer_ip\u001b[0m=\u001b[35m1.2.3.4\u001b[0m\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#10",
+   "kind": "repl",
+   "status": "pass",
+   "src": "import datetime\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#11",
+   "kind": "repl",
+   "status": "pass",
+   "src": "def timestamper(_, __, event_dict):\n    event_dict[\"time\"] = datetime.datetime.now().isoformat()\n    return event_dict\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#12",
+   "kind": "repl",
+   "status": "pass",
+   "src": "structlog.configure(processors=[timestamper, structlog.processors.KeyValueRenderer()])\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#13",
+   "kind": "repl",
+   "status": "output_mismatch",
+   "src": "structlog.get_logger().info(\"hi\")\n",
+   "want": "event='hi' time='2018-01-21T09:37:36.976816'\n",
+   "output": "event='hi' time='2026-12-31T06:04:02.756337'\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#14",
+   "kind": "repl",
+   "status": "pass",
+   "src": "structlog.configure(processors=[structlog.processors.JSONRenderer()])\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#15",
+   "kind": "repl",
+   "status": "pass",
+   "src": "structlog.get_logger().info(\"hi\")\n",
+   "want": "{\"event\": \"hi\"}\n",
+   "output": "{\"event\": \"hi\"}\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#16",
+   "kind": "repl",
+   "status": "pass",
+   "src": "import asyncio\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#17",
+   "kind": "repl",
+   "status": "pass",
+   "src": "logger = structlog.get_logger()\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#18",
+   "kind": "repl",
+   "status": "pass",
+   "src": "async def f():\n    await logger.ainfo(\"async hi!\")\n",
+   "want": "",
+   "output": "",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#19",
+   "kind": "repl",
+   "status": "output_mismatch",
+   "src": "logger.info(\"Loop isn't running yet, but we can log!\")\n",
+   "want": "2023-04-06 07:25:48 [info     ] Loop isn't running yet, but we can log!\n",
+   "output": "{\"event\": \"Loop isn't running yet, but we can log!\"}\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  },
+  {
+   "id": "g0#20",
+   "kind": "repl",
+   "status": "output_mismatch",
+   "src": "asyncio.run(f())\n",
+   "want": "2023-04-06 07:26:08 [info     ] async hi!\n",
+   "output": "{\"event\": \"async hi!\"}\n",
+   "note": null,
+   "traceback": null,
+   "signature": null
+  }
+ ],
+ "skipped": [],
+ "install": {
+  "source": "guide",
+  "cmd": "python -m pip install structlog",
+  "step": "g0#0",
+  "order_issue": false
+ },
+ "status": "ok",
+ "notes": [],
+ "block_counts": {
+  "g0": 11
+ },
+ "pip_freeze": [
+  "structlog==26.1.0"
+ ],
+ "ended_at": "2026-12-31T06:04:02.931019+00:00"
+}
