@@ -16,4 +16,6 @@ Same pool snapshot, same eligibility checks 1, 2 and 4, same "which page is the 
 Reordering or dropping candidates after seeing a guide or its result.
 
 ## Pre-registered reading of the result
-Round 2 is judged on its own 20 and on the combined 40. G0 is re-evaluated on the combined result using the same "strict" definition. If the combined strict count is still below about 3 of 40 genuine faults, the idea is narrowed or replaced per options B or C.
+Round 2 is judged on its own 20 and on the combined 40. G0 is re-evaluated on the combined result using the same "strict" definition. The gate is a RATE: about 3 of 20 means about 15%, so on the combined 40 the equivalent mark is about 6 of 40 strict faults. If the combined strict count is below about 6 of 40, the idea is narrowed or replaced per options B or C.
+
+**Correction, 2026-12-31 (written before any round 2 result exists):** this paragraph originally said "below about 3 of 40". That was a slip: round 1 alone already has 2 strict faults, so 3 of 40 would have made the gate almost impossible to fail, which defeats its purpose. The mark is restated as the same rate as the brief's 3 of 20. No round 2 guide had been run or looked at when this was changed. Round 2 is the last planned addition; more guides are not added after seeing results to reach the mark.
