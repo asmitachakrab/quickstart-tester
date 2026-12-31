@@ -88,6 +88,19 @@ def review(guide_ids: list[str], home: Path = Path("runs"), drafts: Path = Path(
 
 
 @app.command()
+def site(out: Path = Path("site"), home: Path = Path("runs"), guide_ids: list[str] = typer.Argument(None),
+         demo: bool = typer.Option(False, "--demo", help="build from the offline demo data (clearly labelled)")):
+    """Build the static frontend (one HTML file). Open it directly or host it on GitHub Pages."""
+    from qst.site.build import build
+    repo = Path.cwd()
+    if demo:
+        from qst.demo import main as demo_main
+        home = demo_main(str(out / "_demo_store"))
+        guide_ids = ["toylib-demo"]
+    typer.echo(f"wrote {build(repo, out, Store(home), guide_ids, demo)}")
+
+
+@app.command()
 def serve_mcp(home: Path = Path("runs")):
     """Read-only MCP server on stdio."""
     from qst.mcp_server.server import main

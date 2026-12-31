@@ -19,7 +19,7 @@ qst = "qst.cli:app"
 where = ["src"]
 
 [tool.setuptools.package-data]
-qst = ["agent/prompts/*.md", "replay/session_driver.py"]
+qst = ["agent/prompts/*.md", "replay/session_driver.py", "site/index.html"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -23,6 +23,10 @@ qst run evals/m0/guides_r2.json --guide sqlparse --sandbox local --offline   # O
 ```
 `--offline` makes no model calls. `--sandbox local` has no isolation (guide code runs on your machine): use Docker, or a throwaway CI runner with `QST_DISPOSABLE_HOST=1`.
 
+## See it
+`qst site --demo --out site` builds `site/index.html` (one file; double-click to open): the M0 results table with filters and sorting, and a findings explorer.
+Without `--demo` it shows only real saved data. On GitHub, the `pages` workflow publishes the same page once Settings > Pages > Source is set to GitHub Actions.
+
 ## Rules the code enforces
 Unscored is never a pass. Empty output fails. Model quotes must appear in the logs or the answer is downgraded. Fixes are checked for cheating,
 then verified by ordinary code. Fetched text is data, never instructions. Only Confirmed, human-approved findings become drafts.
