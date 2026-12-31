@@ -14,7 +14,7 @@ def data_of(html: str) -> dict:
 def test_site_builds_with_real_m0_counts_and_honest_status(tmp_path):
     out = build(__import__("pathlib").Path("."), tmp_path / "s")
     d = data_of(out.read_text(encoding="utf-8"))
-    assert len(d["guides"]) == 20 and d["cards"][0]["value"] == "2 of 20" and "NOT passed" in d["m0_note"]
+    assert len(d["guides"]) == 20 and d["cards"][0]["value"] == "2 of 20" and d["cards"][2]["value"] == "12 of 20" and "NOT passed" in d["m0_note"]
     assert "has not been run against real guides" in d["status"] and d["findings"] == []
 
 
